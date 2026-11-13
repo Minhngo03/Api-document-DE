@@ -1,0 +1,1609 @@
+{
+  "slug": "timesheets3",
+  "name": "Timesheets",
+  "version": "3.0",
+  "title": "Timesheets 3.0 - Timeoff and Timesheets modules",
+  "source": "timesheets3-modules.postman_collection.json › Timesheets",
+  "description": "All 45 endpoints of the Timesheets public API (`/extapi/*`), mounted in `server/public-apis.mjs`.\nFull written reference: `docs/public-api-extapi.md` — keep both in step when an endpoint changes.\n\nSetup:\n1. Settings app → System → API keys → New API key: Application Timesheets (appkey `timesheet`), scopes empty = full access. Copy the \"API key\" field. Writes run as the SYSTEM (actor id 0), not as the key issuer.\n2. Collection → Variables: paste `api_token` (and `api_password` if the key has one). Fill the *_id variables with ids from your data; the ones marked \"auto-filled\" are set by the list requests' test scripts.\n3. `base_url`: the app host, no trailing slash. Dev is `http://localhost:4302` (the API) — `:4301` also works, Vite proxies `/extapi`. Restart the API server so `/extapi` is mounted, then run \"0. Canary → sysinfo\" first: a 401 there is the key, its password or the deployment, not your request.\n\nEvery request description carries its Scope / Required / Optional params. Reads also accept a query string on GET; writes must be POST (body fields are read on POST only), so everything here is POST.\n\nEnvelope: success `{status:1, …}`, failure `{status:0, error, message}` with the HTTP status — except `v1/schedule/get`, which answers no `status` key. An entity's own `status` field is unrelated to the envelope's.\nCredential failures are all one flat `401 {\"status\":0,\"error\":\"unauthorized\"}` (the reason goes to the server log only); `403 scope_required` names a missing scope; `429 rate_limited` carries `Retry-After`.\nDates: every date column is a BIGINT unix epoch — params take unix seconds or `YYYY-MM-DD`, `from`/`to` inclusive. Lists page with `page` (0-based) / `per_page` (default 25, max 100) and answer `count, page, per_page, total, has_more`.\nThe employee is always `user_id` / `user_ids` (the platform user id); the UI's `employee_id` is REFUSED, not ignored. The tenant always comes from the token — sending `system_id` does nothing.\n\nNot in this collection: `/api/extapi/v1/getlogs`, a legacy Checkins surface on a different path that authenticates by a channel `service_token` in a form body and answers `{code:1|0, …}`.",
+  "importedAt": "2026-11-10T10:46:42.993Z",
+  "requests": [
+    {
+      "id": "timesheets3-1",
+      "name": "sysinfo",
+      "groupPath": [
+        "0. Canary"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/sysinfo",
+      "query": [],
+      "description": "Scope: none — any valid key\nOptional: —\n\nCanary: proves the gateway resolved a real token to a real tenant without touching data. Response {status, app, version, time}.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-2",
+      "name": "getlogs",
+      "groupPath": [
+        "1. Check-in"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/getlogs",
+      "query": [],
+      "description": "Scope: timesheet:read\nRequired: from, to\nOptional: user_ids[], service_id (check-in channel), source, page, per_page\n\nOne row per punch, ACTIVE only (voided punches are not attendance). from/to inclusive, unix seconds or YYYY-MM-DD, range max 31 days. Not the same endpoint as /api/extapi/v1/getlogs (channel service token, legacy).",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"from\": \"{{from}}\",\n  \"to\": \"{{to}}\",\n  \"page\": 0,\n  \"per_page\": 25\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-3",
+      "name": "getlogs — one employee",
+      "groupPath": [
+        "1. Check-in"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/getlogs",
+      "query": [],
+      "description": "Scope: timesheet:read\nRequired: from, to\nOptional: user_ids[], service_id, source, page, per_page\n\nThe same endpoint as getlogs, narrowed to one employee. user_ids accepts an array, a comma-separated string, or a single scalar.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"from\": \"{{from}}\",\n  \"to\": \"{{to}}\",\n  \"user_ids\": [\n    \"{{user_id}}\"\n  ]\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-4",
+      "name": "checkin/mobile",
+      "groupPath": [
+        "1. Check-in"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/checkin/mobile",
+      "query": [],
+      "description": "Scope: timesheet:write\nRequired: service_id (a mobile-type channel), user_id\nOptional: occurred_at (unix s, omit = now), lat, lng, note, device_id, device_name\n\nDevice-push on behalf of the employee. Channel type, client-IP allowlist (the CALLER address), audience admission, approval filing, the channel past/future window and the 10-second duplicate guard all apply. No checkout input (3.0 stores no direction); no photos (the gateway reads the body as text). Answers event{} or, on an approval channel, submission{}.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"service_id\": \"{{mobile_channel_id}}\",\n  \"user_id\": \"{{user_id}}\",\n  \"lat\": 21.028,\n  \"lng\": 105.804,\n  \"note\": \"Postman test\"\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-5",
+      "name": "attendance/daily",
+      "groupPath": [
+        "1. Check-in"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/attendance/daily",
+      "query": [],
+      "description": "Scope: timesheet:read\nRequired: from, to\nOptional: user_ids[] (omit = whole tenant), service_id, include_punches, page, per_page\n\nOne row per employee / channel / day: first_in, last_out, event_count (+ punches when include_punches). Range max 31 days. Days with no surviving active punch are absent. ONE query per call.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"from\": \"{{from}}\",\n  \"to\": \"{{to}}\",\n  \"include_punches\": false,\n  \"page\": 0,\n  \"per_page\": 25\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-6",
+      "name": "checkin/request/list",
+      "groupPath": [
+        "1. Check-in"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/checkin/request/list",
+      "query": [],
+      "description": "Scope: timesheet:read\nOptional: status (pending|approved|rejected|cancelled), user_id, service_id, from, to, page, per_page\n\nAttendance claims of the whole tenant. Pending rows also carry pending_reviewers (user ids).",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"status\": \"pending\",\n  \"page\": 0,\n  \"per_page\": 25\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-7",
+      "name": "checkin/request/get",
+      "groupPath": [
+        "1. Check-in"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/checkin/request/get",
+      "query": [],
+      "description": "Scope: timesheet:read\nRequired: id\nOptional: —\n\nOne claim + decoded cfields + evidence_files. Evidence URLs are signed per read, never persisted. 404 when missing or another tenant's.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"id\": \"{{checkin_request_id}}\"\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-8",
+      "name": "checkin/request/create",
+      "groupPath": [
+        "1. Check-in"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/checkin/request/create",
+      "query": [],
+      "description": "Scope: timesheet:write\nRequired: service_id, user_id, occurred_at (unix SECONDS)\nOptional: reason, note, employee_code, files[], approver_inputs{}\n\nFiled as an OPERATOR entry: the metatype restriction and the channel IP allowlist are bypassed (kiosk/terminal channels would be unusable otherwise) and data.api_entry + data.api_key_id are stamped. On-behalf filing covers any ACTIVE employee of the key tenant; a foreign id is still refused. On a channel with approval DISABLED the listener auto-approves and promotes the claim to a live punch, so the answer is approved, not pending. A required-approver channel called without approver_inputs is refused 400 APPROVER_REQUIRED.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"service_id\": \"{{mobile_channel_id}}\",\n  \"user_id\": \"{{user_id}}\",\n  \"occurred_at\": 1760000000,\n  \"reason\": \"Forgot to check in\"\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-9",
+      "name": "checkin/request/decide",
+      "groupPath": [
+        "1. Check-in"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/checkin/request/decide",
+      "query": [],
+      "description": "Scope: checkin:approve\nRequired: id, action (approve|reject), approver_id\nOptional: note\n\nThe one endpoint that does NOT act as the key: it must name the human whose authority is exercised, and the audit trail names that human. An unknown, inactive or cross-tenant approver_id is a 404 so ids cannot be probed. Pending status, the approval roster, can_approve/can_reject, delegate steering and finalized cycles are enforced by the shared decision path.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"id\": \"{{checkin_request_id}}\",\n  \"action\": \"approve\",\n  \"approver_id\": \"{{approver_id}}\",\n  \"note\": \"\"\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-10",
+      "name": "overtime/list",
+      "groupPath": [
+        "Overtime (reads)"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/overtime/list",
+      "query": [],
+      "description": "Scope: timesheet:read\nOptional: status (detected|pending|approved|rejected|confirmed|cancelled), policy_id, user_ids[], from, to (the request date), created_from, created_to, page, per_page\n\nResponse date is the request first day (unix seconds); start_time/end_time are HH:MM.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"from\": \"{{from}}\",\n  \"to\": \"{{to}}\"\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-11",
+      "name": "policy/list (overtime policies)",
+      "groupPath": [
+        "Overtime (reads)"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/policy/list",
+      "query": [],
+      "description": "Scope: timesheet:read\nOptional: page, per_page\n\nOvertime policies (a 3.0 overtime policy is an overtime.policy service). Active and inactive listed; archived are not.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-12",
+      "name": "shift/list",
+      "groupPath": [
+        "3. Schedule (reads)"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/shift/list",
+      "query": [],
+      "description": "Scope: timesheet:read\nRequired: from, to\nOptional: service_id (SCHEDULE service), user_id, published (true|false), open (true = unassigned only, false = assigned only), working_area_id (matched by the area NAME), page, per_page\n\nSTORED shifts only — a fixed schedule projected occurrence that was never written is not listed.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"from\": \"{{from}}\",\n  \"to\": \"{{to}}\",\n  \"service_id\": \"{{schedule_service_id}}\",\n  \"per_page\": 50\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-13",
+      "name": "shift/get",
+      "groupPath": [
+        "3. Schedule (reads)"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/shift/get",
+      "query": [],
+      "description": "Scope: timesheet:read\nRequired: id\nOptional: —\n\nOne ACTIVE shift. Missing, removed or other-tenant id → 404 not_found.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"id\": \"{{shift_id}}\"\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-14",
+      "name": "shift/type.list",
+      "groupPath": [
+        "3. Schedule (reads)"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/shift/type.list",
+      "query": [],
+      "description": "Scope: timesheet:read\nOptional: —\n\nActive shift types, whole list (no paging): types[{id, name, code, status}].",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-15",
+      "name": "jobsite/list (working areas)",
+      "groupPath": [
+        "3. Schedule (reads)"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/jobsite/list",
+      "query": [],
+      "description": "Scope: timesheet:read\nOptional: —\n\nActive WORKING AREAS (a 1.0/2.0 jobsite is a 3.0 working area), whole list: working_areas[{id, name, code, status}].",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-16",
+      "name": "request/list (shift requests)",
+      "groupPath": [
+        "3. Schedule (reads)"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/request/list",
+      "query": [],
+      "description": "Scope: timesheet:read\nOptional: service_id (schedule service), type (swap|claim|transfer|return|propose), state, user_id (initiator OR counterpart), from, to (created_at), page, per_page\n\nSHIFT requests only — overtime and time-off requests have their own endpoints.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"service_id\": \"{{schedule_service_id}}\"\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-17",
+      "name": "position/list (HR positions)",
+      "groupPath": [
+        "3. Schedule (reads)"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/position/list",
+      "query": [],
+      "description": "Scope: timesheet:read\nOptional: —\n\nHR (Workforce) positions the employee records point at, whole list: positions[{id, name, code, job_title, status}].",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-18",
+      "name": "schedule/list",
+      "groupPath": [
+        "3. Schedule (reads)"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/schedule/list",
+      "query": [],
+      "description": "Scope: timesheet:read\nOptional: model (fixed|contract_based|coverage_based, or schedule.<name>), page, per_page\n\nActive and inactive schedule services (each carries status); archived (-1) are not. ONE query; paging in memory.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"page\": 0,\n  \"per_page\": 25\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-19",
+      "name": "schedule/get",
+      "groupPath": [
+        "3. Schedule (reads)"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/schedule/get",
+      "query": [],
+      "description": "Scope: timesheet:read\nRequired: id (SUID string)\nOptional: —\n\nOne schedule service + its operation model. NOTE: the success body carries NO status:1 envelope key — test for HTTP 200 and the schedule key. A foreign-tenant id, a timesheet-service id, an archived service and an unknown id all take the ONE 404 branch with one message, so ids cannot be probed.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"id\": \"{{schedule_service_id}}\"\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-20",
+      "name": "shift-block/list",
+      "groupPath": [
+        "3. Schedule (reads)"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/shift-block/list",
+      "query": [],
+      "description": "Scope: timesheet:read\nOptional: page, per_page\n\nActive shift blocks. No service_id filter — shift_blocks has no service column (applicability is computed). start_time/end_time are Postgres TIME serialized HH:MM:SS; overnight=true ends the following day; type_tag is shift|break. Breaks inside a block are not exposed.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"page\": 0,\n  \"per_page\": 25\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-21",
+      "name": "shift/create",
+      "groupPath": [
+        "4. Schedule (writes)"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/shift/create",
+      "query": [],
+      "description": "Scope: timesheet:write\nRequired: service_id, date, start_time, end_time\nOptional: user_id (omit = an OPEN shift), shift_block_id, breaks, slot, published, working_area_name, working_area_brief_name, shift_type, notes, form\n\nReplays the UI create handler as the system actor, so its guards, refusal text and side effects (activity log, notifications) apply. employee_id is REFUSED, not ignored (400 use_user_id): dropping it would silently create an open shift. date takes unix seconds or YYYY-MM-DD.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"service_id\": \"{{schedule_service_id}}\",\n  \"user_id\": \"{{user_id}}\",\n  \"date\": \"2026-10-20\",\n  \"start_time\": \"08:00\",\n  \"end_time\": \"17:00\",\n  \"notes\": \"Created from Postman\"\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-22",
+      "name": "shift/edit",
+      "groupPath": [
+        "4. Schedule (writes)"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/shift/edit",
+      "query": [],
+      "description": "Scope: timesheet:write\nRequired: id\nOptional: user_id (null UNASSIGNS), date, start_time, end_time, working_area_name, working_area_brief_name, shift_type, notes, breaks, slot, published, form\n\nOnly the keys sent change. Same guards as the UI.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"id\": \"{{shift_id}}\",\n  \"start_time\": \"09:00\",\n  \"notes\": \"Edited from Postman\"\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-23",
+      "name": "shift/bulk/edit",
+      "groupPath": [
+        "4. Schedule (writes)"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/shift/bulk/edit",
+      "query": [],
+      "description": "Scope: timesheet:write\nRequired: ids[] (max 100), patch{} (same fields as v1/shift/edit)\nOptional: —\n\nShifts are edited ONE AT A TIME in the order sent and it STOPS at the first refusal (1.0 behaviour): earlier shifts stay edited, later ones are not tried. A refusal answers {status:0, error, message, failed_id, shifts:[applied so far]} with the refusal HTTP status — retry from failed_id.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"ids\": [\n    \"{{shift_id}}\",\n    \"{{shift_id_2}}\"\n  ],\n  \"patch\": {\n    \"published\": true\n  }\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-24",
+      "name": "shift/remove",
+      "groupPath": [
+        "4. Schedule (writes)"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/shift/remove",
+      "query": [],
+      "description": "Scope: timesheet:write\nRequired: id\nOptional: —\n\nSoft delete, answers {status:1}. Same guards as the UI.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"id\": \"{{shift_id}}\"\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-25",
+      "name": "shift/bulk/create",
+      "groupPath": [
+        "4. Schedule (writes)"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/shift/bulk/create",
+      "query": [],
+      "description": "Scope: timesheet:write\nRequired: service_id, user_ids[], start_date, end_date, source\nOptional: conflict_mode (no_overwrite|overwrite|overwrite_day), published\n\nsource is {type:\"block\", ref_id} OR {type:\"inline\", start_time, end_time, …, weekdays[0-6]}. Answers the bulk-apply counts: created, skipped, replaced, skipped_conflicts, skipped_locked, skipped_ineligible, ineligible_user_ids.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"service_id\": \"{{schedule_service_id}}\",\n  \"user_ids\": [\n    \"{{user_id}}\"\n  ],\n  \"start_date\": \"2026-10-26\",\n  \"end_date\": \"2026-10-30\",\n  \"source\": {\n    \"type\": \"inline\",\n    \"start_time\": \"08:00\",\n    \"end_time\": \"17:00\",\n    \"weekdays\": [\n      \"mon\",\n      \"tue\",\n      \"wed\",\n      \"thu\",\n      \"fri\"\n    ]\n  },\n  \"conflict_mode\": \"no_overwrite\"\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-26",
+      "name": "shift/bulk/remove (one employee)",
+      "groupPath": [
+        "4. Schedule (writes)"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/shift/bulk/remove",
+      "query": [],
+      "description": "Scope: timesheet:write\nRequired: service_id, start_date, end_date, exactly ONE target: user_ids[] | open_only:true | all:true\nOptional: —\n\nA body naming no target is REFUSED: the UI handler reads \"no employee list\" as \"every employee\", which a mistyped key must never trigger. Shifts inside a finalized cycle are kept and counted in skipped_locked.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"service_id\": \"{{schedule_service_id}}\",\n  \"start_date\": \"2026-10-26\",\n  \"end_date\": \"2026-10-30\",\n  \"user_ids\": [\n    \"{{user_id}}\"\n  ]\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-27",
+      "name": "jobsite/create",
+      "groupPath": [
+        "5. Working areas (writes)"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/jobsite/create",
+      "query": [],
+      "description": "Scope: timesheet:write\nRequired: name, code\nOptional: show_in_pickers\n\nCreates a working area through the catalogue reader — per-tenant active-code uniqueness gives 409 conflict.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"name\": \"Postman Area\",\n  \"code\": \"PMAREA\"\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-28",
+      "name": "jobsite/edit",
+      "groupPath": [
+        "5. Working areas (writes)"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/jobsite/edit",
+      "query": [],
+      "description": "Scope: timesheet:write\nRequired: id\nOptional: name, code, status, show_in_pickers\n\nOnly the keys sent change.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"id\": \"{{working_area_id}}\",\n  \"name\": \"Postman Area (edited)\"\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-29",
+      "name": "jobsite/remove",
+      "groupPath": [
+        "5. Working areas (writes)"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/jobsite/remove",
+      "query": [],
+      "description": "Scope: timesheet:write\nRequired: id\nOptional: —\n\nSoft delete — answers the row with status 0.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"id\": \"{{working_area_id}}\"\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-30",
+      "name": "timesheet/list",
+      "groupPath": [
+        "6. Timesheets-owned hrm items"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/timesheet/list",
+      "query": [],
+      "description": "Scope: timesheet:read\nOptional: page, per_page\n\nThe tenant timesheet.* services (shift-based or project-based). Active and inactive listed; archived are not.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-31",
+      "name": "timesheet/get",
+      "groupPath": [
+        "6. Timesheets-owned hrm items"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/timesheet/get",
+      "query": [],
+      "description": "Scope: timesheet:read\nRequired: id\nOptional: —\n\nOne timesheet service. A missing, archived, non-timesheet or other-tenant id answers 404 not_found.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"id\": \"{{timesheet_service_id}}\"\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-32",
+      "name": "checkin.client/list",
+      "groupPath": [
+        "6. Timesheets-owned hrm items"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/checkin.client/list",
+      "query": [],
+      "description": "Scope: timesheet:read\nOptional: status (1 active default, 0 inactive, -1 archived), type (mobile_checkin|wifi_checkin|local_machine|…), page, per_page\n\nThe tenant check-in channels (a 1.0 \"check-in client\" is a 3.0 channel).",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"status\": 1\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-33",
+      "name": "checkin.client/create",
+      "groupPath": [
+        "6. Timesheets-owned hrm items"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/checkin.client/create",
+      "query": [],
+      "description": "Scope: timesheet:write\nRequired: name, metatype (the channel type)\nOptional: execution_model, … the rest of the 3.0 channel create body\n\nSame validation and mandatory audit log as the UI. system_id in the body is ignored — the tenant comes from the token.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"name\": \"Postman channel\",\n  \"metatype\": \"mobile_checkin\"\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-34",
+      "name": "checkin.client/edit",
+      "groupPath": [
+        "6. Timesheets-owned hrm items"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/checkin.client/edit",
+      "query": [],
+      "description": "Scope: timesheet:write\nRequired: id\nOptional: … any key of the 3.0 channel update body\n\nOnly the keys sent change.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"id\": \"{{channel_id}}\",\n  \"name\": \"Postman channel (edited)\"\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-35",
+      "name": "checkin.client/remove",
+      "groupPath": [
+        "6. Timesheets-owned hrm items"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/checkin.client/remove",
+      "query": [],
+      "description": "Scope: timesheet:write\nRequired: id\nOptional: —\n\nARCHIVES the channel (restorable), never deletes it. 409 while check-in codes are still registered on it.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"id\": \"{{channel_id}}\"\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-36",
+      "name": "employee/checkincode/set",
+      "groupPath": [
+        "6. Timesheets-owned hrm items"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/employee/checkincode/set",
+      "query": [],
+      "description": "Scope: timesheet:write\nRequired: service_id (the channel), user_id, code\nOptional: label\n\n3.0 codes are per CHANNEL, not per office. An employee who already holds a code on the channel gets it replaced; `replaced` in the answer is the code that just stopped working, or null.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"service_id\": \"{{onprem_channel_id}}\",\n  \"user_id\": \"{{user_id}}\",\n  \"code\": \"990001\"\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-37",
+      "name": "timesheet/cycle/list",
+      "groupPath": [
+        "6. Timesheets-owned hrm items"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/timesheet/cycle/list",
+      "query": [],
+      "description": "Scope: timesheet:read\nOptional: status (unlocked|hr_locked|cnb_locked), service_id, page, per_page\n\nDay-point counts come from one LATERAL query, so this is ONE query per call. \"Approved\" is NOT a status — see approved_at on the row.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"service_id\": \"{{timesheet_service_id}}\",\n  \"page\": 0,\n  \"per_page\": 25\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-38",
+      "name": "timesheet/cycle/get",
+      "groupPath": [
+        "6. Timesheets-owned hrm items"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/timesheet/cycle/get",
+      "query": [],
+      "description": "Scope: timesheet:read\nRequired: id\nOptional: include_checks (default false)\n\ninclude_checks is opt-in because it runs the whole configured validation engine (many day-point queries, live leave records, a services-pool read). Without it the call is ONE query. A missing and a cross-tenant id are the same 404.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"id\": \"{{cycle_id}}\",\n  \"include_checks\": false\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-39",
+      "name": "timesheet/daypoint/list",
+      "groupPath": [
+        "6. Timesheets-owned hrm items"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/timesheet/daypoint/list",
+      "query": [],
+      "description": "Scope: timesheet:read\nRequired: service_id (a timesheet.* service), from, to\nOptional: user_ids[] (omit = whole service), page, per_page\n\nThe computed day points payroll consumes. Range max 31 days. LOCKED DATA ONLY: only days inside an hr_locked / cnb_locked cycle, plus orphan days outside every cycle that carry a hand-settled value. A day in an OPEN cycle is deliberately ABSENT — pay is computed client-side and persisted at lock — so an in-progress period returns NOTHING. That is intended, not a bug. cycle_status tells the two cases apart: hr_locked/cnb_locked for a locked cycle day, null for a hand-settled orphan day.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"service_id\": \"{{timesheet_service_id}}\",\n  \"from\": \"{{from}}\",\n  \"to\": \"{{to}}\",\n  \"page\": 0,\n  \"per_page\": 25\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-40",
+      "name": "bad token → 401",
+      "groupPath": [
+        "8. Guard checks (expect refusals)"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/sysinfo",
+      "query": [],
+      "description": "Expected: 401 {\"status\":0,\"error\":\"unauthorized\"}.\n\nEvery credential failure — missing, malformed, unknown, wrong secret, system mismatch, blocked tenant — answers this one flat 401; the real reason goes to the server log only, so a caller cannot probe which part was wrong. It also charges the per-IP auth-failure bucket.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{timesheets3_access_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-41",
+      "name": "getlogs range > 31 days → 400",
+      "groupPath": [
+        "8. Guard checks (expect refusals)"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/getlogs",
+      "query": [],
+      "description": "error: range_too_large",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"from\": \"2026-09-01\",\n  \"to\": \"2026-10-31\"\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-42",
+      "name": "shift/list with a timesheet service → 404",
+      "groupPath": [
+        "8. Guard checks (expect refusals)"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/shift/list",
+      "query": [],
+      "description": "Only schedule.* services are accepted.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"from\": \"{{from}}\",\n  \"to\": \"{{to}}\",\n  \"service_id\": \"{{timesheet_service_id}}\"\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-43",
+      "name": "checkin.client/remove with a timesheet service → 404",
+      "groupPath": [
+        "8. Guard checks (expect refusals)"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/checkin.client/remove",
+      "query": [],
+      "description": "Must never archive a non-channel service.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"id\": \"{{timesheet_service_id}}\"\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-44",
+      "name": "shift/create with employee_id → 400",
+      "groupPath": [
+        "8. Guard checks (expect refusals)"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/shift/create",
+      "query": [],
+      "description": "error: use_user_id (the legacy key is refused, not silently dropped).",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"service_id\": \"{{schedule_service_id}}\",\n  \"employee_id\": \"{{user_id}}\",\n  \"date\": \"2026-10-21\",\n  \"start_time\": \"08:00\",\n  \"end_time\": \"17:00\"\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-45",
+      "name": "shift/bulk/remove without a target → 400",
+      "groupPath": [
+        "8. Guard checks (expect refusals)"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/shift/bulk/remove",
+      "query": [],
+      "description": "error: target_required — nothing is removed.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"service_id\": \"{{schedule_service_id}}\",\n  \"start_date\": \"{{from}}\",\n  \"end_date\": \"{{to}}\"\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-46",
+      "name": "shift/create on a finalized day → 409",
+      "groupPath": [
+        "8. Guard checks (expect refusals)"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/shift/create",
+      "query": [],
+      "description": "Same message the UI shows for a finalized cycle.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"service_id\": \"{{schedule_service_id}}\",\n  \"user_id\": \"{{user_id}}\",\n  \"date\": \"{{locked_date}}\",\n  \"start_time\": \"08:00\",\n  \"end_time\": \"17:00\"\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "timesheets3-47",
+      "name": "shift/create overlapping → 409",
+      "groupPath": [
+        "8. Guard checks (expect refusals)"
+      ],
+      "method": "POST",
+      "url": "https://extapis.base.com.vn/extapi/v1/shift/create",
+      "query": [],
+      "description": "Run after shift/bulk/create (before bulk/remove). error: shift_conflict with conflict detail.",
+      "bodyMode": "raw",
+      "fields": [],
+      "raw": "{\n  \"service_id\": \"{{schedule_service_id}}\",\n  \"user_id\": \"{{user_id}}\",\n  \"date\": \"2026-10-26\",\n  \"start_time\": \"10:00\",\n  \"end_time\": \"12:00\"\n}",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "disabled": false
+        },
+        {
+          "key": "X-API-TOKEN",
+          "value": "{{api_token}}",
+          "disabled": false
+        },
+        {
+          "key": "X-API-PASSWORD",
+          "value": "{{api_password}}",
+          "disabled": true
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    }
+  ]
+}

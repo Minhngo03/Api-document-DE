@@ -1,0 +1,267 @@
+{
+  "slug": "office",
+  "name": "Office",
+  "version": "1.0",
+  "title": "Base office",
+  "source": "Base office.postman_collection.json",
+  "description": "",
+  "importedAt": "2026-11-07T05:06:45.392Z",
+  "requests": [
+    {
+      "id": "office-1",
+      "name": "Create document",
+      "groupPath": [],
+      "method": "POST",
+      "url": "{doctype_webhook_url}",
+      "query": [],
+      "description": "",
+      "bodyMode": "formdata",
+      "fields": [
+        {
+          "key": "username",
+          "type": "text",
+          "value": "@tag",
+          "description": "Creator",
+          "disabled": false
+        },
+        {
+          "key": "metatype",
+          "type": "text",
+          "value": "ann",
+          "description": "ann (Announcement) || doc_received (Receiving document) || doc_sent (Outgoing document) || internal (Internal document)",
+          "disabled": false
+        },
+        {
+          "key": "name",
+          "type": "text",
+          "value": "Name",
+          "description": "Document title (string)",
+          "disabled": false
+        },
+        {
+          "key": "content",
+          "type": "text",
+          "value": "Content",
+          "description": "Document content (string)",
+          "disabled": false
+        },
+        {
+          "key": "collection_id",
+          "type": "text",
+          "value": "id",
+          "description": "Selected collection (integer)",
+          "disabled": false
+        },
+        {
+          "key": "storage_id",
+          "type": "text",
+          "value": "id",
+          "description": "Document storage (integer)",
+          "disabled": false
+        },
+        {
+          "key": "scode-prefix",
+          "type": "text",
+          "value": "string",
+          "description": "example: scode-counter, scode-month",
+          "disabled": false
+        },
+        {
+          "key": "team_id",
+          "type": "text",
+          "value": "id",
+          "description": "Send from (integer)",
+          "disabled": false
+        },
+        {
+          "key": "teams",
+          "type": "text",
+          "value": "@team",
+          "description": "Recipients (split with comma) ex: teamname (@team1), teamname2 (@team2)",
+          "disabled": false
+        },
+        {
+          "key": "followers",
+          "type": "text",
+          "value": "@tag",
+          "description": "Followers",
+          "disabled": false
+        },
+        {
+          "key": "email",
+          "type": "text",
+          "value": "0",
+          "description": "Email notification: Yes (1), No (0)",
+          "disabled": false
+        },
+        {
+          "key": "notify",
+          "type": "text",
+          "value": "1",
+          "description": "Notification : Yes (1), No (0)",
+          "disabled": false
+        },
+        {
+          "key": "status",
+          "type": "text",
+          "value": "1",
+          "description": "Published (1) / Need review (0)",
+          "disabled": false
+        },
+        {
+          "key": "approvals",
+          "type": "text",
+          "value": "@tag",
+          "description": "Reviewers",
+          "disabled": false
+        },
+        {
+          "key": "sender_name",
+          "type": "text",
+          "value": "string",
+          "description": "Company/ Organization name (only valid for Receiving document)",
+          "disabled": false
+        },
+        {
+          "key": "sender_dept",
+          "type": "text",
+          "value": "string",
+          "description": "Team/deparment name (only valid for Receiving document)",
+          "disabled": false
+        },
+        {
+          "key": "sender_email",
+          "type": "text",
+          "value": "string",
+          "description": "Email address (only valid for Receiving document)",
+          "disabled": false
+        },
+        {
+          "key": "sender_phone",
+          "type": "text",
+          "value": "string",
+          "description": "Phone number (only valid for Receiving document)",
+          "disabled": false
+        },
+        {
+          "key": "sender_address",
+          "type": "text",
+          "value": "string",
+          "description": "Address (only valid for Receiving document)",
+          "disabled": false
+        },
+        {
+          "key": "sender_date",
+          "type": "text",
+          "value": "date",
+          "description": "Date (only valid for Receiving document)",
+          "disabled": false
+        },
+        {
+          "key": "sender_note",
+          "type": "text",
+          "value": "string",
+          "description": "More info (only valid for Receiving document)",
+          "disabled": false
+        },
+        {
+          "key": "ext_name_index",
+          "type": "text",
+          "value": "string",
+          "description": "index (0 -> 9) (only valid for Outgoing document)",
+          "disabled": false
+        },
+        {
+          "key": "ext_dept_index",
+          "type": "text",
+          "value": "string",
+          "description": "index (0 -> 9) (only valid for Outgoing document)",
+          "disabled": false
+        },
+        {
+          "key": "ext_email_index",
+          "type": "text",
+          "value": "string",
+          "description": "index (0 -> 9) (only valid for Outgoing document)",
+          "disabled": false
+        },
+        {
+          "key": "ext_note_index",
+          "type": "text",
+          "value": "string",
+          "description": "index (0 -> 9) (only valid for Outgoing document)",
+          "disabled": false
+        },
+        {
+          "key": "file-index",
+          "type": "file",
+          "value": "{{file_path}}",
+          "description": "index (0 -> 9)",
+          "disabled": false
+        },
+        {
+          "key": "tags",
+          "type": "text",
+          "value": "string",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "released_date",
+          "type": "text",
+          "value": "string",
+          "description": "Issued date EG: 12/12/2022",
+          "disabled": false
+        },
+        {
+          "key": "effective_date",
+          "type": "text",
+          "value": "string",
+          "description": "Effective date EG: 12/12/2022",
+          "disabled": false
+        },
+        {
+          "key": "expired_date",
+          "type": "text",
+          "value": "string",
+          "description": "Expired date EG: 12/12/2022",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "office-2",
+      "name": "Get documents",
+      "groupPath": [],
+      "method": "GET",
+      "url": "https://{BASE_OFFICE_DOMAIN}/extapi/v1/docs/get?access_token_v2={{office_access_token}}&page={page}",
+      "query": [
+        {
+          "key": "access_token_v2",
+          "value": "{{office_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "page",
+          "value": "{page}",
+          "description": "",
+          "disabled": false
+        }
+      ],
+      "description": "",
+      "bodyMode": "none",
+      "fields": [],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    }
+  ]
+}

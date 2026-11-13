@@ -1,0 +1,314 @@
+{
+  "slug": "inside",
+  "name": "Inside",
+  "version": "1.0",
+  "title": "API Base inside",
+  "source": "API Base inside.postman_collection.json",
+  "description": "# Introduction\nAPI của base inside",
+  "importedAt": "2026-11-07T05:06:45.394Z",
+  "requests": [
+    {
+      "id": "inside-1",
+      "name": "Create company news",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://inside.{{domain}}/extapi/v2/companynews/create",
+      "query": [],
+      "description": "",
+      "bodyMode": "formdata",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{inside_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "admin",
+          "description": "username of creator",
+          "disabled": false
+        },
+        {
+          "key": "name",
+          "type": "text",
+          "value": "Company news",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "content",
+          "type": "text",
+          "value": "Company news",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "disable_comment",
+          "type": "text",
+          "value": "yes",
+          "description": "yes || no",
+          "disabled": false
+        },
+        {
+          "key": "notify_email",
+          "type": "text",
+          "value": "yes",
+          "description": "yes || no",
+          "disabled": false
+        },
+        {
+          "key": "notify",
+          "type": "text",
+          "value": "yes",
+          "description": "yes || no",
+          "disabled": false
+        },
+        {
+          "key": "file-{index}",
+          "type": "file",
+          "value": "{{file_path}}",
+          "description": "index: 1 -> 10",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [
+        {
+          "name": "Default",
+          "body": ""
+        }
+      ],
+      "source": "postman"
+    },
+    {
+      "id": "inside-2",
+      "name": "Create update",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://inside.{{domain}}/extapi/v2/article/create",
+      "query": [],
+      "description": "",
+      "bodyMode": "formdata",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{inside_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "channel_id",
+          "type": "text",
+          "value": "1",
+          "description": "id of channel",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "admin",
+          "description": "username of creator",
+          "disabled": false
+        },
+        {
+          "key": "content",
+          "type": "text",
+          "value": "Thông báo",
+          "description": "content",
+          "disabled": false
+        },
+        {
+          "key": "file-{index}",
+          "type": "file",
+          "value": "{{file_path}}",
+          "description": "index: 1 -> 10",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [
+        {
+          "name": "Default",
+          "body": ""
+        }
+      ],
+      "source": "postman"
+    },
+    {
+      "id": "inside-3",
+      "name": "Get articles",
+      "groupPath": [],
+      "method": "GET",
+      "url": "https://inside.{{domain}}/extapi/v2/articles/get?access_token_v2={{inside_access_token}}&page=1",
+      "query": [
+        {
+          "key": "access_token_v2",
+          "value": "{{inside_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "page",
+          "value": "1",
+          "description": "1 -> N",
+          "disabled": false
+        }
+      ],
+      "description": "- 50 items per page\n    \n- Data of \"resource\" update is located in \"attachment\" field",
+      "bodyMode": "formdata",
+      "fields": [],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "inside-4",
+      "name": "Get company nes",
+      "groupPath": [],
+      "method": "GET",
+      "url": "https://inside.{{domain}}/extapi/v2/companynews/get?access_token_v2={{inside_access_token}}&page=1",
+      "query": [
+        {
+          "key": "access_token_v2",
+          "value": "{{inside_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "page",
+          "value": "1",
+          "description": "1 -> N",
+          "disabled": false
+        }
+      ],
+      "description": "- 50 items per page",
+      "bodyMode": "none",
+      "fields": [],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "inside-5",
+      "name": "Get events",
+      "groupPath": [],
+      "method": "GET",
+      "url": "https://inside.{{domain}}/extapi/v2/events/get?access_token_v2={{inside_access_token}}&page=1",
+      "query": [
+        {
+          "key": "access_token_v2",
+          "value": "{{inside_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "page",
+          "value": "1",
+          "description": "1 -> N",
+          "disabled": false
+        }
+      ],
+      "description": "- 50 items per page",
+      "bodyMode": "none",
+      "fields": [],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "inside-6",
+      "name": "Get polls",
+      "groupPath": [],
+      "method": "GET",
+      "url": "https://inside.{{domain}}/extapi/v2/polls/get?access_token_v2={{inside_access_token}}&page=1",
+      "query": [
+        {
+          "key": "access_token_v2",
+          "value": "{{inside_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "page",
+          "value": "1",
+          "description": "1 -> N",
+          "disabled": false
+        }
+      ],
+      "description": "- 50 items per page",
+      "bodyMode": "none",
+      "fields": [],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "inside-7",
+      "name": "Get topics",
+      "groupPath": [],
+      "method": "GET",
+      "url": "https://inside.{{domain}}/extapi/v2/topics/get?access_token_v2={{inside_access_token}}&page=1",
+      "query": [
+        {
+          "key": "access_token_v2",
+          "value": "{{inside_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "page",
+          "value": "1",
+          "description": "1 -> N",
+          "disabled": false
+        }
+      ],
+      "description": "- 50 items per page",
+      "bodyMode": "none",
+      "fields": [],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "inside-8",
+      "name": "Get channels",
+      "groupPath": [],
+      "method": "GET",
+      "url": "https://inside.{{domain}}/extapi/v2/channels/get?access_token_v2={{inside_access_token}}",
+      "query": [
+        {
+          "key": "access_token_v2",
+          "value": "{{inside_access_token}}",
+          "description": "",
+          "disabled": false
+        }
+      ],
+      "description": "",
+      "bodyMode": "none",
+      "fields": [],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+const fs=require('fs'),path=require('path');
+const c=JSON.parse(fs.readFileSync('C:/Users/Admin/Downloads/Base Account Public API.postman_collection.json','utf8').replace(/^\uFEFF/,''));
+const sensitive=k=>/token|password|secret|authorization|api[-_]?key/i.test(k);
+const out=[];
+function walk(items,group=''){for(const i of items||[]){if(i.item)walk(i.item,i.name);else if(i.request){const r=i.request;out.push({id:'account-'+(out.length+1),name:i.name,group,method:r.method,url:typeof r.url==='string'?r.url:r.url.raw,description:typeof r.description==='string'?r.description:r.description?.content||'',bodyMode:r.body?.mode||'none',fields:(r.body?.urlencoded||r.body?.formdata||[]).filter(f=>f.key).map(f=>({key:f.key,type:f.type||'text',value:sensitive(f.key)?'{{account_access_token}}':f.type==='file'?'{{file_path}}':f.value||'',description:typeof f.description==='string'?f.description:f.description?.content||'',disabled:!!f.disabled})),headers:(r.header||[]).map(h=>({key:h.key,value:sensitive(h.key)?'{{account_access_token}}':h.value,disabled:!!h.disabled})),responseCount:(i.response||[]).length})}}}
+walk(c.item);fs.writeFileSync(path.join(__dirname,'dist/account-v1.json'),JSON.stringify({name:c.info.name,requests:out},null,2));console.log('Imported Account requests:',out.length);

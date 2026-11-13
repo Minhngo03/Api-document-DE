@@ -1,0 +1,51 @@
+{
+  "slug": "sign",
+  "name": "Sign",
+  "version": "1.0",
+  "title": "SIGN API",
+  "source": "SIGN API.postman_collection.json",
+  "description": "",
+  "importedAt": "2026-11-07T05:06:45.394Z",
+  "requests": [
+    {
+      "id": "sign-1",
+      "name": "GET",
+      "groupPath": [
+        "Extapiv2"
+      ],
+      "method": "POST",
+      "url": "https://sign.{{domain}}/extapiv2/document/get",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{sign_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "start_date",
+          "type": "text",
+          "value": "01/07/2021",
+          "description": "propose date, format: dd/mm/YYYY",
+          "disabled": false
+        },
+        {
+          "key": "end_date",
+          "type": "text",
+          "value": "30/07/2021",
+          "description": "propose date, format: dd/mm/YYYY",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    }
+  ]
+}

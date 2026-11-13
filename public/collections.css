@@ -1,0 +1,30 @@
+.api-collection{border:1px solid var(--line);border-radius:8px;background:white;overflow:hidden;margin-top:8px}
+nav .collection-toggle{border-radius:0;padding:13px 10px;gap:8px;color:var(--ink)}
+nav .collection-toggle:hover{background:#f5f8ff}
+.collection-icon{font-size:19px;color:var(--blue);background:#edf3ff;border-radius:5px;padding:3px 6px}
+.collection-title{flex:1;font-weight:600;font-size:12px}
+.collection-title>span{display:block;font-size:8px;font-weight:400;color:var(--muted);margin-top:3px}
+.collection-count{font-size:9px;background:#edf3ff;color:var(--blue);border-radius:4px;padding:2px 5px}
+.collection-chevron{font-size:19px;color:#76869d;width:12px;text-align:center}
+.collection-children{border-top:1px solid var(--line);padding:0 5px 8px 9px;margin-left:13px;border-left:1px solid var(--line)}
+.collection-children[hidden]{display:none}
+nav .collection-children h3{font-size:8px;letter-spacing:.6px;margin:18px 5px 7px}
+nav .collection-children button{font-size:10px;padding:9px 6px;gap:6px}
+.collection-empty{font-size:10px;line-height:1.7;padding:5px;color:var(--muted)}
+.version-empty{border:1px dashed var(--line);border-radius:8px;padding:14px 12px;font-size:10px;color:var(--muted);line-height:1.9;margin:8px 0}
+.rework-subgroup{margin:7px 0 7px 3px;border-left:1px solid var(--line);padding-left:5px}
+.rework-subgroup summary{cursor:pointer;padding:9px 4px;font-size:10px;font-weight:600;color:#526074}
+.rework-subgroup summary span{float:right;color:var(--muted);font-size:9px;font-weight:400}
+.deprecated-mark{font-size:7px;color:#b57838;background:#fff3dd;border-radius:3px;padding:2px;overflow-wrap:anywhere}
+.api-folder{margin:7px 0}
+.api-folder>summary{cursor:pointer;display:flex;align-items:center;gap:7px;font-size:10px;font-weight:600;padding:9px 5px;color:#526074;list-style:none;border-radius:5px}
+.api-folder>summary::-webkit-details-marker{display:none}
+.api-folder>summary:before{content:'›';display:inline-block;font-size:15px;line-height:1;width:8px;transition:transform .15s}
+.api-folder[open]>summary:before{transform:rotate(90deg)}
+.api-folder>summary:hover{background:#f0f5ff;color:var(--blue)}
+.folder-label{min-width:0;overflow-wrap:anywhere;flex:1}
+.folder-count{font-size:9px;font-weight:400;color:var(--muted)}
+.folder-content{margin-left:9px;padding-left:7px;border-left:1px solid var(--line)}
+.folder-content .api-folder>summary{font-size:10px}
+.api-folder>summary:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+@media(max-width:720px){nav{max-height:280px}.collection-title>span{font-size:9px}}

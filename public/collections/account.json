@@ -1,0 +1,810 @@
+{
+  "slug": "account",
+  "name": "Account",
+  "version": "1.0",
+  "title": "Base Account Public API",
+  "source": "Base Account Public API.postman_collection.json",
+  "description": "",
+  "importedAt": "2026-11-07T05:06:45.381Z",
+  "requests": [
+    {
+      "id": "account-1",
+      "name": "Get All Users",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://account.{{domain}}/extapi/v1/users",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token_v2",
+          "type": "text",
+          "value": "{{account_access_token_v2}}",
+          "description": "",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "account-2",
+      "name": "Get All Groups (Units)",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://account.{{domain}}/extapi/v1/units",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token_v2",
+          "type": "text",
+          "value": "{{account_access_token_v2}}",
+          "description": "",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "account-3",
+      "name": "Get Group Detail By Path",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://account.{{domain}}/extapi/v1/group/get",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token_v2",
+          "type": "text",
+          "value": "{{account_access_token_v2}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "path",
+          "type": "text",
+          "value": "{{group_path}}",
+          "description": "path of group (required)",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "account-4",
+      "name": "Deactivate Account",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://account.{{domain}}/extapi/v1/user/deactivate",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token_v2",
+          "type": "text",
+          "value": "{{account_access_token_v2}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "@testbase4",
+          "description": "",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "account-5",
+      "name": "Create Account",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://account.{{domain}}/extapi/v1/user/create",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token_v2",
+          "type": "text",
+          "value": "{{account_access_token_v2}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "last_name",
+          "type": "text",
+          "value": "Doe",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "first_name",
+          "type": "text",
+          "value": "John",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "johndoe",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "email",
+          "type": "text",
+          "value": "demo@example.com",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "title",
+          "type": "text",
+          "value": "Developer",
+          "description": "",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "account-6",
+      "name": "Set direct managers",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://account.{{domain}}/extapi/v1/user/manager",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token_v2",
+          "type": "text",
+          "value": "{{account_access_token_v2}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "johndoe",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "manager",
+          "type": "text",
+          "value": "@testbase2 @testbase6",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "overwrite",
+          "type": "text",
+          "value": "0",
+          "description": "default 0 (keeps current managers and merge new ones)",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "account-7",
+      "name": "Search user by email",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://account.{{domain}}/extapi/v1/user/search.by.email",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token_v2",
+          "type": "text",
+          "value": "{{account_access_token_v2}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "email",
+          "type": "text",
+          "value": "demo@example.com",
+          "description": "",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "account-8",
+      "name": "Search user by username",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://account.{{domain}}/extapi/v1/user/search.by.username",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token_v2",
+          "type": "text",
+          "value": "{{account_access_token_v2}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "johndoe",
+          "description": "",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "account-9",
+      "name": "Set application users",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://account.{{domain}}/extapi/v1/subscription/users",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token_v2",
+          "type": "text",
+          "value": "{{account_access_token_v2}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "app",
+          "type": "text",
+          "value": "wework",
+          "description": "Target Application Name",
+          "disabled": false
+        },
+        {
+          "key": "usernames",
+          "type": "text",
+          "value": "@testbase2 @testbase6",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "teams",
+          "type": "text",
+          "value": "@marketing",
+          "description": "",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "account-10",
+      "name": "Update Account",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://account.{{domain}}/extapi/v1/user/edit",
+      "query": [],
+      "description": "",
+      "bodyMode": "formdata",
+      "fields": [
+        {
+          "key": "access_token_v2",
+          "type": "text",
+          "value": "{{account_access_token_v2}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "johndoe",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "last_name",
+          "type": "text",
+          "value": "Doe 2",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "first_name",
+          "type": "text",
+          "value": "John 3",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "title",
+          "type": "text",
+          "value": "Developer",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "address",
+          "type": "text",
+          "value": "Hanoi",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "image",
+          "type": "file",
+          "value": "{{file_path}}",
+          "description": "File (e.g: animage.png)",
+          "disabled": false
+        },
+        {
+          "key": "dob_day",
+          "type": "text",
+          "value": "1",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "dob_month",
+          "type": "text",
+          "value": "10",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "dob_year",
+          "type": "text",
+          "value": "1991",
+          "description": "",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "account-11",
+      "name": "Create Group",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://account.{{domain}}/extapi/v1/network/create",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token_v2",
+          "type": "text",
+          "value": "{{account_access_token_v2}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "path",
+          "type": "text",
+          "value": "newgroup2",
+          "description": "(required)",
+          "disabled": false
+        },
+        {
+          "key": "name",
+          "type": "text",
+          "value": "New Group 2",
+          "description": "(required)",
+          "disabled": false
+        },
+        {
+          "key": "leader",
+          "type": "text",
+          "value": "hpro",
+          "description": "(required)",
+          "disabled": false
+        },
+        {
+          "key": "about",
+          "type": "text",
+          "value": "Description of group 2",
+          "description": "(optional)",
+          "disabled": false
+        },
+        {
+          "key": "users",
+          "type": "text",
+          "value": "hpro1,hpro2,testma1,testma2",
+          "description": "list of usernames",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "account-12",
+      "name": "Add member to group",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://account.{{domain}}/extapi/v1/network/members.add",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token_v2",
+          "type": "text",
+          "value": "{{account_access_token_v2}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "usernames",
+          "type": "text",
+          "value": "johndoe,testbase9",
+          "description": "usernames separated by \",\" or \";\"",
+          "disabled": false
+        },
+        {
+          "key": "network",
+          "type": "text",
+          "value": "42",
+          "description": "ID of group",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "account-13",
+      "name": "Deactivate Multiple Accounts",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://account.{{domain}}/extapi/v1/user/deactivate.multiple",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token_v2",
+          "type": "text",
+          "value": "{{account_access_token_v2}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "usernames",
+          "type": "text",
+          "value": "quocphuong3, quocphuong4",
+          "description": "split by commas",
+          "disabled": false
+        },
+        {
+          "key": "emails",
+          "type": "text",
+          "value": "demo@example.com, demo@example.com",
+          "description": "split by commas",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "account-14",
+      "name": "Re-activate Multiple Accounts",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://account.{{domain}}/extapi/v1/user/reactivate.multiple",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token_v2",
+          "type": "text",
+          "value": "{{account_access_token_v2}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "usernames",
+          "type": "text",
+          "value": "quocphuong3, quocphuong4",
+          "description": "split by commas",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "account-15",
+      "name": "Create Multiple Accounts",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://account.{{domain}}/extapi/v1/user/create.multiple",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token_v2",
+          "type": "text",
+          "value": "{{account_access_token_v2}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "users",
+          "type": "text",
+          "value": "W3siZW1haWwiOiJ0ZXN0bWExQHRydWUtaHIubmV0IiwidXNlcm5hbWUiOiJ0ZXN0bWExIiwiZmlyc3RfbmFtZSI6IlRlc3QgMSIsImxhc3RfbmFtZSI6Ik1BMSIsInRpdGxlIjoidGVzdGVyIiwibWFuYWdlciI6Imhwcm85OTkiLCJkb2IiOiIxMVwvMDJcLzE5OTIiLCJwaG9uZSI6IjA5ODQzNTM0MjYyIiwiYWRkcmVzcyI6IkhhIERvbmcsIEhOIn0seyJlbWFpbCI6InRlc3RtYTJAdHJ1ZS1oci5uZXQiLCJ1c2VybmFtZSI6InRlc3RtYTIiLCJmaXJzdF9uYW1lIjoiVGVzdCAyIiwibGFzdF9uYW1lIjoiTUEyIiwidGl0bGUiOiJ0ZXN0ZXIiLCJtYW5hZ2VyIjoiaGZ6NDYiLCJkb2IiOiIwNlwvMDNcLzE5OTUiLCJwaG9uZSI6IjA5MzQ2MzQ2NDMyIiwiYWRkcmVzcyI6IkxvbmcgQmllbiwgSE4ifV0=",
+          "description": "base64_encoded JSON string of users[]",
+          "disabled": false
+        },
+        {
+          "key": "send_email",
+          "type": "text",
+          "value": "1",
+          "description": "default 0",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "account-16",
+      "name": "Get System Logs",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://account.{{domain}}/extapi/v1/syslogs/get",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token_v2",
+          "type": "text",
+          "value": "{{account_access_token_v2}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "action",
+          "type": "text",
+          "value": "account.create",
+          "description": "Type of action (account.create, account.deactivate,...)",
+          "disabled": false
+        },
+        {
+          "key": "label",
+          "type": "text",
+          "value": "account.10",
+          "description": "Label of logs (for example: account.{id} is account app's log related to user with id {id}) ",
+          "disabled": false
+        },
+        {
+          "key": "user",
+          "type": "text",
+          "value": "anusername",
+          "description": "Username that triggers the action",
+          "disabled": false
+        },
+        {
+          "key": "page",
+          "type": "text",
+          "value": "1",
+          "description": "Pageable results (default = 1 and each page has 50 logs)",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "account-17",
+      "name": "Remove User from Group",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://account.{{domain}}/extapi/v1/group/revoke",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token_v2",
+          "type": "text",
+          "value": "{{account_access_token_v2}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "anusername",
+          "description": "Username of user that needs to be removed",
+          "disabled": false
+        },
+        {
+          "key": "network",
+          "type": "text",
+          "value": "forfun",
+          "description": "Network path. Example: a network with URL https://account.{{domain}}/company/g/forfun will have \"forfun\" as its path.",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "account-18",
+      "name": "Get login history by username",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://account.{{domain}}/extapi/v1/user/logins",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token_v2",
+          "type": "text",
+          "value": "{{account_access_token_v2}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "anotherusername",
+          "description": "Username of user that needs to be extract login history",
+          "disabled": false
+        },
+        {
+          "key": "start_date",
+          "type": "text",
+          "value": "01/02/2026",
+          "description": "Start date (dd/mm/yyyy)",
+          "disabled": false
+        },
+        {
+          "key": "end_date",
+          "type": "text",
+          "value": "31/03/2026",
+          "description": "End date (dd/mm/yyyy)",
+          "disabled": false
+        },
+        {
+          "key": "page",
+          "type": "text",
+          "value": "1",
+          "description": "Max 500 records/1 page",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "account-19",
+      "name": "Get all login history",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://account.{{domain}}/extapi/v1/user/logins.all",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token_v2",
+          "type": "text",
+          "value": "{{account_access_token_v2}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "start_date",
+          "type": "text",
+          "value": "01/02/2026",
+          "description": "Start date (dd/mm/yyyy)",
+          "disabled": false
+        },
+        {
+          "key": "end_date",
+          "type": "text",
+          "value": "31/03/2026",
+          "description": "End date (dd/mm/yyyy)",
+          "disabled": false
+        },
+        {
+          "key": "page",
+          "type": "text",
+          "value": "1",
+          "description": "Max 500 records/1 page",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    }
+  ]
+}

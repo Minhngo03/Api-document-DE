@@ -1,0 +1,29 @@
+{
+  "info": {
+    "name": "Onboard - Public",
+    "description": "Transcribed from the published Postman documentation text supplied by the user (https://documenter.getpostman.com/view/11743220/2s9Ykoeh6n).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "List record",
+      "request": {
+        "method": "POST",
+        "url": "https://onboard.{{domain}}/extapi/v1/record/list",
+        "description": "Danh sách các bản ghi onboard",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "access_token_v2", "value": "{{onboard_access_token}}", "description": "" },
+            { "key": "status", "value": "", "description": "Trạng thái của bản ghi onboard - incompleted, review, ready, completed, pending" },
+            { "key": "start", "value": "", "description": "Thời gian bắt đầu onboard từ ngày - dạng timestamp" },
+            { "key": "end", "value": "", "description": "Thời gian bắt đầu onboard đến ngày - timestamp" },
+            { "key": "q", "value": "", "description": "Từ khóa để search" }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

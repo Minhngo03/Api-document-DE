@@ -1,0 +1,1840 @@
+{
+  "slug": "wework",
+  "name": "Wework",
+  "version": "1.0",
+  "title": "Wework Public API",
+  "source": "Wework Public API.postman_collection.json",
+  "description": "External APIs for Base Wework (version 3)",
+  "importedAt": "2026-11-07T05:06:45.386Z",
+  "requests": [
+    {
+      "id": "wework-1",
+      "name": "Manager add list",
+      "groupPath": [
+        "Project",
+        "Manager"
+      ],
+      "method": "POST",
+      "url": "https://wework.{{domain}}/extapi/v3/project/manager/add.list",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{wework_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "25",
+          "description": "id of project",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "@admin",
+          "description": "username of editor",
+          "disabled": false
+        },
+        {
+          "key": "users",
+          "type": "text",
+          "value": "@kien @hungkien",
+          "description": "list username add to manager",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "wework-2",
+      "name": "Manager set list",
+      "groupPath": [
+        "Project",
+        "Manager"
+      ],
+      "method": "POST",
+      "url": "https://wework.{{domain}}/extapi/v3/project/manager/set.list",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{wework_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "25",
+          "description": "id of project",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "@admin",
+          "description": "username of editor",
+          "disabled": false
+        },
+        {
+          "key": "users",
+          "type": "text",
+          "value": "@kien @hungkien",
+          "description": "list username change from member to manager",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "wework-3",
+      "name": "Manager exchange single",
+      "groupPath": [
+        "Project",
+        "Manager"
+      ],
+      "method": "POST",
+      "url": "https://wework.{{domain}}/extapi/v3/project/manager/exchange.single",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{wework_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "old_id",
+          "type": "text",
+          "value": "23",
+          "description": "id of old project",
+          "disabled": false
+        },
+        {
+          "key": "new_id",
+          "type": "text",
+          "value": "25",
+          "description": "id of new project",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "@admin",
+          "description": "username of editor",
+          "disabled": false
+        },
+        {
+          "key": "user",
+          "type": "text",
+          "value": "@kien",
+          "description": "single username exchange to another project as manager",
+          "disabled": false
+        },
+        {
+          "key": "remove_assign",
+          "type": "text",
+          "value": "",
+          "description": "Optional, value 1 to remove assign from all tasks in project if remove from project. Default value 0 to not remove assign",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "wework-4",
+      "name": "Member add list",
+      "groupPath": [
+        "Project",
+        "Member"
+      ],
+      "method": "POST",
+      "url": "https://wework.{{domain}}/extapi/v3/project/member/add.list",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{wework_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "25",
+          "description": "id of project",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "@admin",
+          "description": "username of editor",
+          "disabled": false
+        },
+        {
+          "key": "users",
+          "type": "text",
+          "value": "@kien @hungkien",
+          "description": "list username add to member",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "wework-5",
+      "name": "Member set list",
+      "groupPath": [
+        "Project",
+        "Member"
+      ],
+      "method": "POST",
+      "url": "https://wework.{{domain}}/extapi/v3/project/member/set.list",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{wework_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "25",
+          "description": "id of project",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "@admin",
+          "description": "username of editor",
+          "disabled": false
+        },
+        {
+          "key": "users",
+          "type": "text",
+          "value": "@kien @hungkien",
+          "description": "list username change from manager to member",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "wework-6",
+      "name": "Member exchange list",
+      "groupPath": [
+        "Project",
+        "Member"
+      ],
+      "method": "POST",
+      "url": "https://wework.{{domain}}/extapi/v3/project/member/exchange.list",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{wework_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "old_id",
+          "type": "text",
+          "value": "23",
+          "description": "id of old project",
+          "disabled": false
+        },
+        {
+          "key": "new_id",
+          "type": "text",
+          "value": "25",
+          "description": "id of new project",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "@admin",
+          "description": "username of editor",
+          "disabled": false
+        },
+        {
+          "key": "users",
+          "type": "text",
+          "value": "@hungkien @kien",
+          "description": "list username exchange to another project as member",
+          "disabled": false
+        },
+        {
+          "key": "remove_assign",
+          "type": "text",
+          "value": "",
+          "description": "Optional, value 1 to remove assign from all tasks in project if remove from project. Default value 0 to not remove assign",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "wework-7",
+      "name": "Remove list users in project",
+      "groupPath": [
+        "Project",
+        "User"
+      ],
+      "method": "POST",
+      "url": "https://wework.{{domain}}/extapi/v3/project/user/remove.list",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{wework_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "25",
+          "description": "Required, id of project",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "@admin",
+          "description": "Required, username of remover",
+          "disabled": false
+        },
+        {
+          "key": "users",
+          "type": "text",
+          "value": "@kien @giangchu",
+          "description": "Required, list username remove from project",
+          "disabled": false
+        },
+        {
+          "key": "remove_assign",
+          "type": "text",
+          "value": "1",
+          "description": "Optional, value 1 to remove assign from all tasks in project if remove from project. Default value 0 to not remove assign",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "wework-8",
+      "name": "Create new project",
+      "groupPath": [
+        "Project"
+      ],
+      "method": "POST",
+      "url": "https://wework.{{domain}}/extapi/v3/project/create",
+      "query": [],
+      "description": "Create new project",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{wework_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "@bachkien",
+          "description": "Required, username of creator",
+          "disabled": false
+        },
+        {
+          "key": "metatype",
+          "type": "text",
+          "value": "project",
+          "description": "\"project\" or \"team\"",
+          "disabled": false
+        },
+        {
+          "key": "name",
+          "type": "text",
+          "value": "Test project from API 1",
+          "description": "Required",
+          "disabled": false
+        },
+        {
+          "key": "external",
+          "type": "text",
+          "value": "0",
+          "description": "0: Inhouse, 1: Work with guest",
+          "disabled": false
+        },
+        {
+          "key": "owners",
+          "type": "text",
+          "value": "@bachkien",
+          "description": "Required, list username add to manager",
+          "disabled": false
+        },
+        {
+          "key": "teams",
+          "type": "text",
+          "value": "@product",
+          "description": "Optional, list team add to member (get all users in team setup in Base Account). Up to 500 users",
+          "disabled": false
+        },
+        {
+          "key": "followers",
+          "type": "text",
+          "value": "@tragiang, @hungkien",
+          "description": "Optional, list username add to member. Up to 500 users",
+          "disabled": false
+        },
+        {
+          "key": "content",
+          "type": "text",
+          "value": "Content for project",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "stime",
+          "type": "text",
+          "value": "01/03/2020",
+          "description": "format \"dd/mm/YYYY\"",
+          "disabled": false
+        },
+        {
+          "key": "etime",
+          "type": "text",
+          "value": "30/04/2020",
+          "description": "format \"dd/mm/YYYY\"",
+          "disabled": false
+        },
+        {
+          "key": "dept_id",
+          "type": "text",
+          "value": "4",
+          "description": "id of department",
+          "disabled": false
+        },
+        {
+          "key": "setting_email",
+          "type": "text",
+          "value": "1",
+          "description": "Optional, value 1 to enable all setting email of project. Default blank to disable all setting email",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/x-www-form-urlencoded",
+          "disabled": false
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "wework-9",
+      "name": "Edit project by ID",
+      "groupPath": [
+        "Project"
+      ],
+      "method": "POST",
+      "url": "https://wework.{{domain}}/extapi/v3/project/edit",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{wework_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "25",
+          "description": "id of project",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "@admin",
+          "description": "username of editor",
+          "disabled": false
+        },
+        {
+          "key": "name",
+          "type": "text",
+          "value": "Test project from API 1",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "content",
+          "type": "text",
+          "value": "Content for project",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "stime",
+          "type": "text",
+          "value": "01/03/2020",
+          "description": "format \"dd/mm/YYYY\"",
+          "disabled": false
+        },
+        {
+          "key": "etime",
+          "type": "text",
+          "value": "30/04/2020",
+          "description": "format \"dd/mm/YYYY\"",
+          "disabled": false
+        },
+        {
+          "key": "dept_id",
+          "type": "text",
+          "value": "4",
+          "description": "id of department",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "wework-10",
+      "name": "List all projects",
+      "groupPath": [
+        "Project"
+      ],
+      "method": "POST",
+      "url": "https://wework.{{domain}}/extapi/v3/project/list",
+      "query": [],
+      "description": "Get list of all projects by viewer",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{wework_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "page",
+          "type": "text",
+          "value": "0",
+          "description": "page id (count from 0)",
+          "disabled": false
+        },
+        {
+          "key": "items_per_page",
+          "type": "text",
+          "value": "",
+          "description": "can be blank (default 100)",
+          "disabled": false
+        },
+        {
+          "key": "include_private",
+          "type": "text",
+          "value": "0",
+          "description": "include private (personal) project or not, default 0",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/x-www-form-urlencoded",
+          "disabled": false
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "wework-11",
+      "name": "Get summary info of project by ID",
+      "groupPath": [
+        "Project"
+      ],
+      "method": "POST",
+      "url": "https://wework.{{domain}}/extapi/v3/project/get",
+      "query": [],
+      "description": "Get specific project by ID",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{wework_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "11",
+          "description": "id of project",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/x-www-form-urlencoded",
+          "disabled": false
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "wework-12",
+      "name": "Get detail of project by ID",
+      "groupPath": [
+        "Project"
+      ],
+      "method": "POST",
+      "url": "https://wework.{{domain}}/extapi/v3/project/get.full",
+      "query": [],
+      "description": "Get full project by ID (included tasks, subtasks)",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{wework_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "107838",
+          "description": "id of project",
+          "disabled": false
+        },
+        {
+          "key": "start",
+          "type": "text",
+          "value": "01/07/2020",
+          "description": "start of range created task, date value, format dd/mm/YYYY",
+          "disabled": false
+        },
+        {
+          "key": "end",
+          "type": "text",
+          "value": "30/07/2020",
+          "description": "end of range created task, date value, format dd/mm/YYYY",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "wework-13",
+      "name": "Create new task",
+      "groupPath": [
+        "Task"
+      ],
+      "method": "POST",
+      "url": "https://wework.{{domain}}/extapi/v3/task/create",
+      "query": [],
+      "description": "Create new task",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{wework_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "@admin",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "11",
+          "description": "id of project, can be empty (self project/private tasks)",
+          "disabled": false
+        },
+        {
+          "key": "tasklist_id",
+          "type": "text",
+          "value": "2",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "name",
+          "type": "text",
+          "value": "new task from API 222",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "content",
+          "type": "text",
+          "value": "task description",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "assign",
+          "type": "text",
+          "value": "@hungkien",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "followers",
+          "type": "text",
+          "value": "@giangchu",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "has_deadline",
+          "type": "text",
+          "value": "1",
+          "description": "0 or 1",
+          "disabled": false
+        },
+        {
+          "key": "deadline",
+          "type": "text",
+          "value": "20/05/2020",
+          "description": "format dd/mm/YYYY",
+          "disabled": false
+        },
+        {
+          "key": "deadline-time",
+          "type": "text",
+          "value": "15:45",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "status",
+          "type": "text",
+          "value": "0",
+          "description": "0 or 1",
+          "disabled": false
+        },
+        {
+          "key": "start_time",
+          "type": "text",
+          "value": "22/05/2020",
+          "description": "format dd/mm/YYYY",
+          "disabled": false
+        },
+        {
+          "key": "tags",
+          "type": "text",
+          "value": "base,wework,workflow,request,workplus",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "urgent",
+          "type": "text",
+          "value": "0",
+          "description": "0 or 1",
+          "disabled": false
+        },
+        {
+          "key": "custom_so_hop_dong",
+          "type": "text",
+          "value": "HD12345",
+          "description": "custom field, type text | custom_{input_key}",
+          "disabled": false
+        },
+        {
+          "key": "custom_gia_tri_hop_dong",
+          "type": "text",
+          "value": "150000000",
+          "description": "custom field, type int | custom_{input_key}",
+          "disabled": false
+        },
+        {
+          "key": "custom_ngay_ky-date",
+          "type": "text",
+          "value": "15/12/2021",
+          "description": "custom field, type datetime, date value, format dd/mm/YYYY | custom_{input_key}-date",
+          "disabled": false
+        },
+        {
+          "key": "custom_ngay_ky-time",
+          "type": "text",
+          "value": "15:05",
+          "description": "custom field, type datetime, time value, format H:i | custom_{input_key}-time",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "wework-14",
+      "name": "Edit task by ID",
+      "groupPath": [
+        "Task"
+      ],
+      "method": "POST",
+      "url": "https://wework.{{domain}}/extapi/v3/task/edit",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{wework_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "3082",
+          "description": "ID of task (required)",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "@admin",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "name",
+          "type": "text",
+          "value": "Hoàn thành API",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "content",
+          "type": "text",
+          "value": "Thực thi export API ra cho phần tích hợp",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "urgent",
+          "type": "text",
+          "value": "1",
+          "description": "1 / 0",
+          "disabled": false
+        },
+        {
+          "key": "tasklist_id",
+          "type": "text",
+          "value": "80",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "custom_so_hop_dong",
+          "type": "text",
+          "value": "HD12345",
+          "description": "custom field, type text | custom_{input_key}",
+          "disabled": false
+        },
+        {
+          "key": "custom_gia_tri_hop_dong",
+          "type": "text",
+          "value": "150000000",
+          "description": "custom field, type int | custom_{input_key}",
+          "disabled": false
+        },
+        {
+          "key": "custom_ngay_ky-date",
+          "type": "text",
+          "value": "15/12/2021",
+          "description": "custom field, type datetime, date value, format dd/mm/YYYY | custom_{input_key}-date",
+          "disabled": false
+        },
+        {
+          "key": "custom_ngay_ky-time",
+          "type": "text",
+          "value": "15:05",
+          "description": "custom field, type datetime, time value, format H:i | custom_{input_key}-time",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "wework-15",
+      "name": "Get task info by ID",
+      "groupPath": [
+        "Task"
+      ],
+      "method": "POST",
+      "url": "https://wework.{{domain}}/extapi/v3/task/get",
+      "query": [],
+      "description": "Detail of a task",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{wework_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "11",
+          "description": "id of task (required)",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "wework-16",
+      "name": "Mark done task",
+      "groupPath": [
+        "Task"
+      ],
+      "method": "POST",
+      "url": "https://wework.{{domain}}/extapi/v3/task/status/mark.done",
+      "query": [],
+      "description": "Create new task",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{wework_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "1564",
+          "description": "ID of task (required)",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "wework-17",
+      "name": "Load comments by task",
+      "groupPath": [
+        "Task"
+      ],
+      "method": "POST",
+      "url": "https://wework.{{domain}}/extapi/v3/task/comments",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{wework_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "task_id",
+          "type": "text",
+          "value": "1",
+          "description": "(required) ID of task",
+          "disabled": false
+        },
+        {
+          "key": "method",
+          "type": "text",
+          "value": "prev",
+          "description": "\"page\", \"prev\" or \"next\"",
+          "disabled": false
+        },
+        {
+          "key": "position",
+          "type": "text",
+          "value": "25",
+          "description": "last id of current comments",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "wework-18",
+      "name": "Get activity logs of task by ID",
+      "groupPath": [
+        "Task"
+      ],
+      "method": "POST",
+      "url": "https://wework.{{domain}}/extapi/v3/task/logs",
+      "query": [],
+      "description": "Detail activity logs old and new value of a task",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{wework_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "13",
+          "description": "ID of task (required)",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "wework-19",
+      "name": "Get custom table data in a task",
+      "groupPath": [
+        "Task"
+      ],
+      "method": "POST",
+      "url": "https://wework.{{domain}}/extapi/v3/task/custom.table",
+      "query": [],
+      "description": "Get info task, its project and custom fields table info",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{wework_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "108187",
+          "description": "Required, task id",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "wework-20",
+      "name": "Get tasks by project",
+      "groupPath": [
+        "Task"
+      ],
+      "method": "POST",
+      "url": "https://wework.{{domain}}/extapi/v3/task/project",
+      "query": [],
+      "description": "Get tasks inside a project",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{wework_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "108187",
+          "description": "Required, project / team id",
+          "disabled": false
+        },
+        {
+          "key": "page",
+          "type": "text",
+          "value": "1",
+          "description": "Optional , default is 0 ",
+          "disabled": false
+        },
+        {
+          "key": "metatype",
+          "type": "text",
+          "value": "task",
+          "description": "Optional, task or subtask, if not load both of types",
+          "disabled": false
+        },
+        {
+          "key": "created_from",
+          "type": "text",
+          "value": "20/12/2021",
+          "description": "Optional, date created task from",
+          "disabled": false
+        },
+        {
+          "key": "created_to",
+          "type": "text",
+          "value": "20/12/2021",
+          "description": "Optional, date created task to",
+          "disabled": false
+        },
+        {
+          "key": "updated_from",
+          "type": "text",
+          "value": "20/12/2021",
+          "description": "Optional, date last updated from",
+          "disabled": false
+        },
+        {
+          "key": "updated_to",
+          "type": "text",
+          "value": "20/12/2021",
+          "description": "Optional, date last updated to",
+          "disabled": false
+        },
+        {
+          "key": "limit",
+          "type": "text",
+          "value": "20",
+          "description": "Optional, number records per page, default 20, max 500",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "wework-21",
+      "name": "Add manager department",
+      "groupPath": [
+        "Department",
+        "Manager"
+      ],
+      "method": "POST",
+      "url": "https://wework.{{domain}}/extapi/v3/dept/manager/add",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{wework_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "@admin",
+          "description": "Required, username of editor",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "5",
+          "description": "Required, department id",
+          "disabled": false
+        },
+        {
+          "key": "owners",
+          "type": "text",
+          "value": "@kien @giangchu",
+          "description": "Required, list username add to manager",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/x-www-form-urlencoded",
+          "disabled": false
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "wework-22",
+      "name": "Remove manager department",
+      "groupPath": [
+        "Department",
+        "Manager"
+      ],
+      "method": "POST",
+      "url": "https://wework.{{domain}}/extapi/v3/dept/manager/remove",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{wework_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "@admin",
+          "description": "Required, username of remover",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "5",
+          "description": "Required, department id",
+          "disabled": false
+        },
+        {
+          "key": "owners",
+          "type": "text",
+          "value": "@kien @giangchu",
+          "description": "Required, list username remove",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/x-www-form-urlencoded",
+          "disabled": false
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "wework-23",
+      "name": "Get department info",
+      "groupPath": [
+        "Department"
+      ],
+      "method": "POST",
+      "url": "https://wework.{{domain}}/extapi/v3/dept/get",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{wework_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "5",
+          "description": "Required, department id",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/x-www-form-urlencoded",
+          "disabled": false
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "wework-24",
+      "name": "Get list department",
+      "groupPath": [
+        "Department"
+      ],
+      "method": "POST",
+      "url": "https://wework.{{domain}}/extapi/v3/dept/list",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{wework_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "page_id",
+          "type": "text",
+          "value": "",
+          "description": "Optional, page_id",
+          "disabled": false
+        },
+        {
+          "key": "limit",
+          "type": "text",
+          "value": "",
+          "description": "Optional, number records per page, default 100, max 500",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/x-www-form-urlencoded",
+          "disabled": false
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "wework-25",
+      "name": "Create new department",
+      "groupPath": [
+        "Department"
+      ],
+      "method": "POST",
+      "url": "https://wework.{{domain}}/extapi/v3/dept/create",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{wework_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "@admin",
+          "description": "Required, username of creator",
+          "disabled": false
+        },
+        {
+          "key": "name",
+          "type": "text",
+          "value": "Test department from API 2",
+          "description": "Required",
+          "disabled": false
+        },
+        {
+          "key": "owners",
+          "type": "text",
+          "value": "@kien @giangchu",
+          "description": "Optional, list username add to manager",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/x-www-form-urlencoded",
+          "disabled": false
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "wework-26",
+      "name": "Edit department by ID",
+      "groupPath": [
+        "Department"
+      ],
+      "method": "POST",
+      "url": "https://wework.{{domain}}/extapi/v3/dept/edit",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{wework_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "@admin",
+          "description": "Required, username of creator",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "5",
+          "description": "Required, department id",
+          "disabled": false
+        },
+        {
+          "key": "name",
+          "type": "text",
+          "value": "Test department from API 2",
+          "description": "Required",
+          "disabled": false
+        },
+        {
+          "key": "owners",
+          "type": "text",
+          "value": "@kien @giangchu",
+          "description": "Optional, list username add to manager. Not change list manager if post empty owners value",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/x-www-form-urlencoded",
+          "disabled": false
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "wework-27",
+      "name": "Remove department",
+      "groupPath": [
+        "Department"
+      ],
+      "method": "POST",
+      "url": "https://wework.{{domain}}/extapi/v3/dept/remove",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{wework_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "@admin",
+          "description": "Required, username of remover",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "5",
+          "description": "Required, department id",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/x-www-form-urlencoded",
+          "disabled": false
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "wework-28",
+      "name": "Get tasklist by ID",
+      "groupPath": [
+        "Tasklist"
+      ],
+      "method": "POST",
+      "url": "https://wework.{{domain}}/extapi/v3/tasklist/get",
+      "query": [],
+      "description": "Get list of all tasklists in specific project",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{wework_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "4",
+          "description": "id of tasklist",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "wework-29",
+      "name": "Create new tasklist",
+      "groupPath": [
+        "Tasklist"
+      ],
+      "method": "POST",
+      "url": "https://wework.{{domain}}/extapi/v3/tasklist/create",
+      "query": [],
+      "description": "Create a tasklist in project",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{wework_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "@admin",
+          "description": "username of creator (required)",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "4",
+          "description": "id of project (required)",
+          "disabled": false
+        },
+        {
+          "key": "name",
+          "type": "text",
+          "value": "ext api tasklist for project from pro",
+          "description": "(required)",
+          "disabled": false
+        },
+        {
+          "key": "content",
+          "type": "text",
+          "value": "tasklist description ",
+          "description": "description of tasklist (optional)",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "wework-30",
+      "name": "List all topics of project",
+      "groupPath": [
+        "Topic"
+      ],
+      "method": "POST",
+      "url": "https://wework.{{domain}}/extapi/v3/topic/list",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{wework_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "4",
+          "description": "id of project",
+          "disabled": false
+        },
+        {
+          "key": "page",
+          "type": "text",
+          "value": "",
+          "description": "Optional, page_id",
+          "disabled": false
+        },
+        {
+          "key": "per_page",
+          "type": "text",
+          "value": "10",
+          "description": "number of items per page",
+          "disabled": false
+        },
+        {
+          "key": "sort",
+          "type": "text",
+          "value": "oldest",
+          "description": "\"oldest\", \"create\" or (default) \"last_update\"",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "wework-31",
+      "name": "Get specific topic by ID",
+      "groupPath": [
+        "Topic"
+      ],
+      "method": "POST",
+      "url": "https://wework.{{domain}}/extapi/v3/topic/get",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{wework_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "1",
+          "description": "id of topic",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "wework-32",
+      "name": "List all tasks by user",
+      "groupPath": [
+        "User"
+      ],
+      "method": "POST",
+      "url": "https://wework.{{domain}}/extapi/v3/user/tasks",
+      "query": [],
+      "description": "Get my tasks (for mobile homepage)",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{wework_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "user",
+          "type": "text",
+          "value": "@admin",
+          "description": "support get user by username|user_id|email",
+          "disabled": false
+        },
+        {
+          "key": "page",
+          "type": "text",
+          "value": "",
+          "description": "Optional, page_id, 100 records per page",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/x-www-form-urlencoded",
+          "disabled": false
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "wework-33",
+      "name": "List all activites by user",
+      "groupPath": [
+        "User"
+      ],
+      "method": "POST",
+      "url": "https://wework.{{domain}}/extapi/v3/user/activities",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{wework_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "user",
+          "type": "text",
+          "value": "@admin",
+          "description": "support get user by username|user_id|email",
+          "disabled": false
+        },
+        {
+          "key": "page",
+          "type": "text",
+          "value": "",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "items_per_page",
+          "type": "text",
+          "value": "100",
+          "description": "(optional) default 100",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    }
+  ]
+}

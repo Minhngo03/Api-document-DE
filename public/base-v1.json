@@ -1,0 +1,33 @@
+{
+ "source":"Base Public API _ Base.vn.html",
+ "sourceUrl":"https://help.base.vn/support/solutions/articles/63000258324-base-public-api",
+ "collections":[
+  {"name":"Account","url":"https://documenter.getpostman.com/view/1623302/T1Dv6u6m?version=latest"},
+  {"name":"Wework","url":"https://documenter.getpostman.com/view/1345096/SztA68Az?version=latest"},
+  {"name":"Workflow","url":"https://documenter.getpostman.com/view/1345096/SWE84Hd1?version=latest"},
+  {"name":"Request","url":"https://documenter.getpostman.com/view/1345096/SzzheyWQ?version=latest"},
+  {"name":"Goal","url":"https://documenter.getpostman.com/view/11329832/TzecE5zg"},
+  {"name":"Sign","url":"https://documenter.getpostman.com/view/10632027/TzsWsUrj#6d2c3cea-33e1-4384-90df-4df3295ab501"},
+  {"name":"Inside","url":"https://documenter.getpostman.com/view/14010308/2s93CKPZyM"},
+  {"name":"Office","url":"https://documenter.getpostman.com/view/14010308/UUy4d5eu"},
+  {"name":"Meeting","url":"https://documenter.getpostman.com/view/1345096/2sA3kbfy2n"},
+  {"name":"Booking","url":"https://documenter.getpostman.com/view/14010308/2s93K1oKD6"},
+  {"name":"Square","url":"https://documenter.getpostman.com/view/1345096/2sAXqs83S8"},
+  {"name":"E-Hiring","url":"https://documenter.getpostman.com/view/30137628/2sAYdipA2D"},
+  {"name":"HRM","url":"https://documenter.getpostman.com/view/30137628/2sB3HoneRk"},
+  {"name":"Checkin","url":"https://documenter.getpostman.com/view/8031761/TW6upp88"},
+  {"name":"Onboard","url":"https://documenter.getpostman.com/view/11743220/2s9Ykoeh6n"},
+  {"name":"Timeoff","url":"https://documenter.getpostman.com/view/1345096/UyrHftXj"},
+  {"name":"Payroll","url":"https://documenter.getpostman.com/view/12068719/2s8YRmGrgf"},
+  {"name":"Schedule","url":"https://documenter.getpostman.com/view/11743220/2s9Ykocgfc"},
+  {"name":"Overtime","url":"https://documenter.getpostman.com/view/25866349/2sA3XTfft2"},
+  {"name":"Finance","shared":true,"url":"https://documenter.getpostman.com/view/26402107/2s9YsGiYxE#intro"},
+  {"name":"Expense","shared":true,"url":"https://documenter.getpostman.com/view/26402107/2s9YsGiYxE#intro"},
+  {"name":"Income","shared":true,"url":"https://documenter.getpostman.com/view/26402107/2s9YsGiYxE#intro"},
+  {"name":"Asset","shared":true,"url":"https://documenter.getpostman.com/view/26402107/2s9YsGiYxE#intro"},
+  {"name":"Bankfeed","shared":true,"url":"https://documenter.getpostman.com/view/26402107/2s9YsGiYxE#intro"},
+  {"name":"Service","url":"https://documenter.getpostman.com/view/24787730/2sB2cYcfdo"},
+  {"name":"Table","url":"https://documenter.getpostman.com/view/1345096/2sB3QCSYsG"},
+  {"name":"CRM","url":"https://basecrm-standard.apidocs.rework.site/home"}
+ ]
+}

@@ -1,0 +1,1609 @@
+{
+  "slug": "goal",
+  "name": "Goal",
+  "version": "1.0",
+  "title": "Base Goal - Public APIs",
+  "source": "Base Goal - Public APIs.postman_collection.json",
+  "description": "External APIs for Base Goal (version 1)",
+  "importedAt": "2026-11-07T05:06:45.389Z",
+  "requests": [
+    {
+      "id": "goal-1",
+      "name": "Get summary info of cycle by path",
+      "groupPath": [
+        "Cycle"
+      ],
+      "method": "POST",
+      "url": "https://goal.{{domain}}/extapi/v1/cycle/get.full",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{goal_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "path",
+          "type": "text",
+          "value": "thang-12021-6",
+          "description": "path of cycle",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "goal-2",
+      "name": "Get all checkins of cycle by path",
+      "groupPath": [
+        "Cycle"
+      ],
+      "method": "POST",
+      "url": "https://goal.{{domain}}/extapi/v1/cycle/checkins",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{goal_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "path",
+          "type": "text",
+          "value": "thang-12021-6",
+          "description": "path of cycle",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "goal-3",
+      "name": "Get all krs of cycle by path",
+      "groupPath": [
+        "Cycle"
+      ],
+      "method": "POST",
+      "url": "https://goal.{{domain}}/extapi/v1/cycle/krs",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{goal_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "path",
+          "type": "text",
+          "value": "thang-12021-6",
+          "description": "path of cycle",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "goal-4",
+      "name": "Get all reviews of cycle by path",
+      "groupPath": [
+        "Cycle"
+      ],
+      "method": "POST",
+      "url": "https://goal.{{domain}}/extapi/v1/cycle/reviews",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{goal_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "path",
+          "type": "text",
+          "value": "thang-12021-6",
+          "description": "path of cycle",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "goal-5",
+      "name": "Get detail of cycle by path",
+      "groupPath": [
+        "Cycle"
+      ],
+      "method": "POST",
+      "url": "https://goal.{{domain}}/extapi/v1/cycle/get",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{goal_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "path",
+          "type": "text",
+          "value": "thang-12021-6",
+          "description": "path of cycle",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "goal-6",
+      "name": "List all cycles",
+      "groupPath": [
+        "Cycle"
+      ],
+      "method": "POST",
+      "url": "https://goal.{{domain}}/extapi/v1/cycle/list",
+      "query": [
+        {
+          "key": "access_token",
+          "value": "{{goal_access_token}}",
+          "description": "",
+          "disabled": true
+        },
+        {
+          "key": "path",
+          "value": "thang-12021-6",
+          "description": "",
+          "disabled": true
+        }
+      ],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{goal_access_token}}",
+          "description": "",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "goal-7",
+      "name": "Create a new cycle",
+      "groupPath": [
+        "Cycle"
+      ],
+      "method": "POST",
+      "url": "https://goal.{{domain}}/extapi/v1/cycle/create",
+      "query": [],
+      "description": "",
+      "bodyMode": "formdata",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{goal_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "@admin2",
+          "description": "username of creator",
+          "disabled": false
+        },
+        {
+          "key": "name",
+          "type": "text",
+          "value": "Tháng 4/2023",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "owners",
+          "type": "text",
+          "value": "@admin @mspolice @hangbui",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "metatype",
+          "type": "text",
+          "value": "monthly",
+          "description": "monthly, quarterly or yearly",
+          "disabled": false
+        },
+        {
+          "key": "year",
+          "type": "text",
+          "value": "2023",
+          "description": "from 2018 to 2050",
+          "disabled": false
+        },
+        {
+          "key": "period",
+          "type": "text",
+          "value": "T4",
+          "description": "monthly: from T1 to T12, quarterly: from Q1 to Q4",
+          "disabled": false
+        },
+        {
+          "key": "kpis",
+          "type": "text",
+          "value": "revenues, customers",
+          "description": "company kpi targets by metric codes",
+          "disabled": false
+        },
+        {
+          "key": "content",
+          "type": "text",
+          "value": "",
+          "description": "",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "goal-8",
+      "name": "Get detail of target by ID",
+      "groupPath": [
+        "Target"
+      ],
+      "method": "POST",
+      "url": "https://goal.{{domain}}/extapi/v1/target/get",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{goal_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "141",
+          "description": "",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "goal-9",
+      "name": "Get summary info of target by ID",
+      "groupPath": [
+        "Target"
+      ],
+      "method": "POST",
+      "url": "https://goal.{{domain}}/extapi/v1/target/get.full",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{goal_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "141",
+          "description": "",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "goal-10",
+      "name": "Create company okr target",
+      "groupPath": [
+        "Target"
+      ],
+      "method": "POST",
+      "url": "https://goal.{{domain}}/extapi/v1/target/create/okr.company",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{goal_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "cycle_path",
+          "type": "text",
+          "value": "thang-42021-10",
+          "description": "required, path of cycle",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "admin",
+          "description": "required, username of creator",
+          "disabled": false
+        },
+        {
+          "key": "name",
+          "type": "text",
+          "value": "Company okr target",
+          "description": "required, ",
+          "disabled": false
+        },
+        {
+          "key": "assignee",
+          "type": "text",
+          "value": "mspolice",
+          "description": "required, username of assignee",
+          "disabled": false
+        },
+        {
+          "key": "followers",
+          "type": "text",
+          "value": "admin, hangbui",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "start_time",
+          "type": "text",
+          "value": "22/6/21",
+          "description": "default start time of cycle. format dd/mm/yyyy",
+          "disabled": false
+        },
+        {
+          "key": "end_time",
+          "type": "text",
+          "value": "22/7/21",
+          "description": "default end time of cycle. format dd/mm/yyyy",
+          "disabled": false
+        },
+        {
+          "key": "committed",
+          "type": "text",
+          "value": "0",
+          "description": "1: committed, 0: aspirational",
+          "disabled": false
+        },
+        {
+          "key": "weight",
+          "type": "text",
+          "value": "2",
+          "description": "default 1",
+          "disabled": false
+        },
+        {
+          "key": "status",
+          "type": "text",
+          "value": "0",
+          "description": "1: active, 0: draft",
+          "disabled": false
+        },
+        {
+          "key": "privacy",
+          "type": "text",
+          "value": "1",
+          "description": "1: public, 0:private",
+          "disabled": false
+        },
+        {
+          "key": "depts_to_view",
+          "type": "text",
+          "value": "bophanphattriensanpham, bophanbanhang",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "content",
+          "type": "text",
+          "value": "",
+          "description": "description",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "goal-11",
+      "name": "Create dept okr target",
+      "groupPath": [
+        "Target"
+      ],
+      "method": "POST",
+      "url": "https://goal.{{domain}}/extapi/v1/target/create/okr.dept",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{goal_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "cycle_path",
+          "type": "text",
+          "value": "thang-42021-10",
+          "description": "required, path of cycle",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "admin",
+          "description": "required, username of creator",
+          "disabled": false
+        },
+        {
+          "key": "dept_code",
+          "type": "text",
+          "value": "bophanbanhang",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "name",
+          "type": "text",
+          "value": "Dept okr target",
+          "description": "required, ",
+          "disabled": false
+        },
+        {
+          "key": "assignee",
+          "type": "text",
+          "value": "mspolice",
+          "description": "required, username of assignee",
+          "disabled": false
+        },
+        {
+          "key": "followers",
+          "type": "text",
+          "value": "admin, hangbui",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "start_time",
+          "type": "text",
+          "value": "22/6/2021",
+          "description": "default start time of cycle. format dd/mm/yyyy",
+          "disabled": false
+        },
+        {
+          "key": "end_time",
+          "type": "text",
+          "value": "22/7/2021",
+          "description": "default end time of cycle. format dd/mm/yyyy",
+          "disabled": false
+        },
+        {
+          "key": "committed",
+          "type": "text",
+          "value": "1",
+          "description": "1: committed, 0: aspirational",
+          "disabled": false
+        },
+        {
+          "key": "weight",
+          "type": "text",
+          "value": "2",
+          "description": "default 1",
+          "disabled": false
+        },
+        {
+          "key": "content",
+          "type": "text",
+          "value": "aaaaaaaaaa",
+          "description": "description",
+          "disabled": false
+        },
+        {
+          "key": "parent_id",
+          "type": "text",
+          "value": "154",
+          "description": "id of parent target",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "goal-12",
+      "name": "Create team okr target",
+      "groupPath": [
+        "Target"
+      ],
+      "method": "POST",
+      "url": "https://goal.{{domain}}/extapi/v1/target/create/okr.team",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{goal_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "cycle_path",
+          "type": "text",
+          "value": "thang-42021-10",
+          "description": "required, path of cycle",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "admin",
+          "description": "required, username of creator",
+          "disabled": false
+        },
+        {
+          "key": "team_code",
+          "type": "text",
+          "value": "php-team-bk",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "name",
+          "type": "text",
+          "value": "Team okr target",
+          "description": "required, ",
+          "disabled": false
+        },
+        {
+          "key": "assignee",
+          "type": "text",
+          "value": "mspolice",
+          "description": "required, username of assignee",
+          "disabled": false
+        },
+        {
+          "key": "followers",
+          "type": "text",
+          "value": "admin, hangbui",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "start_time",
+          "type": "text",
+          "value": "22/6/2021",
+          "description": "default start time of cycle. format dd/mm/yyyy",
+          "disabled": false
+        },
+        {
+          "key": "end_time",
+          "type": "text",
+          "value": "22/7/2021",
+          "description": "default end time of cycle. format dd/mm/yyyy",
+          "disabled": false
+        },
+        {
+          "key": "committed",
+          "type": "text",
+          "value": "1",
+          "description": "1: committed, 0: aspirational",
+          "disabled": false
+        },
+        {
+          "key": "status",
+          "type": "text",
+          "value": "0",
+          "description": "1: active, 0: draft",
+          "disabled": false
+        },
+        {
+          "key": "weight",
+          "type": "text",
+          "value": "2",
+          "description": "default 1",
+          "disabled": false
+        },
+        {
+          "key": "parent_id",
+          "type": "text",
+          "value": "",
+          "description": "id of parent target",
+          "disabled": false
+        },
+        {
+          "key": "content",
+          "type": "text",
+          "value": "description about this target",
+          "description": "description",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "goal-13",
+      "name": "Create company kpi target",
+      "groupPath": [
+        "Target"
+      ],
+      "method": "POST",
+      "url": "https://goal.{{domain}}/extapi/v1/target/create/kpi.company",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{goal_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "cycle_path",
+          "type": "text",
+          "value": "thang-42021-10",
+          "description": "required, path of cycle",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "admin",
+          "description": "required, username of creator",
+          "disabled": false
+        },
+        {
+          "key": "metric_code",
+          "type": "text",
+          "value": "revenues",
+          "description": "required",
+          "disabled": false
+        },
+        {
+          "key": "target",
+          "type": "text",
+          "value": "2000000000",
+          "description": "required",
+          "disabled": false
+        },
+        {
+          "key": "assignee",
+          "type": "text",
+          "value": "mspolice",
+          "description": "required, username of assignee",
+          "disabled": false
+        },
+        {
+          "key": "followers",
+          "type": "text",
+          "value": "admin, hangbui",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "start_time",
+          "type": "text",
+          "value": "22/6/21",
+          "description": "default start time of cycle. format dd/mm/yyyy",
+          "disabled": false
+        },
+        {
+          "key": "end_time",
+          "type": "text",
+          "value": "22/9/21",
+          "description": "default end time of cycle. format dd/mm/yyyy",
+          "disabled": false
+        },
+        {
+          "key": "privacy",
+          "type": "text",
+          "value": "0",
+          "description": "1: public, 0:private",
+          "disabled": false
+        },
+        {
+          "key": "depts_to_view",
+          "type": "text",
+          "value": "bophanphattriensanpham, bophanbanhang",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "content",
+          "type": "text",
+          "value": "description about company kpi target",
+          "description": "description",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "goal-14",
+      "name": "Create dept kpi target",
+      "groupPath": [
+        "Target"
+      ],
+      "method": "POST",
+      "url": "https://goal.{{domain}}/extapi/v1/target/create/kpi.dept",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{goal_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "cycle_path",
+          "type": "text",
+          "value": "thang-42021-10",
+          "description": "required, path of cycle",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "admin",
+          "description": "required, username of creator",
+          "disabled": false
+        },
+        {
+          "key": "dept_code",
+          "type": "text",
+          "value": "bophankiemthu",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "metric_code",
+          "type": "text",
+          "value": "revenues",
+          "description": "required",
+          "disabled": false
+        },
+        {
+          "key": "target",
+          "type": "text",
+          "value": "4000000000",
+          "description": "required",
+          "disabled": false
+        },
+        {
+          "key": "assignee",
+          "type": "text",
+          "value": "mspolice",
+          "description": "required, username of assignee",
+          "disabled": false
+        },
+        {
+          "key": "followers",
+          "type": "text",
+          "value": "admin, hangbui",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "start_time",
+          "type": "text",
+          "value": "22/6/21",
+          "description": "default start time of cycle. format dd/mm/yyyy",
+          "disabled": false
+        },
+        {
+          "key": "end_time",
+          "type": "text",
+          "value": "22/9/21",
+          "description": "default end time of cycle. format dd/mm/yyyy",
+          "disabled": false
+        },
+        {
+          "key": "content",
+          "type": "text",
+          "value": "description about company kpi target",
+          "description": "description",
+          "disabled": false
+        },
+        {
+          "key": "parent_id",
+          "type": "text",
+          "value": "",
+          "description": "",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "goal-15",
+      "name": "Create team kpi target",
+      "groupPath": [
+        "Target"
+      ],
+      "method": "POST",
+      "url": "https://goal.{{domain}}/extapi/v1/target/create/kpi.team",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{goal_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "cycle_path",
+          "type": "text",
+          "value": "thang-42021-10",
+          "description": "required, path of cycle",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "admin",
+          "description": "required, username of creator",
+          "disabled": false
+        },
+        {
+          "key": "team_code",
+          "type": "text",
+          "value": "php-team-bk",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "metric_code",
+          "type": "text",
+          "value": "revenues",
+          "description": "required",
+          "disabled": false
+        },
+        {
+          "key": "target",
+          "type": "text",
+          "value": "4000000000",
+          "description": "required",
+          "disabled": false
+        },
+        {
+          "key": "assignee",
+          "type": "text",
+          "value": "mspolice",
+          "description": "required, username of assignee",
+          "disabled": false
+        },
+        {
+          "key": "followers",
+          "type": "text",
+          "value": "admin, hangbui",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "start_time",
+          "type": "text",
+          "value": "22/6/21",
+          "description": "default start time of cycle. format dd/mm/yyyy",
+          "disabled": false
+        },
+        {
+          "key": "end_time",
+          "type": "text",
+          "value": "22/9/21",
+          "description": "default end time of cycle. format dd/mm/yyyy",
+          "disabled": false
+        },
+        {
+          "key": "content",
+          "type": "text",
+          "value": "description about company kpi target",
+          "description": "description",
+          "disabled": false
+        },
+        {
+          "key": "parent_id",
+          "type": "text",
+          "value": "13",
+          "description": "",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "goal-16",
+      "name": "Get detail of goal by ID",
+      "groupPath": [
+        "Goal"
+      ],
+      "method": "POST",
+      "url": "https://goal.{{domain}}/extapi/v1/goal/get",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{goal_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "141",
+          "description": "",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "goal-17",
+      "name": "Get summary info of goal by ID",
+      "groupPath": [
+        "Goal"
+      ],
+      "method": "POST",
+      "url": "https://goal.{{domain}}/extapi/v1/goal/get.full",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{goal_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "141",
+          "description": "",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "goal-18",
+      "name": "Create okr goal",
+      "groupPath": [
+        "Goal"
+      ],
+      "method": "POST",
+      "url": "https://goal.{{domain}}/extapi/v1/goal/create.okr",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{goal_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "cycle_path",
+          "type": "text",
+          "value": "thang-42021-10",
+          "description": "required, path of cycle",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "admin",
+          "description": "required, username of creator",
+          "disabled": false
+        },
+        {
+          "key": "team_code",
+          "type": "text",
+          "value": "php-team-bk",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "name",
+          "type": "text",
+          "value": "Personal goal",
+          "description": "required, ",
+          "disabled": false
+        },
+        {
+          "key": "assignee",
+          "type": "text",
+          "value": "hangbui",
+          "description": "required, username of assignee",
+          "disabled": false
+        },
+        {
+          "key": "watchers",
+          "type": "text",
+          "value": "admin, vitran, linhcao",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "start_time",
+          "type": "text",
+          "value": "22/6/2021",
+          "description": "default start time of cycle. format dd/mm/yyyy",
+          "disabled": false
+        },
+        {
+          "key": "end_time",
+          "type": "text",
+          "value": "22/7/2021",
+          "description": "default end time of cycle. format dd/mm/yyyy",
+          "disabled": false
+        },
+        {
+          "key": "committed",
+          "type": "text",
+          "value": "1",
+          "description": "1: committed, 0: aspirational",
+          "disabled": false
+        },
+        {
+          "key": "status",
+          "type": "text",
+          "value": "0",
+          "description": "1: active, 0: draft",
+          "disabled": false
+        },
+        {
+          "key": "weight",
+          "type": "text",
+          "value": "2",
+          "description": "default 1",
+          "disabled": false
+        },
+        {
+          "key": "content",
+          "type": "text",
+          "value": "description about this target",
+          "description": "description",
+          "disabled": false
+        },
+        {
+          "key": "parent_id",
+          "type": "text",
+          "value": "",
+          "description": "id of parent target",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "goal-19",
+      "name": "Create kpi goal",
+      "groupPath": [
+        "Goal"
+      ],
+      "method": "POST",
+      "url": "https://goal.{{domain}}/extapi/v1/goal/create.kpi",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{goal_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "cycle_path",
+          "type": "text",
+          "value": "thang-42021-10",
+          "description": "required, path of cycle",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "admin",
+          "description": "required, username of creator",
+          "disabled": false
+        },
+        {
+          "key": "team_code",
+          "type": "text",
+          "value": "php-team-dat-khuc",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "metric_code",
+          "type": "text",
+          "value": "revenues",
+          "description": "required",
+          "disabled": false
+        },
+        {
+          "key": "target",
+          "type": "text",
+          "value": "4000000000",
+          "description": "required",
+          "disabled": false
+        },
+        {
+          "key": "assignee",
+          "type": "text",
+          "value": "ngocle",
+          "description": "required, username of assignee",
+          "disabled": false
+        },
+        {
+          "key": "watchers",
+          "type": "text",
+          "value": "admin, hangbui",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "start_time",
+          "type": "text",
+          "value": "22/6/21",
+          "description": "default start time of cycle. format dd/mm/yyyy",
+          "disabled": false
+        },
+        {
+          "key": "end_time",
+          "type": "text",
+          "value": "22/9/21",
+          "description": "default end time of cycle. format dd/mm/yyyy",
+          "disabled": false
+        },
+        {
+          "key": "weight",
+          "type": "text",
+          "value": "",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "status",
+          "type": "text",
+          "value": "",
+          "description": "1: active, 0: draft",
+          "disabled": false
+        },
+        {
+          "key": "content",
+          "type": "text",
+          "value": "description about company kpi target",
+          "description": "description",
+          "disabled": false
+        },
+        {
+          "key": "parent_id",
+          "type": "text",
+          "value": "169",
+          "description": "id of parent target",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "goal-20",
+      "name": "Get detail of kr by ID",
+      "groupPath": [
+        "Key result"
+      ],
+      "method": "POST",
+      "url": "https://goal.{{domain}}/extapi/v1/kr/get",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{goal_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "35",
+          "description": "",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "goal-21",
+      "name": "Create a new kr",
+      "groupPath": [
+        "Key result"
+      ],
+      "method": "POST",
+      "url": "https://goal.{{domain}}/extapi/v1/kr/create",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{goal_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "admin",
+          "description": "username of creator",
+          "disabled": false
+        },
+        {
+          "key": "parent_id",
+          "type": "text",
+          "value": "118",
+          "description": "id of linked goal",
+          "disabled": false
+        },
+        {
+          "key": "name",
+          "type": "text",
+          "value": "KR percentage",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "assignee",
+          "type": "text",
+          "value": "mspolice",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "metatype",
+          "type": "text",
+          "value": "percentage",
+          "description": "percentage or metric",
+          "disabled": false
+        },
+        {
+          "key": "workload",
+          "type": "text",
+          "value": "5",
+          "description": "Estimated workload",
+          "disabled": false
+        },
+        {
+          "key": "start_time",
+          "type": "text",
+          "value": "22/6/2021",
+          "description": "default start time of goal",
+          "disabled": false
+        },
+        {
+          "key": "end_time",
+          "type": "text",
+          "value": "28/6/2021",
+          "description": "default end time of goal",
+          "disabled": false
+        },
+        {
+          "key": "metric_code",
+          "type": "text",
+          "value": "revenues",
+          "description": "apply for metric kr",
+          "disabled": false
+        },
+        {
+          "key": "target",
+          "type": "text",
+          "value": "5000000",
+          "description": "apply for metric kr",
+          "disabled": false
+        },
+        {
+          "key": "initial",
+          "type": "text",
+          "value": "",
+          "description": "apply for metric kr",
+          "disabled": false
+        },
+        {
+          "key": "content",
+          "type": "text",
+          "value": "description about this kr",
+          "description": "",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "goal-22",
+      "name": "Checkin to kpi goal",
+      "groupPath": [
+        "Checkin"
+      ],
+      "method": "POST",
+      "url": "https://goal.{{domain}}/extapi/v1/checkin/goal.kpi",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{goal_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "admin",
+          "description": "username of creator",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "120",
+          "description": "required, id of kpi goal",
+          "disabled": false
+        },
+        {
+          "key": "date",
+          "type": "text",
+          "value": "24/6/2021",
+          "description": "checkin date. format dd/mm/yyyy",
+          "disabled": false
+        },
+        {
+          "key": "value",
+          "type": "text",
+          "value": "40000000",
+          "description": "required, update value",
+          "disabled": false
+        },
+        {
+          "key": "name",
+          "type": "text",
+          "value": "Checkin to this goal",
+          "description": "required, what has been done",
+          "disabled": false
+        },
+        {
+          "key": "content",
+          "type": "text",
+          "value": "",
+          "description": "extra description",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "goal-23",
+      "name": "Checkin to kr",
+      "groupPath": [
+        "Checkin"
+      ],
+      "method": "POST",
+      "url": "https://goal.{{domain}}/extapi/v1/checkin/kr",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{goal_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "admin",
+          "description": "username of creator",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "37",
+          "description": "required, id of percentage kr",
+          "disabled": false
+        },
+        {
+          "key": "date",
+          "type": "text",
+          "value": "25/6/2021",
+          "description": "checkin date. format dd/mm/yyyy",
+          "disabled": false
+        },
+        {
+          "key": "value",
+          "type": "text",
+          "value": "50000000",
+          "description": "required, progression update",
+          "disabled": false
+        },
+        {
+          "key": "name",
+          "type": "text",
+          "value": "",
+          "description": "required, what has been done",
+          "disabled": false
+        },
+        {
+          "key": "confidence",
+          "type": "text",
+          "value": "sure",
+          "description": "low, average, high, sure",
+          "disabled": false
+        },
+        {
+          "key": "workload",
+          "type": "text",
+          "value": "5",
+          "description": "how long does it take",
+          "disabled": false
+        },
+        {
+          "key": "content",
+          "type": "text",
+          "value": "",
+          "description": "extra description",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    }
+  ]
+}

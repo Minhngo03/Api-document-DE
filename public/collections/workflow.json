@@ -1,0 +1,950 @@
+{
+  "slug": "workflow",
+  "name": "Workflow",
+  "version": "1.0",
+  "title": "Workflow Public API",
+  "source": "Workflow Public API.postman_collection.json",
+  "description": "External APIs for Base Workflow",
+  "importedAt": "2026-11-07T05:06:45.391Z",
+  "requests": [
+    {
+      "id": "workflow-1",
+      "name": "Get posts of job",
+      "groupPath": [
+        "Job",
+        "Post"
+      ],
+      "method": "POST",
+      "url": "https://workflow.{{domain}}/extapi/v1/job/post/load",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{workflow_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "2202",
+          "description": "required, id of job",
+          "disabled": false
+        },
+        {
+          "key": "last_id",
+          "type": "text",
+          "value": "912",
+          "description": "optional, default is for loading the newest posts, another for loading comments older than post with 'last_id'\nAPI support get 10 posts in each API request",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "workflow-2",
+      "name": "Get comments of job",
+      "groupPath": [
+        "Job",
+        "Comment"
+      ],
+      "method": "POST",
+      "url": "https://workflow.{{domain}}/extapi/v1/job/comment/load",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{workflow_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "hid",
+          "type": "text",
+          "value": "MjQzLnBvc3Rzt",
+          "description": "required, hid of a post in job",
+          "disabled": false
+        },
+        {
+          "key": "method",
+          "type": "text",
+          "value": "prev",
+          "description": "optional, default is 'page', supported values 'page', 'prev'",
+          "disabled": false
+        },
+        {
+          "key": "position",
+          "type": "text",
+          "value": "912",
+          "description": "optional, default is 0, depends on method params\nif method is \"prev\", it will load comments that is older than comment with \"position\" id\nif method is \"page\", it will load comments in page with order \"position\", we have 10 comments each page\nAPI support get 10 comments in each API request",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "workflow-3",
+      "name": "Get job",
+      "groupPath": [
+        "Job"
+      ],
+      "method": "POST",
+      "url": "https://workflow.{{domain}}/extapi/v1/job/get",
+      "query": [],
+      "description": "Get info job and it's workflow, todos, activities, files, stages in workflow",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{workflow_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "",
+          "description": "REQUIRED, id of the job",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/x-www-form-urlencoded",
+          "disabled": false
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "workflow-4",
+      "name": "Get job with custom field table",
+      "groupPath": [
+        "Job"
+      ],
+      "method": "POST",
+      "url": "https://workflow.{{domain}}/extapi/v1/job/custom.table",
+      "query": [],
+      "description": "Get info job and it's workflow, stages in workflow and custom field table",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{workflow_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "22775",
+          "description": "REQUIRED, id of the job",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "workflow-5",
+      "name": "Create job",
+      "groupPath": [
+        "Job"
+      ],
+      "method": "POST",
+      "url": "https://workflow.{{domain}}/extapi/v1/job/create",
+      "query": [],
+      "description": "Create new job, input creator, assignee, followers, workflow, name, content, tags, custom fields",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{workflow_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "creator_username",
+          "type": "text",
+          "value": "bachkien",
+          "description": "username of creator (required)",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "hungkien",
+          "description": "username of assignee (can be blank)",
+          "disabled": false
+        },
+        {
+          "key": "followers",
+          "type": "text",
+          "value": "tragiang",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "workflow_id",
+          "type": "text",
+          "value": "1",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "name",
+          "type": "text",
+          "value": "Test create job from API ",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "content",
+          "type": "text",
+          "value": "Base Enterprise",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "tags",
+          "type": "text",
+          "value": "workplus,workflow,wework,request,base",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "custom_so_hop_dong",
+          "type": "text",
+          "value": "HD12345",
+          "description": "custom field, type text | custom_{input_key}",
+          "disabled": false
+        },
+        {
+          "key": "custom_gia_tri_hop_dong",
+          "type": "text",
+          "value": "150000000",
+          "description": "custom field, type int | custom_{input_key}",
+          "disabled": false
+        },
+        {
+          "key": "custom_ngay_ky-date",
+          "type": "text",
+          "value": "15/12/2019",
+          "description": "custom field, type datetime, date value, format dd/mm/YYYY | custom_{input_key}-date",
+          "disabled": false
+        },
+        {
+          "key": "custom_ngay_ky-time",
+          "type": "text",
+          "value": "15:05",
+          "description": "custom field, type datetime, time value, format H:i | custom_{input_key}-time",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/x-www-form-urlencoded",
+          "disabled": false
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "workflow-6",
+      "name": "Edit job",
+      "groupPath": [
+        "Job"
+      ],
+      "method": "POST",
+      "url": "https://workflow.{{domain}}/extapi/v1/job/edit",
+      "query": [],
+      "description": "Edit job, only support name, content, tags and custom fields",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{workflow_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "",
+          "description": "JOB ID, REQUIRED",
+          "disabled": false
+        },
+        {
+          "key": "name",
+          "type": "text",
+          "value": "new name",
+          "description": "New job name, optional",
+          "disabled": false
+        },
+        {
+          "key": "content",
+          "type": "text",
+          "value": "new content",
+          "description": "New job content, optional",
+          "disabled": false
+        },
+        {
+          "key": "tags",
+          "type": "text",
+          "value": "workplus,workflow,wework,request,base",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "custom_so_hop_dong",
+          "type": "text",
+          "value": "HD10000",
+          "description": "custom field, type text | custom_{input_key}",
+          "disabled": false
+        },
+        {
+          "key": "custom_gia_tri_hop_dong",
+          "type": "text",
+          "value": "350000000",
+          "description": "custom field, type int | custom_{input_key}",
+          "disabled": false
+        },
+        {
+          "key": "custom_ngay_ky-date",
+          "type": "text",
+          "value": "25/12/2019",
+          "description": "custom field, type datetime, date value, format dd/mm/YYYY | custom_{input_key}-date",
+          "disabled": false
+        },
+        {
+          "key": "custom_ngay_ky-time",
+          "type": "text",
+          "value": "15:05",
+          "description": "custom field, type datetime, time value, format H:i | custom_{input_key}-time",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/x-www-form-urlencoded",
+          "disabled": false
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "workflow-7",
+      "name": "Move next job",
+      "groupPath": [
+        "Job"
+      ],
+      "method": "POST",
+      "url": "https://workflow.{{domain}}/extapi/v1/job/next",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{workflow_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "7043",
+          "description": "required, id of job",
+          "disabled": false
+        },
+        {
+          "key": "mover_username",
+          "type": "text",
+          "value": "caonguyen",
+          "description": "required, username of mover",
+          "disabled": false
+        },
+        {
+          "key": "note",
+          "type": "text",
+          "value": "Đã chuyển khoản trước",
+          "description": "optional, describe what had been done",
+          "disabled": false
+        },
+        {
+          "key": "assignee",
+          "type": "text",
+          "value": "linh",
+          "description": "required or not by stage setting",
+          "disabled": false
+        },
+        {
+          "key": "deadline-date",
+          "type": "text",
+          "value": "11/11/2021",
+          "description": "required or not by stage setting, date value, format dd/mm/YYYY",
+          "disabled": false
+        },
+        {
+          "key": "deadline-time",
+          "type": "text",
+          "value": "19:30",
+          "description": "required or not by stage setting, time value, format H:i",
+          "disabled": false
+        },
+        {
+          "key": "custom_gia_tri_don_hang",
+          "type": "text",
+          "value": "120000",
+          "description": "required or not by stage setting",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "workflow-8",
+      "name": "Move back job",
+      "groupPath": [
+        "Job"
+      ],
+      "method": "POST",
+      "url": "https://workflow.{{domain}}/extapi/v1/job/back",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{workflow_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "50654",
+          "description": "REQUIRED, ID of job",
+          "disabled": false
+        },
+        {
+          "key": "mover_username",
+          "type": "text",
+          "value": "admin",
+          "description": "REQUIRED, username of mover",
+          "disabled": false
+        },
+        {
+          "key": "stage_id",
+          "type": "text",
+          "value": "10309",
+          "description": "REQUIRED, ID of target stage",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "workflow-9",
+      "name": "Mark failed job",
+      "groupPath": [
+        "Job"
+      ],
+      "method": "POST",
+      "url": "https://workflow.{{domain}}/extapi/v1/job/fail",
+      "query": [],
+      "description": "",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{workflow_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "3340",
+          "description": "required, id of job",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "admin",
+          "description": "required, username of user",
+          "disabled": false
+        },
+        {
+          "key": "failed_reason_id",
+          "type": "text",
+          "value": "lhvfaeljfjcrqrhqdqyuvlakmamvlxyz",
+          "description": "required, id of failed reason",
+          "disabled": false
+        },
+        {
+          "key": "note",
+          "type": "text",
+          "value": "mark failed job",
+          "description": "optional, describe more detail for failed reason",
+          "disabled": false
+        },
+        {
+          "key": "custom_input_key",
+          "type": "text",
+          "value": "test",
+          "description": "required or not by stage setting",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "workflow-10",
+      "name": "Get all jobs",
+      "groupPath": [
+        "Jobs"
+      ],
+      "method": "POST",
+      "url": "https://workflow.{{domain}}/extapi/v1/jobs/get",
+      "query": [],
+      "description": "Get all jobs, paginated by id, support filter by workflow, assigned user and job name",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{workflow_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "page_id",
+          "type": "text",
+          "value": "",
+          "description": "Optional, page_id",
+          "disabled": false
+        },
+        {
+          "key": "workflow_id",
+          "type": "text",
+          "value": "",
+          "description": "Optional, query on workflow_id",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "@kien",
+          "description": "Optional, query on assigned user (username)",
+          "disabled": false
+        },
+        {
+          "key": "creator_username",
+          "type": "text",
+          "value": "@admin",
+          "description": "Optional, query on creator user (username)",
+          "disabled": false
+        },
+        {
+          "key": "q",
+          "type": "text",
+          "value": "",
+          "description": "Optional, query string by name",
+          "disabled": false
+        },
+        {
+          "key": "status",
+          "type": "text",
+          "value": "done",
+          "description": "Optional. Support {active, done, failed, overdue}",
+          "disabled": false
+        },
+        {
+          "key": "limit",
+          "type": "text",
+          "value": "",
+          "description": "Optional, number records per page, default 20, max 500",
+          "disabled": false
+        },
+        {
+          "key": "created_from",
+          "type": "text",
+          "value": "",
+          "description": "Optional, date created job from",
+          "disabled": false
+        },
+        {
+          "key": "created_to",
+          "type": "text",
+          "value": "",
+          "description": "Optional, date created job to",
+          "disabled": false
+        },
+        {
+          "key": "deadline_from",
+          "type": "text",
+          "value": "",
+          "description": "Optional, date deadline job from",
+          "disabled": false
+        },
+        {
+          "key": "deadline_to",
+          "type": "text",
+          "value": "",
+          "description": "Optional, date deadline job to",
+          "disabled": false
+        },
+        {
+          "key": "finish_from",
+          "type": "text",
+          "value": "",
+          "description": "Optional, date finished job from (done, failed)",
+          "disabled": false
+        },
+        {
+          "key": "finish_to",
+          "type": "text",
+          "value": "",
+          "description": "Optional, date finished job to (done, failed)",
+          "disabled": false
+        },
+        {
+          "key": "updated_from",
+          "type": "text",
+          "value": "01/06/2021",
+          "description": "Optional, date last updated job from",
+          "disabled": false
+        },
+        {
+          "key": "updated_to",
+          "type": "text",
+          "value": "01/07/2021",
+          "description": "Optional, date last updated job to",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/x-www-form-urlencoded",
+          "disabled": false
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "workflow-11",
+      "name": "Get workflow",
+      "groupPath": [
+        "Workflow"
+      ],
+      "method": "POST",
+      "url": "https://workflow.{{domain}}/extapi/v1/workflow/get",
+      "query": [],
+      "description": "Get info workflow, stages and form",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{workflow_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "",
+          "description": "WORKFLOW ID, REQUIRED",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/x-www-form-urlencoded",
+          "disabled": false
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "workflow-12",
+      "name": "Get all jobs in a workflow",
+      "groupPath": [
+        "Workflow"
+      ],
+      "method": "POST",
+      "url": "https://workflow.{{domain}}/extapi/v1/workflow/jobs",
+      "query": [],
+      "description": "Get all jobs in a workflow, paginated by id, support filter by stage and job name",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{workflow_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "page_id",
+          "type": "text",
+          "value": "",
+          "description": "Optional, page_id",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "649",
+          "description": "WORKFLOW ID, REQUIRED",
+          "disabled": false
+        },
+        {
+          "key": "stage_id",
+          "type": "text",
+          "value": "",
+          "description": "Optional, stage_id in workflow",
+          "disabled": false
+        },
+        {
+          "key": "q",
+          "type": "text",
+          "value": "",
+          "description": "Optional, query string",
+          "disabled": false
+        },
+        {
+          "key": "status",
+          "type": "text",
+          "value": "done",
+          "description": "Optional. Support {active, done, failed, overdue}",
+          "disabled": false
+        },
+        {
+          "key": "limit",
+          "type": "text",
+          "value": "",
+          "description": "Optional, number records per page, default 20, max 500",
+          "disabled": false
+        },
+        {
+          "key": "created_from",
+          "type": "text",
+          "value": "",
+          "description": "Optional, date created job from",
+          "disabled": false
+        },
+        {
+          "key": "created_to",
+          "type": "text",
+          "value": "",
+          "description": "Optional, date created job to",
+          "disabled": false
+        },
+        {
+          "key": "deadline_from",
+          "type": "text",
+          "value": "",
+          "description": "Optional, date deadline job from",
+          "disabled": false
+        },
+        {
+          "key": "deadline_to",
+          "type": "text",
+          "value": "",
+          "description": "Optional, date deadline job to",
+          "disabled": false
+        },
+        {
+          "key": "finish_from",
+          "type": "text",
+          "value": "01/06/2021",
+          "description": "Optional, date finished job from (done, failed)",
+          "disabled": false
+        },
+        {
+          "key": "finish_to",
+          "type": "text",
+          "value": "01/07/2021",
+          "description": "Optional, date finished job to (done, failed)",
+          "disabled": false
+        },
+        {
+          "key": "updated_from",
+          "type": "text",
+          "value": "",
+          "description": "Optional, date last updated job from",
+          "disabled": false
+        },
+        {
+          "key": "updated_to",
+          "type": "text",
+          "value": "",
+          "description": "Optional, date last updated job to",
+          "disabled": false
+        },
+        {
+          "key": "created_by",
+          "type": "text",
+          "value": "@admin",
+          "description": "Optional, username of job creator",
+          "disabled": false
+        },
+        {
+          "key": "assignee",
+          "type": "text",
+          "value": "@kien",
+          "description": "Optional, username of job assignee",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/x-www-form-urlencoded",
+          "disabled": false
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "workflow-13",
+      "name": "Get all stages in a workflow",
+      "groupPath": [
+        "Workflow"
+      ],
+      "method": "POST",
+      "url": "https://workflow.{{domain}}/extapi/v1/workflow/stages",
+      "query": [],
+      "description": "Get all stages in a workflow",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{workflow_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "id",
+          "type": "text",
+          "value": "",
+          "description": "WORKFLOW ID, REQUIRED",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/x-www-form-urlencoded",
+          "disabled": false
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "workflow-14",
+      "name": "Get all workflows",
+      "groupPath": [
+        "Workflows"
+      ],
+      "method": "POST",
+      "url": "https://workflow.{{domain}}/extapi/v1/workflows/get",
+      "query": [],
+      "description": "Get all workflows, paginated by id",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{workflow_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "page_id",
+          "type": "text",
+          "value": "0",
+          "description": "Optional, page_id",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/x-www-form-urlencoded",
+          "disabled": false
+        }
+      ],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    }
+  ]
+}

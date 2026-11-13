@@ -1,0 +1,160 @@
+{
+  "slug": "bankfeed",
+  "name": "Bankfeed",
+  "version": "1.0",
+  "title": "Base Finance+ API",
+  "source": "Base Finance+ API.postman_collection.json › 4. Base BankFeeds",
+  "description": "**Tổng hợp APIs của các apps thuộc bộ Base Finance+**\n\n_Một số lưu ý:_\n\n**(1) Cách khai báo và mã hóa dữ liệu đầu vào dạng bảng**\n\nXét ví dụ, để tạo 1 Đơn bán hàng tại Base Income, cần cung cấp dữ liệu đầu vào cho bảng Sản phẩm (Items).\n\n**B1:** Tại key \"custom_item_lines\", khai báo (các) bảng chứa dữ liệu đầu vào và cấu trúc đọc của từng bảng.\n\n- Nếu tại đầu gửi, dữ liệu được chứa tại 1 bảng có key \"san_pham\", gồm 4 cột là Tên sản phẩm, Tên mã dòng tiền vào, Số tiền (không gồm thuế), Tên chính sách thuế, thì khai báo cấu trúc đọc là \"san_pham:name.1-code.2-amount_excl.3-tax_policy.4\", trong đó 1, 2, 3, 4 là index cột tương ứng tại đầu gửi dữ liệu.\n    \n- Nếu tại đầu gửi, dữ liệu được chứa tại nhiều bảng, thì ngăn cách giữa các cấu trúc đọc bằng dấu phẩy.\n    \n\n**B2:** Tại key \"san_pham\", khai báo giá trị trong bảng được mã hóa như sau:\n\n- B2.1: Tạo mảng dữ liệu theo cấu trúc:  \n    \\[  \n    ‘0’ => ‘Sản phẩm Alpha’,  \n    ‘1’ => ‘A01’  \n    ‘2’ => 10000000,  \n    ‘3’ => VAT 10%  \n    \\]\n    \n- B2.2: Dùng hàm json_encode (PHP)\n    \n- B2.3: Dùng hàm base64_encode (PHP)\n    \n\nTương tự, thực hiện lặp lại B2 với mỗi key/bảng chứa dữ liệu đầu vào cho bảng Sản phẩm (Items).\n\n**(2) Cách khai báo và mã hóa dữ liệu đầu vào tại Danh mục báo cáo**\n\nXét ví dụ, để tạo 1 khoản Giảm trừ doanh thu tại Base Income và muốn gắn Danh mục báo cáo (Reporting Categories) cho khoản giảm trừ này, với Chiều dữ liệu là Khu vực (mã chiều = khuvuc) và Thẻ là Miền Bắc (ID của thẻ = 3).\n\n- **B1:** Tạo mảng dữ liệu theo cấu trúc:  \n    \\[ { \"dimension_code\": node_id } \\]  \n    tức là:  \n    \\[ { \"khuvuc\": 3 } \\]\n    \n- **B2:** Dùng hàm base64_encode (PHP)",
+  "importedAt": "2026-11-07T05:06:45.507Z",
+  "requests": [
+    {
+      "id": "bankfeed-1",
+      "name": "4.1 Create an SMS Banking Message",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://bankfeeds.{{domain}}/extapi/v1/sms/message",
+      "query": [],
+      "description": "Dùng để tạo 1 Tin nhắn ngân hàng trên Base BankFeeds",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{bankfeeds_access_token}}",
+          "description": "App Access Token của BankFeeds *",
+          "disabled": false
+        },
+        {
+          "key": "sender",
+          "type": "text",
+          "value": "TPBank",
+          "description": "Tên người gửi tin nhắn SMS Banking *",
+          "disabled": false
+        },
+        {
+          "key": "message",
+          "type": "text",
+          "value": "(TPBank): 16:32;14/11/2023\nTK: xxxxxxxx868\nPS:+12,000,000VND\nND: NGUYEN VAN A THANH TOAN MUA HANG",
+          "description": "Nội dung tin nhắn *",
+          "disabled": false
+        },
+        {
+          "key": "phone_number",
+          "type": "text",
+          "value": "19001900",
+          "description": "Số điện thoại gửi tin nhắn *",
+          "disabled": false
+        },
+        {
+          "key": "sent_date",
+          "type": "text",
+          "value": "1698571947",
+          "description": "Thời gian nhận được tin nhắn *. Chuyển đổi Unix Timestamp.",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "bankfeed-2",
+      "name": "4.2 Create a Mobile App Noti Message",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://bankfeeds.{{domain}}/extapi/v1/mobile/message",
+      "query": [],
+      "description": "Dùng để tạo 1 Thông báo di động trên Base BankFeeds",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{bankfeeds_access_token}}",
+          "description": "App Access Token của BankFeeds *",
+          "disabled": false
+        },
+        {
+          "key": "sender",
+          "type": "text",
+          "value": "TPBank Mobile",
+          "description": "Tên app gửi thông báo Mobile Banking *",
+          "disabled": false
+        },
+        {
+          "key": "message",
+          "type": "text",
+          "value": "(TPBank): 16/03/23; 15:30\nTK: xxxxx6868\nPS:+2,000,000VND\nSD: 100,000,000VND\nSD KHA DUNG: 100,000,000VND\nND: KHACH HANG NGUYEN VAN A THANH TOAN",
+          "description": "Nội dung thông báo *",
+          "disabled": false
+        },
+        {
+          "key": "sent_date",
+          "type": "text",
+          "value": "1678985492",
+          "description": "Thời gian nhận được thông báo *. Chuyển đổi Unix Timestamp.",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "bankfeed-3",
+      "name": "4.3 Get Transactions by Created At",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://bankfeeds.{{domain}}/extapi/v1/transaction/get",
+      "query": [],
+      "description": "Dùng để lấy dữ liệu Giao dịch trên Base BankFeeds, lọc theo Thời gian tạo",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{bankfeeds_access_token}}",
+          "description": "App Access Token của BankFeeds *",
+          "disabled": false
+        },
+        {
+          "key": "created_date_from",
+          "type": "text",
+          "value": "31/07/2024",
+          "description": "Nhập thời điểm bắt đầu lọc *, định dạng dd/mm/yyyy hoặc chuyển đổi Unix Timestamp.",
+          "disabled": false
+        },
+        {
+          "key": "created_date_to",
+          "type": "text",
+          "value": "31/07/2024",
+          "description": "Nhập thời điểm kết thúc lọc *, định dạng dd/mm/yyyy hoặc chuyển đổi Unix Timestamp.",
+          "disabled": false
+        },
+        {
+          "key": "page",
+          "type": "text",
+          "value": "1",
+          "description": "Số thứ tự của trang cần lấy dữ liệu, mặc định 1",
+          "disabled": false
+        },
+        {
+          "key": "limit",
+          "type": "text",
+          "value": "30",
+          "description": "Số bản ghi trên 1 trang, mặc định 30",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    }
+  ]
+}

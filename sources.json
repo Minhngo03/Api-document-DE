@@ -1,0 +1,196 @@
+{
+  "sourceDir": "C:/Users/Admin/Downloads",
+  "collections": [
+    {
+      "slug": "account",
+      "name": "Account",
+      "version": "1.0",
+      "file": "Base Account Public API.postman_collection.json"
+    },
+    {
+      "slug": "wework",
+      "name": "Wework",
+      "version": "1.0",
+      "file": "Wework Public API.postman_collection.json"
+    },
+    {
+      "slug": "goal",
+      "name": "Goal",
+      "version": "1.0",
+      "file": "Base Goal - Public APIs.postman_collection.json"
+    },
+    {
+      "slug": "request",
+      "name": "Request",
+      "version": "1.0",
+      "file": "Request Public API.postman_collection.json"
+    },
+    {
+      "slug": "workflow",
+      "name": "Workflow",
+      "version": "1.0",
+      "file": "Workflow Public API.postman_collection.json"
+    },
+    {
+      "slug": "meeting",
+      "name": "Meeting",
+      "version": "1.0",
+      "file": "Meeting Public API.postman_collection.json"
+    },
+    {
+      "slug": "office",
+      "name": "Office",
+      "version": "1.0",
+      "file": "Base office.postman_collection.json"
+    },
+    {
+      "slug": "inside",
+      "name": "Inside",
+      "version": "1.0",
+      "file": "API Base inside.postman_collection.json"
+    },
+    {
+      "slug": "sign",
+      "name": "Sign",
+      "version": "1.0",
+      "file": "SIGN API.postman_collection.json"
+    },
+    {
+      "slug": "ehiring",
+      "name": "E-Hiring",
+      "version": "1.0",
+      "file": "Base E-Hiring v2.postman_collection.json"
+    },
+    {
+      "slug": "square",
+      "name": "Square",
+      "version": "1.0",
+      "file": "Square Public API.postman_collection.json"
+    },
+    {
+      "slug": "booking",
+      "name": "Booking",
+      "version": "1.0",
+      "file": "Base Booking.postman_collection.json"
+    },
+    {
+      "slug": "hrm",
+      "name": "HRM",
+      "version": "1.0",
+      "file": "HRM public.postman_collection.json"
+    },
+    {
+      "slug": "checkin",
+      "name": "Checkin",
+      "version": "1.0",
+      "file": "D:/Workapp/bpm-api-explorer/sources/checkin.postman_collection.json"
+    },
+    {
+      "slug": "onboard",
+      "name": "Onboard",
+      "version": "1.0",
+      "file": "D:/Workapp/bpm-api-explorer/sources/onboard.postman_collection.json"
+    },
+    {
+      "slug": "timeoff",
+      "name": "Timeoff",
+      "version": "1.0",
+      "file": "Timeoff Public API.postman_collection.json"
+    },
+    {
+      "slug": "payroll",
+      "name": "Payroll",
+      "version": "1.0",
+      "file": "Payroll public.postman_collection.json"
+    },
+    {
+      "slug": "schedule",
+      "name": "Schedule",
+      "version": "1.0",
+      "file": "Schedule - Public.postman_collection.json"
+    },
+    {
+      "slug": "overtime",
+      "name": "Overtime",
+      "version": "1.0",
+      "file": "Overtime Public API.postman_collection.json"
+    },
+    {
+      "slug": "finance",
+      "name": "Finance",
+      "version": "1.0",
+      "file": "Base Finance+ API.postman_collection.json",
+      "folder": "1. Base Finance"
+    },
+    {
+      "slug": "income",
+      "name": "Income",
+      "version": "1.0",
+      "file": "Base Finance+ API.postman_collection.json",
+      "folder": "2. Base Income"
+    },
+    {
+      "slug": "expense",
+      "name": "Expense",
+      "version": "1.0",
+      "file": "Base Finance+ API.postman_collection.json",
+      "folder": "3. Base Expense"
+    },
+    {
+      "slug": "bankfeed",
+      "name": "Bankfeed",
+      "version": "1.0",
+      "file": "Base Finance+ API.postman_collection.json",
+      "folder": "4. Base BankFeeds"
+    },
+    {
+      "slug": "asset-api",
+      "name": "Asset",
+      "version": "1.0",
+      "file": "Base Finance+ API.postman_collection.json",
+      "folder": "5. Base Asset"
+    },
+    {
+      "slug": "service",
+      "name": "Service",
+      "version": "1.0",
+      "file": "Base Service.postman_collection.json",
+      "exclude": [
+        "Finance",
+        "New Request"
+      ]
+    },
+    {
+      "slug": "table",
+      "name": "Table",
+      "version": "1.0",
+      "file": "Table Public API.postman_collection.json"
+    },
+    {
+      "slug": "crm",
+      "name": "CRM",
+      "version": "1.0",
+      "file": "D:/Workapp/bpm-api-explorer/sources/crm.postman_collection.json"
+    },
+    {
+      "slug": "timesheets3",
+      "name": "Timesheets",
+      "version": "3.0",
+      "file": "D:/Workapp/bpm-api-explorer/sources/timesheets3-modules.postman_collection.json",
+      "folder": "Timesheets"
+    },
+    {
+      "slug": "timeoff3",
+      "name": "Timeoff",
+      "version": "3.0",
+      "file": "D:/Workapp/bpm-api-explorer/sources/timesheets3-modules.postman_collection.json",
+      "folder": "Timeoff"
+    },
+    {
+      "slug": "booking3",
+      "name": "Booking",
+      "version": "3.0",
+      "file": "D:/Workapp/bpm-api-explorer/sources/booking3.postman_collection.json"
+    }
+  ]
+}

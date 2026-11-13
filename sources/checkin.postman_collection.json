@@ -1,0 +1,81 @@
+{
+  "info": {
+    "name": "API_Cloud_Checkin",
+    "description": "Transcribed from the published Postman documentation text supplied by the user (https://documenter.getpostman.com/view/8031761/TW6upp88). Example credentials (client_token, access_token) were replaced by variables.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Real Time Checkin",
+      "request": {
+        "method": "POST",
+        "url": "https://checkin.base.vn/v1/cloud/realtime",
+        "description": "API to checkin realtime when have new log",
+        "header": [{ "key": "Content-Type", "value": "application/x-www-form-urlencoded" }],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "client_token", "value": "{{checkin_client_token}}", "description": "Client Token from cloud checkin client created on Base HRM" },
+            { "key": "user_code", "value": "2209111", "description": "User checkin code to match on Base HRM" },
+            { "key": "ts", "value": "1774854475", "description": "(optional) Timestamp in seconds checkin time" },
+            { "key": "code_type", "value": "checkin_code", "description": "(optional) If value is \"checkin_code\" then use checkin_code from HRM instead of user_id" }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get user code for checkin",
+      "request": {
+        "method": "POST",
+        "url": "https://checkin.base.vn/v1/cloud/checkin_codes",
+        "description": "API to get user checkin code for cloud checkin",
+        "header": [{ "key": "Content-Type", "value": "application/x-www-form-urlencoded" }],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "client_token", "value": "", "description": "Client Token from cloud checkin client created on Base HRM" },
+            { "key": "code_type", "value": "", "description": "(optional) If value is \"checkin_code\" then use checkin_code from HRM instead of user_id" }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Mass Sync Checkin Logs",
+      "request": {
+        "method": "POST",
+        "url": "https://checkin.base.vn/v1/cloud/mass_sync",
+        "description": "API to sync large amount of logs to base checkin from cloud",
+        "header": [{ "key": "Content-Type", "value": "application/x-www-form-urlencoded" }],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "client_token", "value": "", "description": "Client Token from cloud checkin client created on Base HRM" },
+            { "key": "logs", "value": "[{\"user_code\":1, \"dates\": [\"date\":1594141200 ,\"logs\":[{\"id\":\"159410687000050\",\"deviceUserId\":50,\"time\":1594178626,\"ip\":\"10.20.0.9\"}]}]]", "description": "Collections of Logs to save" },
+            { "key": "code_type", "value": "", "description": "(optional) If value is \"checkin_code\" then use checkin_code from HRM instead of user_id" }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Logs API",
+      "request": {
+        "method": "POST",
+        "url": "https://checkin.base.vn/extapi/v1/getlogs",
+        "description": "",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "access_token", "value": "{{checkin_access_token}}", "description": "Token created for checkin at account.base.vn/tokens" },
+            { "key": "start_date", "value": "1594178626", "description": "Start date to get logs from in timestamp" },
+            { "key": "end_date", "value": "1594178626", "description": "End date to get logs from in timestamp" }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

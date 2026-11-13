@@ -1,0 +1,4780 @@
+{
+  "info": {
+    "name": "Base CRM",
+    "description": "Converted from https://basecrm-standard.apidocs.rework.site on 2026-11-07.\n\n## Getting started\nHướng dẫn tạo Access Token để tích hợp với bên thứ 3\nVới Access Token, chỉ tài khoản Owner (Quản trị hệ thống) mới có quyền thao tác, cụ thể theo hướng dẫn sau:\nBước 1: Truy cập vào BaseCRM Account trên thanh ứng dụng.\nBước 2: Trên thanh đầu trang, bạn chọn API & Tích hợp\nBước 3: Chọn tạo token, điền các thông tin sau:\nỨng dụng: Token sử dụng cho ứng dụng nào\nMật khẩu: Mật khẩu của token\nThời hạn token (tuỳ chọn): Giới hạn thời gian sử dụng của token\nGiới hạn truy cập theo dải IP (tuỳ chọn)\nBước 4: Sau khi tạo thành công, truy cập chi tiết Access token để lấy thông tin về mật khẩu và access token",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "BaseCRM Sales",
+      "item": [
+        {
+          "name": "Pipeline",
+          "item": [
+            {
+              "name": "Get all pipelines",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.basecrm.vn/sales/v1/pipeline/all"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Get pipeline detail",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "id",
+                      "value": "39",
+                      "description": "",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.{{domain}}/sales/v1/pipeline/get"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Get deals in pipeline",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "Access token",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "Password",
+                      "type": "text"
+                    },
+                    {
+                      "key": "id",
+                      "value": "65",
+                      "description": "Required. ID of the deals pipeline",
+                      "type": "text"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Page ID",
+                      "type": "text"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "200",
+                      "description": "Records per page (default: 100, max: 1,000)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "status",
+                      "value": "all",
+                      "description": "Deal status: active, won, lost, or all",
+                      "type": "text"
+                    },
+                    {
+                      "key": "since_stime",
+                      "value": "1751302800",
+                      "description": "Created time after timetamp (optional)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "since_etime",
+                      "value": "1753920000",
+                      "description": "Created time before timestamp (optional)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "last_update_stime",
+                      "value": "1753401600",
+                      "description": "Last updated time after timestamp (optinonal)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "last_update_etime",
+                      "value": "1753660800",
+                      "description": "Last updated time before timestamp (optinonal)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "stage_ids",
+                      "value": "92, 1",
+                      "description": "Stage IDs (optional)",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.basecrm.vn/sales/v1/pipeline/deals"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Get pipeline stages",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "id",
+                      "value": "39",
+                      "description": "",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.{{domain}}/sales/v1/pipeline/get.stages"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Get pipeline segments",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "id",
+                      "value": "39",
+                      "description": "",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.{{domain}}/sales/v1/pipeline/get.segments"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Get pipeline logs",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "id",
+                      "value": "42",
+                      "description": "Pipeline ID",
+                      "type": "text"
+                    },
+                    {
+                      "key": "action",
+                      "value": "owner.edited",
+                      "description": "Action key. Optinal",
+                      "type": "text"
+                    },
+                    {
+                      "key": "user_id",
+                      "value": "41",
+                      "description": "ID of updator. Optinal",
+                      "type": "text"
+                    },
+                    {
+                      "key": "stime",
+                      "value": "9:00 23/09/2025",
+                      "description": "Start time. Optinal",
+                      "type": "text"
+                    },
+                    {
+                      "key": "etime",
+                      "value": "9:00 23/10/2025",
+                      "description": "End time. Optinal",
+                      "type": "text"
+                    },
+                    {
+                      "key": "page",
+                      "value": "",
+                      "description": "Page ID, default load 50 logs perpage",
+                      "type": "text"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "",
+                      "description": "Records per page (max: 1,000)",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.{{domain}}/sales/v1/pipeline/get.logs"
+                },
+                "description": ""
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Deal",
+          "item": [
+            {
+              "name": "Create a new deal",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "creator_id",
+                      "value": "41",
+                      "description": "Required. Username or ID of the creator",
+                      "type": "text"
+                    },
+                    {
+                      "key": "owner_id",
+                      "value": "111",
+                      "description": "Username of ID of the owner, default is creator",
+                      "type": "text"
+                    },
+                    {
+                      "key": "followers",
+                      "value": "@jolietran, @tracy, @duke",
+                      "description": "List deal followers (optional)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "name",
+                      "value": "Rework CRM - Base Enterprise",
+                      "description": "Required. Name of the deal",
+                      "type": "text"
+                    },
+                    {
+                      "key": "value",
+                      "value": "5000",
+                      "description": "Value of the deal",
+                      "type": "text"
+                    },
+                    {
+                      "key": "value-currency",
+                      "value": "3",
+                      "description": "ID of currency",
+                      "type": "text"
+                    },
+                    {
+                      "key": "account",
+                      "value": "6",
+                      "description": "ID of primary account (optional)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "contact",
+                      "value": "86",
+                      "description": "ID of primary contact (optional)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "contact_ids",
+                      "value": "9, 19",
+                      "description": "List of secondary contacts (optional)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "pp-stage",
+                      "value": "1",
+                      "description": "ID of pipeline stage (required)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "custom_sales_priority",
+                      "value": "High",
+                      "description": "custom field value",
+                      "type": "text"
+                    },
+                    {
+                      "key": "custom_pain_points",
+                      "value": "“Our current support system is outdated and lacks proper ticket prioritization and SLA tracking. As a result, our response times are inconsistent, and customer satisfaction has dropped significantly over the last 2 quarters.”",
+                      "description": "custom field value",
+                      "type": "text"
+                    },
+                    {
+                      "key": "labels",
+                      "value": "7, 8, 9",
+                      "description": "List of label IDs, comma-separated",
+                      "type": "text"
+                    },
+                    {
+                      "key": "status",
+                      "value": "lost",
+                      "description": "Supported active, won, lost. Default is active",
+                      "type": "text"
+                    },
+                    {
+                      "key": "closed_at",
+                      "value": "9:00 05/08/2025",
+                      "description": "closed datetime",
+                      "type": "text"
+                    },
+                    {
+                      "key": "failed_reason_id",
+                      "value": "1",
+                      "description": "ID of failed reason. Available if status is -10",
+                      "type": "text"
+                    },
+                    {
+                      "key": "failed_reason_additional",
+                      "value": "Additional comment of failed reason",
+                      "description": "Additional comment of failed reason. Available if status is -10",
+                      "type": "text"
+                    },
+                    {
+                      "key": "seg29",
+                      "value": "107",
+                      "description": "Segment ID 29 has a value with option ID",
+                      "type": "text"
+                    },
+                    {
+                      "key": "seg30",
+                      "value": "113",
+                      "description": "Segment ID 30 has a value with option ID",
+                      "type": "text"
+                    },
+                    {
+                      "key": "exp_closed_at",
+                      "value": "23/10/2025",
+                      "description": "Expect closed date. Optional",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.{{domain}}/sales/v1/deal/create"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Edit basic for a deal",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": "",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "Access token",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "Password",
+                      "type": "text"
+                    },
+                    {
+                      "key": "id",
+                      "value": "3",
+                      "description": "Required. ID of the deal",
+                      "type": "text"
+                    },
+                    {
+                      "key": "user_id",
+                      "value": "1",
+                      "description": "Required. User ID of the updater",
+                      "type": "text"
+                    },
+                    {
+                      "key": "name",
+                      "value": "BaseCRM x FPT",
+                      "description": "Required. Name of the deal",
+                      "type": "text"
+                    },
+                    {
+                      "key": "value",
+                      "value": "100",
+                      "description": "Value of the deal",
+                      "type": "text"
+                    },
+                    {
+                      "key": "value-currency",
+                      "value": "1",
+                      "description": "Currency ID of the deal value",
+                      "type": "text"
+                    },
+                    {
+                      "key": "labels",
+                      "value": "1,2,3",
+                      "description": "List of label IDs, comma-separated",
+                      "type": "text"
+                    },
+                    {
+                      "key": "custom_sales_priority",
+                      "value": "High",
+                      "description": "Custom field",
+                      "type": "text"
+                    },
+                    {
+                      "key": "custom_pain_points",
+                      "value": "High cost, low performance, difficult to operate",
+                      "description": "Custom field",
+                      "type": "text"
+                    },
+                    {
+                      "key": "followers",
+                      "value": "@jolie, @tracy, @quinn",
+                      "description": "Usernames or IDs of deal followers",
+                      "type": "text"
+                    },
+                    {
+                      "key": "exp_closed_at",
+                      "value": "23/10/2025",
+                      "description": "expect closed date. Optional",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.basecrm.vn/sales/v1/deal/edit.basic"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Get deal detail",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": "",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "Access token",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "Password",
+                      "type": "text"
+                    },
+                    {
+                      "key": "id",
+                      "value": "1",
+                      "description": "Required. ID of the deal",
+                      "type": "text"
+                    },
+                    {
+                      "key": "user_id",
+                      "value": "41",
+                      "description": "ID of viewer",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.basecrm.vn/sales/v1/deal/get"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Get deal activities",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "id",
+                      "value": "86",
+                      "description": "ID of the deal",
+                      "type": "text"
+                    },
+                    {
+                      "key": "user_id",
+                      "value": "1",
+                      "description": "ID of the viewer, used to check permissions for crm objects (meetings, mails, calls...).",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.{{domain}}/sales/v1/deal/get.activities"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Delete a deal",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "id",
+                      "value": "101",
+                      "description": "ID of deal (required)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "user_id",
+                      "value": "1",
+                      "description": "Required. User ID of the updater",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.{{domain}}/sales/v1/deal/remove"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Edit deal status",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sale_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sale_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "user_id",
+                      "value": "1",
+                      "description": "Required. User ID of the updater",
+                      "type": "text"
+                    },
+                    {
+                      "key": "id",
+                      "value": "1",
+                      "description": "Required. ID of the deal",
+                      "type": "text"
+                    },
+                    {
+                      "key": "status",
+                      "value": "active",
+                      "description": "Supported active, won, lost. Default is active",
+                      "type": "text"
+                    },
+                    {
+                      "key": "failed_reason_id",
+                      "value": "1",
+                      "description": "Failed reason of lost deal (optional)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "failed_reason_additional",
+                      "value": "Additional comment of failed reason",
+                      "description": "Failed reason additional of lost deal (optional)",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.{{domain}}/sales/v1/deal/edit.status"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Edit deal owner",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sale_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sale_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "user_id",
+                      "value": "1",
+                      "description": "Required. User ID of the updater",
+                      "type": "text"
+                    },
+                    {
+                      "key": "id",
+                      "value": "1",
+                      "description": "Required. ID of the deal",
+                      "type": "text"
+                    },
+                    {
+                      "key": "owner_id",
+                      "value": "",
+                      "description": "Required. ID of the owner",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.{{domain}}/sales/v1/deal/edit.owner"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Edit single custom field",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": "",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "Access token",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "Password",
+                      "type": "text"
+                    },
+                    {
+                      "key": "id",
+                      "value": "3",
+                      "description": "Required. ID of the deal",
+                      "type": "text"
+                    },
+                    {
+                      "key": "user_id",
+                      "value": "1",
+                      "description": "Required. User ID of the updater",
+                      "type": "text"
+                    },
+                    {
+                      "key": "field_code",
+                      "value": "custom_sales_priority",
+                      "description": "Field code",
+                      "type": "text"
+                    },
+                    {
+                      "key": "value",
+                      "value": "High",
+                      "description": "Field value",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.basecrm.vn/sales/v1/deal/edit.cfield"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Add followers",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sale_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sale_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "user_id",
+                      "value": "1",
+                      "description": "Required. User ID of the updater",
+                      "type": "text"
+                    },
+                    {
+                      "key": "id",
+                      "value": "1",
+                      "description": "Required. ID of the deal",
+                      "type": "text"
+                    },
+                    {
+                      "key": "followers",
+                      "value": "1,2",
+                      "description": "Comma-separated user IDs",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.{{domain}}/sales/v1/deal/add.followers"
+                },
+                "description": ""
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Account",
+          "item": [
+            {
+              "name": "Service",
+              "item": [
+                {
+                  "name": "Get all account services",
+                  "request": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "urlencoded",
+                      "urlencoded": [
+                        {
+                          "key": "access_token",
+                          "value": "{{sales_access_token}}",
+                          "description": "",
+                          "type": "text"
+                        },
+                        {
+                          "key": "password",
+                          "value": "{{sales_password}}",
+                          "description": "",
+                          "type": "text"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "https://apis.{{domain}}/sales/v1/account/service/all"
+                    },
+                    "description": ""
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Get segments of an account service",
+                  "request": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "urlencoded",
+                      "urlencoded": [
+                        {
+                          "key": "access_token",
+                          "value": "{{sales_access_token}}",
+                          "description": "",
+                          "type": "text"
+                        },
+                        {
+                          "key": "password",
+                          "value": "{{sales_password}}",
+                          "description": "",
+                          "type": "text"
+                        },
+                        {
+                          "key": "service_id",
+                          "value": "53",
+                          "description": "ID of account service, required",
+                          "type": "text"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "https://apis.{{domain}}/sales/v1/account/service/get.segments"
+                    },
+                    "description": ""
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "Create a new account",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "creator_id",
+                      "value": "41",
+                      "description": "Username or ID of the creator (required)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "owner_id",
+                      "value": "111",
+                      "description": "Username of ID of the owner, default is creator",
+                      "type": "text"
+                    },
+                    {
+                      "key": "followers",
+                      "value": "@jolietran, @tracy, @duke",
+                      "description": "list of followers (optional)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "name",
+                      "value": "Base Enterprise",
+                      "description": "Name of the account (required)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "service_id",
+                      "value": "53",
+                      "description": "ID of account service required",
+                      "type": "text"
+                    },
+                    {
+                      "key": "custom_industry",
+                      "value": "SaaS",
+                      "description": "Custom field value",
+                      "type": "text"
+                    },
+                    {
+                      "key": "labels",
+                      "value": "11, 12, 13",
+                      "description": "List of label IDs, comma-separated (optional)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "seg4",
+                      "value": "46",
+                      "description": "Option ID of segment has ID is 4",
+                      "type": "text"
+                    },
+                    {
+                      "key": "seg5",
+                      "value": "51",
+                      "description": "Option ID of segment has ID is 5",
+                      "type": "text"
+                    },
+                    {
+                      "key": "seg6",
+                      "value": "54",
+                      "description": "Option ID of segment has ID is 6",
+                      "type": "text"
+                    },
+                    {
+                      "key": "seg7",
+                      "value": "57",
+                      "description": "Option ID of segment has ID is 7",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.{{domain}}/sales/v1/account/create"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Edit account basic",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "Access token",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "Password",
+                      "type": "text"
+                    },
+                    {
+                      "key": "id",
+                      "value": "13",
+                      "description": "Required. ID of the account",
+                      "type": "text"
+                    },
+                    {
+                      "key": "user_id",
+                      "value": "1",
+                      "description": "Required. User ID of the updater",
+                      "type": "text"
+                    },
+                    {
+                      "key": "name",
+                      "value": "FPT Long Châu",
+                      "description": "Required. Name of the account",
+                      "type": "text"
+                    },
+                    {
+                      "key": "labels",
+                      "value": "1,3,9",
+                      "description": "List of label IDs, comma-separated",
+                      "type": "text"
+                    },
+                    {
+                      "key": "custom_co_so",
+                      "value": "Cơ sở 13",
+                      "description": "Field of default standard fieldset of account",
+                      "type": "text"
+                    },
+                    {
+                      "key": "seg13",
+                      "value": "36",
+                      "description": "Option ID of segment 13",
+                      "type": "text"
+                    },
+                    {
+                      "key": "seg14",
+                      "value": "40",
+                      "description": "Option ID of segment 14",
+                      "type": "text"
+                    },
+                    {
+                      "key": "followers",
+                      "value": "@jolie, @tracy, @quinn",
+                      "description": "Usernames or IDs of account followers",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.basecrm.vn/sales/v1/account/edit"
+                },
+                "description": "This API will overwrite the information fields even if you leave them blank."
+              },
+              "response": []
+            },
+            {
+              "name": "Get account detail",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "id",
+                      "value": "41",
+                      "description": "",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.{{domain}}/sales/v1/account/get"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Get account activities (deprecated)",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "id",
+                      "value": "41",
+                      "description": "ID of the account",
+                      "type": "text"
+                    },
+                    {
+                      "key": "user_id",
+                      "value": "1",
+                      "description": "ID of the viewer, used to check permissions for crm objects (meetings, mails, calls...).",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.{{domain}}/sales/v1/account/get.activities"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Get list accounts of a service",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "Access token",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "Password",
+                      "type": "text"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Page ID",
+                      "type": "text"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "200",
+                      "description": "Records per page (default: 100, max: 1,000)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "service_id",
+                      "value": "28",
+                      "description": "ID of account service (optional)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "since_stime",
+                      "value": "1751302800",
+                      "description": "Created time after timetamp (optional)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "since_etime",
+                      "value": "1753920000",
+                      "description": "Created time before timestamp (optional)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "last_update_stime",
+                      "value": "1753401600",
+                      "description": "Last updated time after timestamp (optinonal)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "last_update_etime",
+                      "value": "1753660800",
+                      "description": "Last updated time before timestamp (optinonal)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "stage_ids",
+                      "value": "6, 8",
+                      "description": "Stage IDs (optional)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "status",
+                      "value": "1",
+                      "description": "Status of account",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.basecrm.vn/sales/v1/account/list"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Delete an account",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "id",
+                      "value": "101",
+                      "description": "ID of account (required)",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.{{domain}}/sales/v1/account/remove"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Edit account owner",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "Access token",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "Password",
+                      "type": "text"
+                    },
+                    {
+                      "key": "user_id",
+                      "value": "1",
+                      "description": "Required. User ID of the updater",
+                      "type": "text"
+                    },
+                    {
+                      "key": "id",
+                      "value": "13",
+                      "description": "Required. ID of the account",
+                      "type": "text"
+                    },
+                    {
+                      "key": "owner_id",
+                      "value": "",
+                      "description": "Required. ID of the owner",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.basecrm.vn/sales/v1/account/edit.owner"
+                },
+                "description": "This API will overwrite the information fields even if you leave them blank."
+              },
+              "response": []
+            },
+            {
+              "name": "Edit account followers",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "Access token",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "Password",
+                      "type": "text"
+                    },
+                    {
+                      "key": "user_id",
+                      "value": "1",
+                      "description": "Required. User ID of the updater",
+                      "type": "text"
+                    },
+                    {
+                      "key": "id",
+                      "value": "13",
+                      "description": "Required. ID of the account",
+                      "type": "text"
+                    },
+                    {
+                      "key": "followers",
+                      "value": "tracy, kao, jolie",
+                      "description": "List of followers (IDs or usernames)",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.basecrm.vn/sales/v1/account/edit.followers"
+                },
+                "description": "This API will overwrite the information fields even if you leave them blank."
+              },
+              "response": []
+            },
+            {
+              "name": "Edit single custom field",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": "",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "Access token",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "Password",
+                      "type": "text"
+                    },
+                    {
+                      "key": "id",
+                      "value": "3",
+                      "description": "Required. ID of the account",
+                      "type": "text"
+                    },
+                    {
+                      "key": "user_id",
+                      "value": "1",
+                      "description": "Required. User ID of the updater",
+                      "type": "text"
+                    },
+                    {
+                      "key": "field_code",
+                      "value": "custom_c_integer",
+                      "description": "Field code",
+                      "type": "text"
+                    },
+                    {
+                      "key": "value",
+                      "value": "1000000",
+                      "description": "Field value",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.basecrm.vn/sales/v1/account/edit.cfield"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Search account",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "Access token",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "Password",
+                      "type": "text"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Page ID",
+                      "type": "text"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "200",
+                      "description": "Records per page (default: 100, max: 1,000)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "service_id",
+                      "value": "28",
+                      "description": "ID of account service (optional)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "q",
+                      "value": "",
+                      "description": "Search keyword",
+                      "type": "text"
+                    },
+                    {
+                      "key": "search_fields",
+                      "value": "name, custom_fields",
+                      "description": "Fields to search in: name, domain, custom_fields (default: all 3 fields)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "since_stime",
+                      "value": "1751302800",
+                      "description": "Created time after timetamp (optional)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "since_etime",
+                      "value": "1753920000",
+                      "description": "Created time before timestamp (optional)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "last_update_stime",
+                      "value": "1753401600",
+                      "description": "Last updated time after timestamp (optinonal)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "last_update_etime",
+                      "value": "1753660800",
+                      "description": "Last updated time before timestamp (optinonal)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "stage_ids",
+                      "value": "6, 8",
+                      "description": "Stage IDs (optional)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "status",
+                      "value": "1",
+                      "description": "Status of account",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.basecrm.vn/sales/v1/account/search"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Get deals by primary account",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "Access token",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "Password",
+                      "type": "text"
+                    },
+                    {
+                      "key": "id",
+                      "value": "28",
+                      "description": "ID of the account (required)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "pipeline_ids",
+                      "value": "",
+                      "description": "IDs of the deals pipeline",
+                      "type": "text"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Page ID",
+                      "type": "text"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "200",
+                      "description": "Records per page (default: 100, max: 1,000)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "since_stime",
+                      "value": "1751302800",
+                      "description": "Created time after timetamp (optional)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "since_etime",
+                      "value": "1753920000",
+                      "description": "Created time before timestamp (optional)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "last_update_stime",
+                      "value": "1753401600",
+                      "description": "Last updated time after timestamp (optinonal)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "last_update_etime",
+                      "value": "1753660800",
+                      "description": "Last updated time before timestamp (optinonal)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "stage_ids",
+                      "value": "6, 8",
+                      "description": "Stage IDs (optional)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "status",
+                      "value": "",
+                      "description": "Deal status: active, won, lost, or all",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.basecrm.vn/sales/v1/account/deals"
+                },
+                "description": "Returns a list of deals that have the given account (id) as the primary account. Results can be filtered by pipeline, stage, status, and time range, with pagination support."
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Contact",
+          "item": [
+            {
+              "name": "Service",
+              "item": [
+                {
+                  "name": "Get all contact services",
+                  "request": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "urlencoded",
+                      "urlencoded": [
+                        {
+                          "key": "access_token",
+                          "value": "{{sales_access_token}}",
+                          "description": "",
+                          "type": "text"
+                        },
+                        {
+                          "key": "password",
+                          "value": "{{sales_password}}",
+                          "description": "",
+                          "type": "text"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "https://apis.{{domain}}/sales/v1/contact/service/all"
+                    },
+                    "description": ""
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Get segments of service",
+                  "request": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "urlencoded",
+                      "urlencoded": [
+                        {
+                          "key": "access_token",
+                          "value": "{{sales_access_token}}",
+                          "description": "",
+                          "type": "text"
+                        },
+                        {
+                          "key": "password",
+                          "value": "{{sales_password}}",
+                          "description": "",
+                          "type": "text"
+                        },
+                        {
+                          "key": "service_id",
+                          "value": "54",
+                          "description": "ID of account service, required",
+                          "type": "text"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "https://apis.{{domain}}/sales/v1/contact/service/get.segments"
+                    },
+                    "description": ""
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "Create a new contact",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "creator_id",
+                      "value": "41",
+                      "description": "Username or ID of the creator (required)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "service_id",
+                      "value": "54",
+                      "description": "The contact service ID",
+                      "type": "text"
+                    },
+                    {
+                      "key": "stage_id",
+                      "value": "11",
+                      "description": "Stage ID, optional",
+                      "type": "text"
+                    },
+                    {
+                      "key": "first_name",
+                      "value": "Sophie",
+                      "description": "Required. First name of the contact",
+                      "type": "text"
+                    },
+                    {
+                      "key": "last_name",
+                      "value": "Pendragon 08",
+                      "description": "Optional. Last name of the contact",
+                      "type": "text"
+                    },
+                    {
+                      "key": "email",
+                      "value": "sohpie.swe+08@gmail.com",
+                      "description": "Email of the contact",
+                      "type": "text"
+                    },
+                    {
+                      "key": "phone",
+                      "value": "+84 123 456 789",
+                      "description": "Phone number of the contact",
+                      "type": "text"
+                    },
+                    {
+                      "key": "title",
+                      "value": "Software Engineer",
+                      "description": "Title of the contact",
+                      "type": "text"
+                    },
+                    {
+                      "key": "prefix",
+                      "value": "Ms",
+                      "description": "Prefix of the contact, optional",
+                      "type": "text"
+                    },
+                    {
+                      "key": "account_id",
+                      "value": "66",
+                      "description": "Primary account ID of the contact",
+                      "type": "text"
+                    },
+                    {
+                      "key": "owner_id",
+                      "value": "111",
+                      "description": "Username of ID of the owner, default is creator",
+                      "type": "text"
+                    },
+                    {
+                      "key": "followers",
+                      "value": "@jolietran, @tracy, @duke",
+                      "description": "list of followers (optional)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "labels",
+                      "value": "1,3,9",
+                      "description": "List of label IDs, comma-separated",
+                      "type": "text"
+                    },
+                    {
+                      "key": "custom_preferred_channel",
+                      "value": "Email",
+                      "description": "Custom field",
+                      "type": "text"
+                    },
+                    {
+                      "key": "custom_time_to_contact",
+                      "value": "Morning, Evening",
+                      "description": "Custom field",
+                      "type": "text"
+                    },
+                    {
+                      "key": "seg13",
+                      "value": "41",
+                      "description": "Option ID of segment has ID is 13",
+                      "type": "text"
+                    },
+                    {
+                      "key": "seg14",
+                      "value": "45",
+                      "description": "Option ID of segment has ID is 14",
+                      "type": "text"
+                    },
+                    {
+                      "key": "seg15",
+                      "value": "71",
+                      "description": "Option ID of segment has ID is 15",
+                      "type": "text"
+                    },
+                    {
+                      "key": "phones[]",
+                      "value": "0973653820",
+                      "description": "Other phone, optional",
+                      "type": "text"
+                    },
+                    {
+                      "key": "phones[]",
+                      "value": "VN:973625374, home",
+                      "description": "Other phone, optional",
+                      "type": "text"
+                    },
+                    {
+                      "key": "phones[]",
+                      "value": "VN:364758908, other",
+                      "description": "Other phone, optional",
+                      "type": "text"
+                    },
+                    {
+                      "key": "emails[]",
+                      "value": "sophie.swe+ba@gmail.com, work",
+                      "description": "Other email, optional",
+                      "type": "text"
+                    },
+                    {
+                      "key": "emails[]",
+                      "value": "sophie.swe+sales@gmail.com, work",
+                      "description": "Other email, optional",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.{{domain}}/sales/v1/contact/create"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Edit contact information",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "Access token",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "Password",
+                      "type": "text"
+                    },
+                    {
+                      "key": "id",
+                      "value": "13",
+                      "description": "Required. ID of the contact",
+                      "type": "text"
+                    },
+                    {
+                      "key": "user_id",
+                      "value": "1",
+                      "description": "Required. User ID of the updater",
+                      "type": "text"
+                    },
+                    {
+                      "key": "first_name",
+                      "value": "Jolie",
+                      "description": "Required. First name of the contact",
+                      "type": "text"
+                    },
+                    {
+                      "key": "last_name",
+                      "value": "Tran",
+                      "description": "Required. Last name of the contact",
+                      "type": "text"
+                    },
+                    {
+                      "key": "email",
+                      "value": "phuongtran@gmail.com",
+                      "description": "Email of the contact",
+                      "type": "text"
+                    },
+                    {
+                      "key": "phone",
+                      "value": "+84786543543",
+                      "description": "Phone number of the contact",
+                      "type": "text"
+                    },
+                    {
+                      "key": "prefix",
+                      "value": "Mr",
+                      "description": "Prefix of the contact",
+                      "type": "text"
+                    },
+                    {
+                      "key": "title",
+                      "value": "CFO",
+                      "description": "Title of the contact",
+                      "type": "text"
+                    },
+                    {
+                      "key": "account_id",
+                      "value": "3",
+                      "description": "ID of primary account",
+                      "type": "text"
+                    },
+                    {
+                      "key": "labels",
+                      "value": "1,3,9",
+                      "description": "List of label IDs, comma-separated",
+                      "type": "text"
+                    },
+                    {
+                      "key": "custom_preferred_channel",
+                      "value": "Email",
+                      "description": "Custom field",
+                      "type": "text"
+                    },
+                    {
+                      "key": "custom_time_to_contact",
+                      "value": "Morning, Evening",
+                      "description": "Custom field",
+                      "type": "text"
+                    },
+                    {
+                      "key": "seg13",
+                      "value": "41",
+                      "description": "Option ID of segment has ID is 13",
+                      "type": "text"
+                    },
+                    {
+                      "key": "seg14",
+                      "value": "45",
+                      "description": "Option ID of segment has ID is 14",
+                      "type": "text"
+                    },
+                    {
+                      "key": "seg15",
+                      "value": "71",
+                      "description": "Option ID of segment has ID is 15",
+                      "type": "text"
+                    },
+                    {
+                      "key": "followers",
+                      "value": "@jolie, @tracy, @quinn",
+                      "description": "Usernames or IDs of contact followers",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.basecrm.vn/sales/v1/contact/edit"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Get contact detail",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "id",
+                      "value": "",
+                      "description": "",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.{{domain}}/sales/v1/contact/get"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Get contact activities (deprecated)",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "id",
+                      "value": "86",
+                      "description": "ID of the contact",
+                      "type": "text"
+                    },
+                    {
+                      "key": "user_id",
+                      "value": "1",
+                      "description": "ID of the viewer, used to check permissions for crm objects (meetings, mails, calls...).",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.{{domain}}/sales/v1/contact/get.activities"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Get list contacts of a service",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "Access token",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "Password",
+                      "type": "text"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Page ID",
+                      "type": "text"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "200",
+                      "description": "Records per page (default: 100, max: 1,000)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "service_id",
+                      "value": "13",
+                      "description": "ID of the contact service (required)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "since_stime",
+                      "value": "1751302800",
+                      "description": "Created time after timetamp (optional)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "since_etime",
+                      "value": "1751302800",
+                      "description": "Created time before timestamp (optional)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "last_update_stime",
+                      "value": "",
+                      "description": "Last updated time after timestamp (optinonal)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "last_update_etime",
+                      "value": "",
+                      "description": "Last updated time before timestamp (optinonal)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "stage_ids",
+                      "value": "",
+                      "description": "Stage IDs (optional)",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.basecrm.vn/sales/v1/contact/list"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Archive/Unarchive a contact",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "id",
+                      "value": "101",
+                      "description": "ID of the contact",
+                      "type": "text"
+                    },
+                    {
+                      "key": "status",
+                      "value": "-1",
+                      "description": "Contact status, supported: 1: active, -1: archived. Default is active",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.{{domain}}/sales/v1/contact/edit.status"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Edit contact owner",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "Access token",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "Password",
+                      "type": "text"
+                    },
+                    {
+                      "key": "user_id",
+                      "value": "1",
+                      "description": "Required. User ID of the updater",
+                      "type": "text"
+                    },
+                    {
+                      "key": "id",
+                      "value": "13",
+                      "description": "Required. ID of the contact",
+                      "type": "text"
+                    },
+                    {
+                      "key": "owner_id",
+                      "value": "",
+                      "description": "Required. ID of the owner",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.basecrm.vn/sales/v1/contact/edit.owner"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Edit single custom field (Copy)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "description": "",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "Access token",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "Password",
+                      "type": "text"
+                    },
+                    {
+                      "key": "id",
+                      "value": "3",
+                      "description": "Required. ID of the contact",
+                      "type": "text"
+                    },
+                    {
+                      "key": "user_id",
+                      "value": "1",
+                      "description": "Required. User ID of the updater",
+                      "type": "text"
+                    },
+                    {
+                      "key": "field_code",
+                      "value": "custom_sales_priority",
+                      "description": "Field code",
+                      "type": "text"
+                    },
+                    {
+                      "key": "value",
+                      "value": "High",
+                      "description": "Field value",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.basecrm.vn/sales/v1/deal/edit.cfield"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Search contact",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "Access token",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "Password",
+                      "type": "text"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Page ID",
+                      "type": "text"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "200",
+                      "description": "Records per page (default: 100, max: 1,000)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "service_id",
+                      "value": "13",
+                      "description": "ID of the contact service (required)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "q",
+                      "value": "",
+                      "description": "Search keyword",
+                      "type": "text"
+                    },
+                    {
+                      "key": "search_fields",
+                      "value": "name, email",
+                      "description": "Fields to search in: name, phone, email, custom_fields (default: all 4 fields)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "since_stime",
+                      "value": "1751302800",
+                      "description": "Created time after timetamp (optional)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "since_etime",
+                      "value": "1751302800",
+                      "description": "Created time before timestamp (optional)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "last_update_stime",
+                      "value": "",
+                      "description": "Last updated time after timestamp (optinonal)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "last_update_etime",
+                      "value": "",
+                      "description": "Last updated time before timestamp (optinonal)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "stage_ids",
+                      "value": "",
+                      "description": "Stage IDs (optional)",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.basecrm.vn/sales/v1/contact/search"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Get deals by primary contact",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "Access token",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "Password",
+                      "type": "text"
+                    },
+                    {
+                      "key": "id",
+                      "value": "28",
+                      "description": "ID of the contact (required)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "pipeline_ids",
+                      "value": "",
+                      "description": "IDs of the deals pipeline",
+                      "type": "text"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Page ID",
+                      "type": "text"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "200",
+                      "description": "Records per page (default: 100, max: 1,000)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "since_stime",
+                      "value": "1751302800",
+                      "description": "Created time after timetamp (optional)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "since_etime",
+                      "value": "1753920000",
+                      "description": "Created time before timestamp (optional)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "last_update_stime",
+                      "value": "1753401600",
+                      "description": "Last updated time after timestamp (optinonal)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "last_update_etime",
+                      "value": "1753660800",
+                      "description": "Last updated time before timestamp (optinonal)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "stage_ids",
+                      "value": "6, 8",
+                      "description": "Stage IDs (optional)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "status",
+                      "value": "",
+                      "description": "Deal status: active, won, lost, or all",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.basecrm.vn/sales/v1/contact/deals"
+                },
+                "description": "Returns a list of deals that have the given contact (id) as the primary contact. Results can be filtered by pipeline, stage, status, and time range, with pagination support."
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Feed",
+          "item": [
+            {
+              "name": "Create a new note",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "username",
+                      "value": "jolietran",
+                      "description": "required, username/ID of creator",
+                      "type": "text"
+                    },
+                    {
+                      "key": "source_type",
+                      "value": "deal",
+                      "description": "required, the object type you want to create feed for. Supported: deal, account, contact",
+                      "type": "text"
+                    },
+                    {
+                      "key": "source_id",
+                      "value": "9",
+                      "description": "required, ID of object",
+                      "type": "text"
+                    },
+                    {
+                      "key": "metatype",
+                      "value": "note",
+                      "description": "required, metatype of feed item",
+                      "type": "text"
+                    },
+                    {
+                      "key": "content",
+                      "value": "Research Note: Selling Base Hiring to WalmartObjective: Understand Walmart’s hiring processes, challenges, and current tools to position our ATS as a solution that can improve efficiency and scalability.Background: Walmart is the largest employer in the U.S. with over 2.3 million employees worldwide. It operates across various sectors, including retail, logistics, and e-commerce, with thousands of stores and distribution centers globally. Walmart handles high-volume hiring for diverse roles, from entry-level associates to corporate positions. Given its size, Walmart requires an ATS that can manage a vast number of applications, ensure compliance, reduce time-to-hire, and deliver a seamless experience for both candidates and HR teams.",
+                      "description": "required, note content",
+                      "type": "text"
+                    },
+                    {
+                      "key": "files[]",
+                      "value": "",
+                      "description": "optional, note attachments",
+                      "type": "file"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.{{domain}}/sales/v1/feed/create/note"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Log a activity quickly",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "username",
+                      "value": "jolietran",
+                      "description": "required, username/id of creator",
+                      "type": "text"
+                    },
+                    {
+                      "key": "source_type",
+                      "value": "deal",
+                      "description": "required, the object type you want to create feed for. Supported: deal, account, contact",
+                      "type": "text"
+                    },
+                    {
+                      "key": "source_id",
+                      "value": "9",
+                      "description": "required, ID of object",
+                      "type": "text"
+                    },
+                    {
+                      "key": "metatype",
+                      "value": "quicklog",
+                      "description": "fixed, metatype of log",
+                      "type": "text"
+                    },
+                    {
+                      "key": "name",
+                      "value": "Meeting with customer",
+                      "description": "optional, log name",
+                      "type": "text"
+                    },
+                    {
+                      "key": "content",
+                      "value": "Challenges Identified: Walmart’s current ATS lacks advanced features for automated candidate screening and can’t handle their seasonal hiring spikes smoothly. Difficulty in ensuring a consistent candidate experience across locations. Objections Noted: Trust Concern: The client expressed reservations about adopting new technology from a less familiar vendor. They have a strong relationship with their existing ATS provider and worry about data security and reliability if they switch.",
+                      "description": "required, log content",
+                      "type": "text"
+                    },
+                    {
+                      "key": "stime",
+                      "value": "12:00 06/05/2025",
+                      "description": "required, start datetime of activity",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.{{domain}}/sales/v1/feed/create/quicklog"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Log a past call (disabled)",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "username",
+                      "value": "jolietran",
+                      "description": "required, username/id of creator",
+                      "type": "text"
+                    },
+                    {
+                      "key": "metatype",
+                      "value": "calllog",
+                      "description": "fixed, metatype of log",
+                      "type": "text"
+                    },
+                    {
+                      "key": "source_type",
+                      "value": "contact",
+                      "description": "required, the object type you want to create feed for. Supported: deal, account, contact",
+                      "type": "text"
+                    },
+                    {
+                      "key": "source_id",
+                      "value": "9",
+                      "description": "required, ID of object",
+                      "type": "text"
+                    },
+                    {
+                      "key": "stime",
+                      "value": "9:00 05/05/2025",
+                      "description": "required, start datetime of call log",
+                      "type": "text"
+                    },
+                    {
+                      "key": "outcome",
+                      "value": "busy",
+                      "description": "required, call status. supported: connected (default), busy, no_answer, wrong_number",
+                      "type": "text"
+                    },
+                    {
+                      "key": "direction",
+                      "value": "out",
+                      "description": "required, call direction. supported: out (default) or in",
+                      "type": "text"
+                    },
+                    {
+                      "key": "content",
+                      "value": "Challenges Identified: Walmart’s current ATS lacks advanced features for automated candidate screening and can’t handle their seasonal hiring spikes smoothly. Difficulty in ensuring a consistent candidate experience across locations. Objections Noted: Trust Concern: The client expressed reservations about adopting new technology from a less familiar vendor. They have a strong relationship with their existing ATS provider and worry about data security and reliability if they switch.",
+                      "description": "optional, log content",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.{{domain}}/sales/v1/feed/create/calllog"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Log a past meeting (disabled)",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "access_token",
+                      "value": "{{sales_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{sales_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "username",
+                      "value": "jolietran",
+                      "description": "required, username/id of creator",
+                      "type": "text"
+                    },
+                    {
+                      "key": "metatype",
+                      "value": "meetinglog",
+                      "description": "fixed, metatype of log",
+                      "type": "text"
+                    },
+                    {
+                      "key": "source_type",
+                      "value": "deal",
+                      "description": "required, source of meeting log. format: {object_type}{object_id}",
+                      "type": "text"
+                    },
+                    {
+                      "key": "source_id",
+                      "value": "9",
+                      "description": "required, ID of object",
+                      "type": "text"
+                    },
+                    {
+                      "key": "stime",
+                      "value": "9:00 05/05/2025",
+                      "description": "required, start date of meeting",
+                      "type": "text"
+                    },
+                    {
+                      "key": "outcome",
+                      "value": "completed",
+                      "description": "required, meeting status. supported: completed (default), cancel, no_show",
+                      "type": "text"
+                    },
+                    {
+                      "key": "meeting_type",
+                      "value": "offline",
+                      "description": "required, meeting type. supported: online, offline, other",
+                      "type": "text"
+                    },
+                    {
+                      "key": "content",
+                      "value": "Challenges Identified: Walmart’s current ATS lacks advanced features for automated candidate screening and can’t handle their seasonal hiring spikes smoothly. Difficulty in ensuring a consistent candidate experience across locations. Objections Noted: Trust Concern: The client expressed reservations about adopting new technology from a less familiar vendor. They have a strong relationship with their existing ATS provider and worry about data security and reliability if they switch.",
+                      "description": "optional, log content",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.{{domain}}/sales/v1/feed/create/meetinglog"
+                },
+                "description": ""
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BaseCRM Leads",
+      "item": [
+        {
+          "name": "feed",
+          "item": [
+            {
+              "name": "Create a note in the Lead",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "access_token",
+                      "value": "{{leads_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{leads_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "lead_id",
+                      "value": "322",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "user_id",
+                      "value": "1",
+                      "description": "Required. User ID of the creator",
+                      "type": "text"
+                    },
+                    {
+                      "key": "content",
+                      "value": "Note từ APIs",
+                      "description": "Content of the note",
+                      "type": "text"
+                    },
+                    {
+                      "key": "color",
+                      "value": "#fefce5",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "files[]",
+                      "value": "",
+                      "description": "Attachments",
+                      "type": "file"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.basecrm.vn/leads/lead/feed/note"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Create a log in the Lead",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "access_token",
+                      "value": "{{leads_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{leads_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "lead_id",
+                      "value": "322",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "user_id",
+                      "value": "1",
+                      "description": "Required. User ID of the creator",
+                      "type": "text"
+                    },
+                    {
+                      "key": "name",
+                      "value": "Connected with customer",
+                      "description": "Name or title of the log",
+                      "type": "text"
+                    },
+                    {
+                      "key": "content",
+                      "value": "",
+                      "description": "Content of the log",
+                      "type": "text"
+                    },
+                    {
+                      "key": "stime",
+                      "value": "09:15 10/02/2024",
+                      "description": "Time of the log. E.g 09:15 10/02/2024",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.basecrm.vn/leads/lead/feed/log"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Create a call log in the Lead",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "access_token",
+                      "value": "{{leads_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{leads_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "lead_id",
+                      "value": "322",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "user_id",
+                      "value": "1",
+                      "description": "Required. User ID of the creator",
+                      "type": "text"
+                    },
+                    {
+                      "key": "content",
+                      "value": "call từ APIs",
+                      "description": "Content of the call",
+                      "type": "text"
+                    },
+                    {
+                      "key": "stime",
+                      "value": "09:15 10/02/2024",
+                      "description": "Time of the log. E.g 09:15 10/02/2024",
+                      "type": "text"
+                    },
+                    {
+                      "key": "direction",
+                      "value": "out",
+                      "description": "Call direction. Value: in/out (Incoming/Outgoing)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "outcome",
+                      "value": "connected",
+                      "description": "Call status. Value: connected/busy/no_answer/wrong_number",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.basecrm.vn/leads/lead/feed/calllog"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Create a meeting log in the Lead",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "access_token",
+                      "value": "{{leads_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{leads_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "lead_id",
+                      "value": "322",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "user_id",
+                      "value": "1",
+                      "description": "Required. User ID of the creator",
+                      "type": "text"
+                    },
+                    {
+                      "key": "content",
+                      "value": "Demo products",
+                      "description": "Content of the meeting",
+                      "type": "text"
+                    },
+                    {
+                      "key": "stime",
+                      "value": "09:15 10/02/2024",
+                      "description": "Time of the log. E.g 09:15 10/02/2024",
+                      "type": "text"
+                    },
+                    {
+                      "key": "meeting_type",
+                      "value": "online",
+                      "description": "Meeting type. Values: offline/online/other",
+                      "type": "text"
+                    },
+                    {
+                      "key": "outcome",
+                      "value": "completed",
+                      "description": "Meeting status. Values: completed/cancel/no_show",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.basecrm.vn/leads/lead/feed/meetinglog"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Get feeds by lead",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{leads_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{leads_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "lead_id",
+                      "value": "",
+                      "description": "",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.basecrm.vn/leads/lead/feed/list"
+                },
+                "description": ""
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Distribution",
+          "item": [
+            {
+              "name": "Get a team detail",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{leads_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{leads_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "team_id",
+                      "value": "",
+                      "description": "Distribution team ID",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.{{domain}}/leads/team/get"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Add team members",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{leads_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{leads_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "user_id",
+                      "value": "1",
+                      "description": "Actor, support user id or username",
+                      "type": "text"
+                    },
+                    {
+                      "key": "team_id",
+                      "value": "100",
+                      "description": "Distribution team ID",
+                      "type": "text"
+                    },
+                    {
+                      "key": "members",
+                      "value": "member1, member2",
+                      "description": "Comma-separated list of usernames to add. Members already in the team are ignored. New members are appended to the end of the current member list.",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.{{domain}}/leads/team/add.members"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Remove team members",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{leads_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{leads_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "user_id",
+                      "value": "1",
+                      "description": "Actor, support user id or username",
+                      "type": "text"
+                    },
+                    {
+                      "key": "team_id",
+                      "value": "100",
+                      "description": "Distribution team ID",
+                      "type": "text"
+                    },
+                    {
+                      "key": "members",
+                      "value": "member1, member2",
+                      "description": "Comma-separated list of usernames to remove. Usernames that are not currently in the team are ignored. Members not included in the list remain unchanged.",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.{{domain}}/leads/team/remove.members"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Edit team members weight",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{leads_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{leads_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "user_id",
+                      "value": "",
+                      "description": "Actor, support user id or username",
+                      "type": "text"
+                    },
+                    {
+                      "key": "team_id",
+                      "value": "",
+                      "description": "Distribution team ID",
+                      "type": "text"
+                    },
+                    {
+                      "key": "weights",
+                      "value": "{”username1”:1, ”username2”:2}",
+                      "description": "JSON object, map {username: weight}. Weight must be interger in range 0 to 20",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.{{domain}}/leads/team/edit.weights"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Pause/Resume team members",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{leads_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{leads_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "user_id",
+                      "value": "",
+                      "description": "Actor, support user id or username",
+                      "type": "text"
+                    },
+                    {
+                      "key": "team_id",
+                      "value": "",
+                      "description": "Distribution team ID",
+                      "type": "text"
+                    },
+                    {
+                      "key": "members",
+                      "value": "{”username”:1,”username2”:0}",
+                      "description": "JSON object, map {username : 0/1}, 1 = pause, 0 = resume",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.{{domain}}/leads/team/pause.members"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Publish all routers of team",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{leads_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{leads_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "user_id",
+                      "value": "",
+                      "description": "Actor, support user id or username",
+                      "type": "text"
+                    },
+                    {
+                      "key": "team_id",
+                      "value": "",
+                      "description": "Distribution team ID",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.{{domain}}/leads/team/publish.flows"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Publish a router",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{leads_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{leads_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "user_id",
+                      "value": "",
+                      "description": "Actor, support user id or username",
+                      "type": "text"
+                    },
+                    {
+                      "key": "flow_id",
+                      "value": "",
+                      "description": "Distribution router ID",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.{{domain}}/leads/sla.flow/publish"
+                },
+                "description": ""
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Get leads in the service",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "access_token",
+                  "value": "{{leads_access_token}}",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{leads_password}}",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "service_id",
+                  "value": "",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Page ID",
+                  "type": "text"
+                },
+                {
+                  "key": "start_time",
+                  "value": "1752526000",
+                  "description": "Timestamp (optional)",
+                  "type": "text"
+                },
+                {
+                  "key": "end_time",
+                  "value": "1752724176",
+                  "description": "Timestamp (optional)",
+                  "type": "text"
+                },
+                {
+                  "key": "stage_id",
+                  "value": "10",
+                  "description": "ID of stage (optional)",
+                  "type": "text"
+                },
+                {
+                  "key": "time_filter_key",
+                  "value": "since",
+                  "description": "Trường để filter time range (optional). Mặc định là since, chỉ nhận 1 trong các giá trị {since, last_update, last_update_stage, last_update_status}",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://apis.basecrm.vn/leads/lead/list"
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "Get lead services",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "access_token",
+                  "value": "{{leads_access_token}}",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{leads_password}}",
+                  "description": "",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://apis.basecrm.vn/leads/lead/services"
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "Get lead detail",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "access_token",
+                  "value": "{{leads_access_token}}",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{leads_password}}",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "lead_id",
+                  "value": "",
+                  "description": "",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://apis.basecrm.vn/leads/lead/get"
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "Search leads by phone number",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "access_token",
+                  "value": "{{leads_access_token}}",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{leads_password}}",
+                  "description": "",
+                  "type": "text"
+                },
+                {
+                  "key": "phone",
+                  "value": "",
+                  "description": "",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://apis.basecrm.vn/leads/lead/gets.byphone"
+            },
+            "description": ""
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Base Datasets Public API",
+      "item": [
+        {
+          "name": "Dataset",
+          "item": [
+            {
+              "name": "Get dataset",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/x-www-form-urlencoded",
+                    "description": "",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{datasets_access_token}}",
+                      "description": "Access token for API (use environment variable datasets_access_token)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{datasets_token_password}}",
+                      "description": "Token password or signature (use environment variable datasets_token_password)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "id",
+                      "value": "",
+                      "description": "ID of dataset to fetch (required)",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.base.vn/datasets/v1/dataset/get"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Dataset records",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/x-www-form-urlencoded",
+                    "description": "",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{datasets_access_token}}",
+                      "description": "Access token for API (use environment variable datasets_access_token)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{datasets_token_password}}",
+                      "description": "Token password or signature (use environment variable datasets_token_password)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "id",
+                      "value": "",
+                      "description": "View ID to load records from (required). This maps to the dataset view configuration used to compute records.",
+                      "type": "text"
+                    },
+                    {
+                      "key": "dataset_id",
+                      "value": "",
+                      "description": "Optional override dataset id; when omitted dataset from view is used",
+                      "type": "text"
+                    },
+                    {
+                      "key": "filter",
+                      "value": "",
+                      "description": "Optional filter configuration. Can be inline JSON or base64-encoded object depending on client. See /dataset/records docs.",
+                      "type": "text"
+                    },
+                    {
+                      "key": "sort",
+                      "value": "",
+                      "description": "Optional sort configuration. Can be inline or base64-encoded object.",
+                      "type": "text"
+                    },
+                    {
+                      "key": "col_operators",
+                      "value": "",
+                      "description": "Optional base64-encoded column operators for footer aggregation (summary)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Optional page number",
+                      "type": "text"
+                    },
+                    {
+                      "key": "page_size",
+                      "value": "20",
+                      "description": "Optional items per page",
+                      "type": "text"
+                    },
+                    {
+                      "key": "custom_",
+                      "value": "value of field",
+                      "description": "Optional filter by custom field",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.base.vn/datasets/v1/dataset/records"
+                },
+                "description": ""
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Datasets",
+          "item": [
+            {
+              "name": "Get all datasets",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/x-www-form-urlencoded",
+                    "description": "",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{datasets_access_token}}",
+                      "description": "Access token for API (use environment variable datasets_access_token)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{datasets_token_password}}",
+                      "description": "Token password or signature (use environment variable datasets_token_password)",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.base.vn/datasets/v1/datasets/get"
+                },
+                "description": ""
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Record",
+          "item": [
+            {
+              "name": "Create record",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/x-www-form-urlencoded",
+                    "description": "",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{datasets_access_token}}",
+                      "description": "Access token for API (use environment variable datasets_access_token)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{datasets_token_password}}",
+                      "description": "Token password or signature (use environment variable datasets_token_password)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "creator_username",
+                      "value": "",
+                      "description": "Creator, available keys: creator_username/user_id/creator_id/username",
+                      "type": "text"
+                    },
+                    {
+                      "key": "dataset_id",
+                      "value": "",
+                      "description": "Destination dataset id (required)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "name",
+                      "value": "",
+                      "description": "Record name (optional). If omitted the server may auto-generate from content.",
+                      "type": "text"
+                    },
+                    {
+                      "key": "custom_3",
+                      "value": "1",
+                      "description": "(type=text) Plain string. Example from curl: &#39;2&#39;",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "custom_4",
+                      "value": "2",
+                      "description": "(type=int) Integer or numeric string. Example from curl: &#39;2&#39;",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "custom_5",
+                      "value": "3",
+                      "description": "(type=float) Decimal or numeric string. Example from curl: &#39;2&#39;",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "custom_6",
+                      "value": "4",
+                      "description": "(type=textarea) Long text string. Example from curl: &#39;2&#39;",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "custom_7",
+                      "value": "3",
+                      "description": "(type=input-editor) HTML or rich text. Example from curl: &#39;2 &#39; — send HTML string or base64-encoded HTML if client encodes it.",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "custom_8",
+                      "value": "cdwfmmvmunjvpqvb",
+                      "description": "(type=select) Option id string. Example from curl: &#39;cdwfmmvmunjvpqvb&#39;",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "custom_9",
+                      "value": "mkuqgbycmcuaxufe, lbjqvpwrmhjfrgfa",
+                      "description": "(type=select-m) Multiple option ids as comma-separated string. Example from curl: &#39;mkuqgbycmcuaxufe, lbjqvpwrmhjfrgfa&#39;",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "custom_10",
+                      "value": "2026-02-25",
+                      "description": "(type=date) Date in YYYY-MM-DD format. Example from curl: &#39;2026-02-25&#39;",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "custom_11",
+                      "value": "1772014500",
+                      "description": "(type=datetime/timestamp) Unix timestamp or datetime string. Curl shows &#39;1772014500&#39; and separate date/time parts.",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "custom_11-date",
+                      "value": "2026-02-25",
+                      "description": "(helper) date part for datetime fields (YYYY-MM-DD). Example: &#39;2026-02-25&#39;",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "custom_11-time",
+                      "value": "17:15",
+                      "description": "(helper) time part for datetime fields (HH:mm). Example: &#39;17:15&#39;",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "custom_12",
+                      "value": "17:15",
+                      "description": "(type=input-time) Time string HH:mm or HH:mm:ss. Example from curl: &#39;16:30&#39;",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "custom_13",
+                      "value": "1",
+                      "description": "(type=checkbox) &#39;on&#39; or &#39;1&#39; for checked, empty or &#39;0&#39; for unchecked. Curl shows &#39;on&#39;",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "custom_14",
+                      "value": "",
+                      "description": "(type=file) File upload field — must use multipart/form-data and attach a file under this field name. Curl example sent image file. This urlencoded entry is a placeholder; disabled by default.",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "tmp_custom_14",
+                      "value": "",
+                      "description": "(helper) temporary upload placeholder used by UI; empty string in curl example.",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "custom_15[]",
+                      "value": "",
+                      "description": "(type=input-lines/multi) Multiple values; in form use multiple keys custom_15[] per value. Curl shows multiple custom_15[] entries.",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "custom_16",
+                      "value": "W1siMSIsIiJdXQ",
+                      "description": "(type=input-table) Base64-encoded JSON table payload. Example from curl: &#39;W1siMSIsIiJdXQ&#39;",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "tmp_1",
+                      "value": "",
+                      "description": "(helper) temporary UI field example; include only if UI requires it.",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "tmp_2",
+                      "value": "",
+                      "description": "(helper) temporary UI field example; include only if UI requires it.",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "custom_17",
+                      "value": "",
+                      "description": "(type=input-formula) Computed server-side; normally omit.",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "custom_19",
+                      "value": "",
+                      "description": "(type=location) Address or place string; latitude/longitude may be sent in custom_19-lat and custom_19-lng.",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "custom_19-lat",
+                      "value": "",
+                      "description": "(helper) latitude for location fields.",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "custom_19-lng",
+                      "value": "",
+                      "description": "(helper) longitude for location fields.",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "custom_20",
+                      "value": "",
+                      "description": "(type=input-custom-users) Multiple user ids comma-separated. Example from curl: &#39;29415,29032&#39;",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "custom_21",
+                      "value": "29415",
+                      "description": "(type=input-custom-user) Single user id. Example: &#39;29415&#39;",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "custom_22",
+                      "value": "test@gmail.com",
+                      "description": "(type=email) Email string. Example: &#39;test@gmail.com&#39;",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "custom_23",
+                      "value": "VN:0125444558",
+                      "description": "(type=phone) Phone number string. Example: &#39;VN:0125444558&#39;",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "custom_24",
+                      "value": "44",
+                      "description": "(type=progress) Numeric progress value (0-100). Example: &#39;43&#39;",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "custom_25",
+                      "value": "https://true.rework.build/datasets/hi-641/list/186",
+                      "description": "(type=url) URL string. Example from curl: &#39;https://true.rework.build/datasets/hi-641/list/186&#39;",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "custom_26",
+                      "value": "243413",
+                      "description": "(type=input-dataset) Linked dataset record id(s). Example: &#39;243413&#39;",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "custom_27",
+                      "value": "",
+                      "description": "(type=link-service-record) Service record id or identifier; include only if needed.",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "custom_28[]",
+                      "value": "",
+                      "description": "(type=files) Multiple file upload fields; use multipart/form-data and multiple file parts named custom_28[]; placeholders here are disabled.",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "current_fids",
+                      "value": "",
+                      "description": "(helper) UI uses this to send current file ids; include only if required by UI.",
+                      "type": "text",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.base.vn/datasets/v1/record/create"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Get record",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/x-www-form-urlencoded",
+                    "description": "",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{datasets_access_token}}",
+                      "description": "Access token for API (use environment variable datasets_access_token)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{datasets_token_password}}",
+                      "description": "Token password or signature (use environment variable datasets_token_password)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "id",
+                      "value": "",
+                      "description": "ID of the record to fetch (required)",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.base.vn/datasets/v1/record/get"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Edit record",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/x-www-form-urlencoded",
+                    "description": "",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{datasets_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{datasets_token_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "id",
+                      "value": "261823",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "custom_quantity",
+                      "value": "123",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "custom_linked_to_product",
+                      "value": "25",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "update_keys",
+                      "value": "custom_linked_to_product, custom_quantity",
+                      "description": "Keys to update separate by comma",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.base.vn/datasets/v1/record/edit.by.keys"
+                },
+                "description": ""
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BaseCRM Events",
+      "item": [
+        {
+          "name": "Services",
+          "item": [
+            {
+              "name": "Get event services",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/x-www-form-urlencoded",
+                    "description": "",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{password}}",
+                      "description": "",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.base.vn/events/v1/service/all"
+                },
+                "description": ""
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Events",
+          "item": [
+            {
+              "name": "registrants",
+              "item": [
+                {
+                  "name": "Get registrants in the event",
+                  "request": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/x-www-form-urlencoded",
+                        "description": "",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "urlencoded",
+                      "urlencoded": [
+                        {
+                          "key": "access_token",
+                          "value": "{{access_token}}",
+                          "description": "",
+                          "type": "text"
+                        },
+                        {
+                          "key": "password",
+                          "value": "{{password}}",
+                          "description": "",
+                          "type": "text"
+                        },
+                        {
+                          "key": "event_id",
+                          "value": "{{event_id}}",
+                          "description": "Required",
+                          "type": "text"
+                        },
+                        {
+                          "key": "page",
+                          "value": "1",
+                          "description": "Page number (1-based)",
+                          "type": "text"
+                        },
+                        {
+                          "key": "limit",
+                          "value": "100",
+                          "description": "Page size (max 1000)",
+                          "type": "text"
+                        },
+                        {
+                          "key": "service_id",
+                          "value": "{{service_id}}",
+                          "description": "Optional scope check",
+                          "type": "text",
+                          "disabled": true
+                        },
+                        {
+                          "key": "status",
+                          "value": "",
+                          "description": "",
+                          "type": "text",
+                          "disabled": true
+                        },
+                        {
+                          "key": "email",
+                          "value": "",
+                          "description": "",
+                          "type": "text",
+                          "disabled": true
+                        },
+                        {
+                          "key": "ticket_id",
+                          "value": "",
+                          "description": "",
+                          "type": "text",
+                          "disabled": true
+                        },
+                        {
+                          "key": "checked",
+                          "value": "",
+                          "description": "",
+                          "type": "text",
+                          "disabled": true
+                        },
+                        {
+                          "key": "since_stime",
+                          "value": "",
+                          "description": "",
+                          "type": "text",
+                          "disabled": true
+                        },
+                        {
+                          "key": "since_etime",
+                          "value": "",
+                          "description": "",
+                          "type": "text",
+                          "disabled": true
+                        },
+                        {
+                          "key": "last_update_stime",
+                          "value": "",
+                          "description": "",
+                          "type": "text",
+                          "disabled": true
+                        },
+                        {
+                          "key": "last_update_etime",
+                          "value": "",
+                          "description": "",
+                          "type": "text",
+                          "disabled": true
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "https://apis.base.vn/events/v1/event/registrants"
+                    },
+                    "description": ""
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Get registrant detail",
+                  "request": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/x-www-form-urlencoded",
+                        "description": "",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "urlencoded",
+                      "urlencoded": [
+                        {
+                          "key": "access_token",
+                          "value": "{{access_token}}",
+                          "description": "",
+                          "type": "text"
+                        },
+                        {
+                          "key": "password",
+                          "value": "{{password}}",
+                          "description": "",
+                          "type": "text"
+                        },
+                        {
+                          "key": "id",
+                          "value": "{{registrant_id}}",
+                          "description": "Registrant ID",
+                          "type": "text"
+                        },
+                        {
+                          "key": "event_id",
+                          "value": "{{event_id}}",
+                          "description": "Optional scope check",
+                          "type": "text"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "https://apis.base.vn/events/v1/event/registrant"
+                    },
+                    "description": ""
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "email",
+              "item": [
+                {
+                  "name": "Get email logs in the event",
+                  "request": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/x-www-form-urlencoded",
+                        "description": "",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "urlencoded",
+                      "urlencoded": [
+                        {
+                          "key": "access_token",
+                          "value": "{{access_token}}",
+                          "description": "",
+                          "type": "text"
+                        },
+                        {
+                          "key": "password",
+                          "value": "{{password}}",
+                          "description": "",
+                          "type": "text"
+                        },
+                        {
+                          "key": "event_id",
+                          "value": "{{event_id}}",
+                          "description": "Required",
+                          "type": "text"
+                        },
+                        {
+                          "key": "page",
+                          "value": "1",
+                          "description": "Page number (1-based)",
+                          "type": "text"
+                        },
+                        {
+                          "key": "limit",
+                          "value": "100",
+                          "description": "Page size (max 2000)",
+                          "type": "text"
+                        },
+                        {
+                          "key": "q",
+                          "value": "",
+                          "description": "Search subject or mail_to",
+                          "type": "text",
+                          "disabled": true
+                        },
+                        {
+                          "key": "start_time",
+                          "value": "",
+                          "description": "Unix timestamp",
+                          "type": "text",
+                          "disabled": true
+                        },
+                        {
+                          "key": "end_time",
+                          "value": "",
+                          "description": "Unix timestamp",
+                          "type": "text",
+                          "disabled": true
+                        },
+                        {
+                          "key": "status",
+                          "value": "",
+                          "description": "delivered | opened | dropped | clicked | sent",
+                          "type": "text",
+                          "disabled": true
+                        },
+                        {
+                          "key": "type",
+                          "value": "",
+                          "description": "",
+                          "type": "text",
+                          "disabled": true
+                        },
+                        {
+                          "key": "batch_idx",
+                          "value": "",
+                          "description": "",
+                          "type": "text",
+                          "disabled": true
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "https://apis.base.vn/events/v1/event/email.logs"
+                    },
+                    "description": ""
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "Get events in the service",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/x-www-form-urlencoded",
+                    "description": "",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "service_id",
+                      "value": "{{service_id}}",
+                      "description": "Required",
+                      "type": "text"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Page number (1-based)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "100",
+                      "description": "Page size (max 1000)",
+                      "type": "text"
+                    },
+                    {
+                      "key": "status",
+                      "value": "",
+                      "description": "draft &#124; published &#124; deactivated &#124; closed",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "metatype",
+                      "value": "",
+                      "description": "ticketed &#124; registration",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "since_stime",
+                      "value": "",
+                      "description": "Unix timestamp. filter events in range {since_stime; since_etime}",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "since_etime",
+                      "value": "",
+                      "description": "Unix timestamp",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "last_update_stime",
+                      "value": "",
+                      "description": "",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "last_update_etime",
+                      "value": "",
+                      "description": "",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "stime_from",
+                      "value": "",
+                      "description": "",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "stime_to",
+                      "value": "",
+                      "description": "",
+                      "type": "text",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.base.vn/events/v1/event/list"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Get event detail",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/x-www-form-urlencoded",
+                    "description": "",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "id",
+                      "value": "{{event_id}}",
+                      "description": "Event ID",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.base.vn/events/v1/event/get"
+                },
+                "description": ""
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BaseCRM Prospectors",
+      "item": [
+        {
+          "name": "Profile",
+          "item": [
+            {
+              "name": "Create profile",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{prospectors_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{prospectors_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "provider_key",
+                      "value": "facebook",
+                      "description": "Required. Must be one of: facebook, zalo, whatsapp, instagram, tiktok, telegram, line, wechat, esms, twilio, chatops, zalo_plugin.",
+                      "type": "text"
+                    },
+                    {
+                      "key": "creator_username",
+                      "value": "nguyenvana",
+                      "description": "Username of the creator",
+                      "type": "text"
+                    },
+                    {
+                      "key": "name",
+                      "value": "Nguyễn Văn A",
+                      "description": "Required. Profile name",
+                      "type": "text"
+                    },
+                    {
+                      "key": "email",
+                      "value": "a.nguyen@base.vn",
+                      "description": "Optional. Profile email",
+                      "type": "text"
+                    },
+                    {
+                      "key": "phone",
+                      "value": "+84916009177",
+                      "description": "Optional. Profile phone",
+                      "type": "text"
+                    },
+                    {
+                      "key": "company",
+                      "value": "Base.vn",
+                      "description": "Optional. Profile company",
+                      "type": "text"
+                    },
+                    {
+                      "key": "custom_product",
+                      "value": "CRM",
+                      "description": "Custom field value",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.{{domain}}/prospectors/v1/profile/create"
+                },
+                "description": ""
+              },
+              "response": []
+            },
+            {
+              "name": "Edit profile",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "access_token",
+                      "value": "{{prospectors_access_token}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "{{prospectors_password}}",
+                      "description": "",
+                      "type": "text"
+                    },
+                    {
+                      "key": "username",
+                      "value": "nguyenvana",
+                      "description": "Username of the updater",
+                      "type": "text"
+                    },
+                    {
+                      "key": "id",
+                      "value": "100",
+                      "description": "Required. Profile id",
+                      "type": "text"
+                    },
+                    {
+                      "key": "name",
+                      "value": "Nguyễn Văn A",
+                      "description": "Profile name",
+                      "type": "text"
+                    },
+                    {
+                      "key": "email",
+                      "value": "a.nguyen@base.vn",
+                      "description": "Profile email",
+                      "type": "text"
+                    },
+                    {
+                      "key": "phone",
+                      "value": "+84916009177",
+                      "description": "Profile phone",
+                      "type": "text"
+                    },
+                    {
+                      "key": "company",
+                      "value": "Base.vn",
+                      "description": "Profile company",
+                      "type": "text"
+                    },
+                    {
+                      "key": "custom_product",
+                      "value": "CRM",
+                      "description": "Custom field value",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "https://apis.{{domain}}/prospectors/v1/profile/edit"
+                },
+                "description": ""
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

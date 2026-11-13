@@ -1,0 +1,274 @@
+{
+  "collections": [
+    {
+      "slug": "account",
+      "name": "Account",
+      "version": "1.0",
+      "source": "Base Account Public API.postman_collection.json",
+      "importedAt": "2026-11-07T05:06:45.381Z",
+      "count": 19,
+      "file": "collections/account.json"
+    },
+    {
+      "slug": "wework",
+      "name": "Wework",
+      "version": "1.0",
+      "source": "Wework Public API.postman_collection.json",
+      "importedAt": "2026-11-07T05:06:45.386Z",
+      "count": 33,
+      "file": "collections/wework.json"
+    },
+    {
+      "slug": "goal",
+      "name": "Goal",
+      "version": "1.0",
+      "source": "Base Goal - Public APIs.postman_collection.json",
+      "importedAt": "2026-11-07T05:06:45.389Z",
+      "count": 23,
+      "file": "collections/goal.json"
+    },
+    {
+      "slug": "request",
+      "name": "Request",
+      "version": "1.0",
+      "source": "Request Public API.postman_collection.json",
+      "importedAt": "2026-11-07T05:06:45.390Z",
+      "count": 10,
+      "file": "collections/request.json"
+    },
+    {
+      "slug": "workflow",
+      "name": "Workflow",
+      "version": "1.0",
+      "source": "Workflow Public API.postman_collection.json",
+      "importedAt": "2026-11-07T05:06:45.391Z",
+      "count": 14,
+      "file": "collections/workflow.json"
+    },
+    {
+      "slug": "meeting",
+      "name": "Meeting",
+      "version": "1.0",
+      "source": "Meeting Public API.postman_collection.json",
+      "importedAt": "2026-11-07T05:06:45.392Z",
+      "count": 3,
+      "file": "collections/meeting.json"
+    },
+    {
+      "slug": "office",
+      "name": "Office",
+      "version": "1.0",
+      "source": "Base office.postman_collection.json",
+      "importedAt": "2026-11-07T05:06:45.392Z",
+      "count": 2,
+      "file": "collections/office.json"
+    },
+    {
+      "slug": "inside",
+      "name": "Inside",
+      "version": "1.0",
+      "source": "API Base inside.postman_collection.json",
+      "importedAt": "2026-11-07T05:06:45.394Z",
+      "count": 8,
+      "file": "collections/inside.json"
+    },
+    {
+      "slug": "sign",
+      "name": "Sign",
+      "version": "1.0",
+      "source": "SIGN API.postman_collection.json",
+      "importedAt": "2026-11-07T05:06:45.394Z",
+      "count": 1,
+      "file": "collections/sign.json"
+    },
+    {
+      "slug": "ehiring",
+      "name": "E-Hiring",
+      "version": "1.0",
+      "source": "Base E-Hiring v2.postman_collection.json",
+      "importedAt": "2026-11-07T05:06:45.396Z",
+      "count": 39,
+      "file": "collections/ehiring.json"
+    },
+    {
+      "slug": "square",
+      "name": "Square",
+      "version": "1.0",
+      "source": "Square Public API.postman_collection.json",
+      "importedAt": "2026-11-07T05:06:45.398Z",
+      "count": 4,
+      "file": "collections/square.json"
+    },
+    {
+      "slug": "booking",
+      "name": "Booking",
+      "version": "1.0",
+      "source": "Base Booking.postman_collection.json",
+      "importedAt": "2026-11-07T05:06:45.399Z",
+      "count": 4,
+      "file": "collections/booking.json"
+    },
+    {
+      "slug": "hrm",
+      "name": "HRM",
+      "version": "1.0",
+      "source": "HRM public.postman_collection.json",
+      "importedAt": "2026-11-07T05:06:45.445Z",
+      "count": 40,
+      "file": "collections/hrm.json"
+    },
+    {
+      "slug": "checkin",
+      "name": "Checkin",
+      "version": "1.0",
+      "source": "checkin.postman_collection.json",
+      "importedAt": "2026-11-07T05:06:45.467Z",
+      "count": 4,
+      "file": "collections/checkin.json"
+    },
+    {
+      "slug": "onboard",
+      "name": "Onboard",
+      "version": "1.0",
+      "source": "onboard.postman_collection.json",
+      "importedAt": "2026-11-07T05:06:45.467Z",
+      "count": 1,
+      "file": "collections/onboard.json"
+    },
+    {
+      "slug": "timeoff",
+      "name": "Timeoff",
+      "version": "1.0",
+      "source": "Timeoff Public API.postman_collection.json",
+      "importedAt": "2026-11-07T05:06:45.468Z",
+      "count": 4,
+      "file": "collections/timeoff.json"
+    },
+    {
+      "slug": "payroll",
+      "name": "Payroll",
+      "version": "1.0",
+      "source": "Payroll public.postman_collection.json",
+      "importedAt": "2026-11-07T05:06:45.471Z",
+      "count": 4,
+      "file": "collections/payroll.json"
+    },
+    {
+      "slug": "schedule",
+      "name": "Schedule",
+      "version": "1.0",
+      "source": "Schedule - Public.postman_collection.json",
+      "importedAt": "2026-11-07T05:06:45.483Z",
+      "count": 21,
+      "file": "collections/schedule.json"
+    },
+    {
+      "slug": "overtime",
+      "name": "Overtime",
+      "version": "1.0",
+      "source": "Overtime Public API.postman_collection.json",
+      "importedAt": "2026-11-07T05:06:45.494Z",
+      "count": 2,
+      "file": "collections/overtime.json"
+    },
+    {
+      "slug": "finance",
+      "name": "Finance",
+      "version": "1.0",
+      "source": "Base Finance+ API.postman_collection.json › 1. Base Finance",
+      "importedAt": "2026-11-07T05:06:45.496Z",
+      "count": 8,
+      "file": "collections/finance.json"
+    },
+    {
+      "slug": "income",
+      "name": "Income",
+      "version": "1.0",
+      "source": "Base Finance+ API.postman_collection.json › 2. Base Income",
+      "importedAt": "2026-11-07T05:06:45.499Z",
+      "count": 26,
+      "file": "collections/income.json"
+    },
+    {
+      "slug": "expense",
+      "name": "Expense",
+      "version": "1.0",
+      "source": "Base Finance+ API.postman_collection.json › 3. Base Expense",
+      "importedAt": "2026-11-07T05:06:45.504Z",
+      "count": 21,
+      "file": "collections/expense.json"
+    },
+    {
+      "slug": "bankfeed",
+      "name": "Bankfeed",
+      "version": "1.0",
+      "source": "Base Finance+ API.postman_collection.json › 4. Base BankFeeds",
+      "importedAt": "2026-11-07T05:06:45.507Z",
+      "count": 3,
+      "file": "collections/bankfeed.json"
+    },
+    {
+      "slug": "asset-api",
+      "name": "Asset",
+      "version": "1.0",
+      "source": "Base Finance+ API.postman_collection.json › 5. Base Asset",
+      "importedAt": "2026-11-07T05:06:45.510Z",
+      "count": 17,
+      "file": "collections/asset-api.json"
+    },
+    {
+      "slug": "service",
+      "name": "Service",
+      "version": "1.0",
+      "source": "Base Service.postman_collection.json",
+      "importedAt": "2026-11-07T05:06:45.512Z",
+      "count": 17,
+      "file": "collections/service.json"
+    },
+    {
+      "slug": "table",
+      "name": "Table",
+      "version": "1.0",
+      "source": "Table Public API.postman_collection.json",
+      "importedAt": "2026-11-07T05:06:45.513Z",
+      "count": 3,
+      "file": "collections/table.json"
+    },
+    {
+      "slug": "crm",
+      "name": "CRM",
+      "version": "1.0",
+      "source": "crm.postman_collection.json",
+      "importedAt": "2026-11-07T05:11:49.366Z",
+      "count": 74,
+      "file": "collections/crm.json"
+    },
+    {
+      "slug": "timesheets3",
+      "name": "Timesheets",
+      "version": "3.0",
+      "source": "timesheets3-modules.postman_collection.json › Timesheets",
+      "importedAt": "2026-11-10T10:46:42.993Z",
+      "count": 47,
+      "file": "collections/timesheets3.json"
+    },
+    {
+      "slug": "timeoff3",
+      "name": "Timeoff",
+      "version": "3.0",
+      "source": "timesheets3-modules.postman_collection.json › Timeoff",
+      "importedAt": "2026-11-10T10:46:43.062Z",
+      "count": 7,
+      "file": "collections/timeoff3.json"
+    },
+    {
+      "slug": "booking3",
+      "name": "Booking",
+      "version": "3.0",
+      "source": "booking3.postman_collection.json",
+      "importedAt": "2026-11-10T11:04:57.244Z",
+      "count": 1,
+      "file": "collections/booking3.json"
+    }
+  ]
+}

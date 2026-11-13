@@ -1,0 +1,132 @@
+{
+  "slug": "meeting",
+  "name": "Meeting",
+  "version": "1.0",
+  "title": "Meeting Public API",
+  "source": "Meeting Public API.postman_collection.json",
+  "description": "External APIs for Base Meeting",
+  "importedAt": "2026-11-07T05:06:45.392Z",
+  "requests": [
+    {
+      "id": "meeting-1",
+      "name": "Get all group",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://meeting.{{domain}}/extapi/v1/group/list",
+      "query": [],
+      "description": "API lấy danh sách nhóm cuộc họp",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{meeting_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "ipp",
+          "type": "text",
+          "value": "",
+          "description": "Số item trên 1 trang, max=50, not required, mặc định = 50 nếu ko truyền hoặc truyền số âm",
+          "disabled": false
+        },
+        {
+          "key": "page",
+          "type": "text",
+          "value": "",
+          "description": "Trang muốn lấy, not required, bắt đầu =0",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "meeting-2",
+      "name": "Get all meeting",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://meeting.{{domain}}/extapi/v1/meeting/list",
+      "query": [],
+      "description": "API lấy danh sách các cuộc họp",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{meeting_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "group_id",
+          "type": "text",
+          "value": "1",
+          "description": "ID của nhóm cuộc họp (not required, truyền nếu ,muốn lấy theo nhóm cuộc họp)",
+          "disabled": false
+        },
+        {
+          "key": "ipp",
+          "type": "text",
+          "value": "",
+          "description": "Số item trên 1 trang, max=50, not required, mặc định = 50 nếu ko truyền hoặc truyền số âm",
+          "disabled": false
+        },
+        {
+          "key": "page",
+          "type": "text",
+          "value": "",
+          "description": "Trang muốn lấy, not required, bắt đầu =0",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "meeting-3",
+      "name": "Get all repeated meeting",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://meeting.{{domain}}/extapi/v1/repeated.meeting/list",
+      "query": [],
+      "description": "API lấy danh sách cuộc họp lặp lại",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{meeting_access_token}}",
+          "description": "",
+          "disabled": false
+        },
+        {
+          "key": "ipp",
+          "type": "text",
+          "value": "",
+          "description": "Số item trên 1 trang, max=50, not required, mặc định = 50 nếu ko truyền hoặc truyền số âm",
+          "disabled": false
+        },
+        {
+          "key": "page",
+          "type": "text",
+          "value": "",
+          "description": "Trang muốn lấy, not required, mặc định =0",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    }
+  ]
+}

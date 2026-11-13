@@ -1,0 +1,144 @@
+{
+  "scheduleHours": 24,
+  "autoEnabled": true,
+  "sources": {
+    "rework": {
+      "status": "error",
+      "lastAttempt": "2026-11-09T03:29:04.911Z",
+      "error": "fetch failed",
+      "progress": null
+    },
+    "postman-T1Dv6u6m": {
+      "status": "error",
+      "lastAttempt": "2026-11-09T03:29:05.219Z",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at https://documenter.getpostman.com/view/1623302/T1Dv6u6m?version=latest\nCall log:\n\u001b[2m  - navigating to \"https://documenter.getpostman.com/view/1623302/T1Dv6u6m?version=latest\", waiting until \"domcontentloaded\"\u001b[22m\n",
+      "progress": null
+    },
+    "postman-SztA68Az": {
+      "status": "error",
+      "lastAttempt": "2026-11-09T03:31:04.915Z",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at https://documenter.getpostman.com/view/1345096/SztA68Az?version=latest\nCall log:\n\u001b[2m  - navigating to \"https://documenter.getpostman.com/view/1345096/SztA68Az?version=latest\", waiting until \"domcontentloaded\"\u001b[22m\n",
+      "progress": null
+    },
+    "postman-SWE84Hd1": {
+      "status": "error",
+      "lastAttempt": "2026-11-09T03:31:05.295Z",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at https://documenter.getpostman.com/view/1345096/SWE84Hd1?version=latest\nCall log:\n\u001b[2m  - navigating to \"https://documenter.getpostman.com/view/1345096/SWE84Hd1?version=latest\", waiting until \"domcontentloaded\"\u001b[22m\n",
+      "progress": null
+    },
+    "postman-SzzheyWQ": {
+      "status": "error",
+      "lastAttempt": "2026-11-09T03:31:05.550Z",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at https://documenter.getpostman.com/view/1345096/SzzheyWQ?version=latest\nCall log:\n\u001b[2m  - navigating to \"https://documenter.getpostman.com/view/1345096/SzzheyWQ?version=latest\", waiting until \"domcontentloaded\"\u001b[22m\n",
+      "progress": null
+    },
+    "postman-TzecE5zg": {
+      "status": "error",
+      "lastAttempt": "2026-11-09T03:31:05.792Z",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at https://documenter.getpostman.com/view/11329832/TzecE5zg\nCall log:\n\u001b[2m  - navigating to \"https://documenter.getpostman.com/view/11329832/TzecE5zg\", waiting until \"domcontentloaded\"\u001b[22m\n",
+      "progress": null
+    },
+    "postman-TzsWsUrj": {
+      "status": "error",
+      "lastAttempt": "2026-11-09T03:31:06.027Z",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at https://documenter.getpostman.com/view/10632027/TzsWsUrj\nCall log:\n\u001b[2m  - navigating to \"https://documenter.getpostman.com/view/10632027/TzsWsUrj\", waiting until \"domcontentloaded\"\u001b[22m\n",
+      "progress": null
+    },
+    "postman-2s93CKPZyM": {
+      "status": "error",
+      "lastAttempt": "2026-11-09T03:31:06.274Z",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at https://documenter.getpostman.com/view/14010308/2s93CKPZyM\nCall log:\n\u001b[2m  - navigating to \"https://documenter.getpostman.com/view/14010308/2s93CKPZyM\", waiting until \"domcontentloaded\"\u001b[22m\n",
+      "progress": null
+    },
+    "postman-UUy4d5eu": {
+      "status": "error",
+      "lastAttempt": "2026-11-09T03:31:06.519Z",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at https://documenter.getpostman.com/view/14010308/UUy4d5eu\nCall log:\n\u001b[2m  - navigating to \"https://documenter.getpostman.com/view/14010308/UUy4d5eu\", waiting until \"domcontentloaded\"\u001b[22m\n",
+      "progress": null
+    },
+    "postman-2sA3kbfy2n": {
+      "status": "error",
+      "lastAttempt": "2026-11-09T03:31:06.759Z",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at https://documenter.getpostman.com/view/1345096/2sA3kbfy2n\nCall log:\n\u001b[2m  - navigating to \"https://documenter.getpostman.com/view/1345096/2sA3kbfy2n\", waiting until \"domcontentloaded\"\u001b[22m\n",
+      "progress": null
+    },
+    "postman-2s93K1oKD6": {
+      "status": "error",
+      "lastAttempt": "2026-11-09T03:31:06.999Z",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at https://documenter.getpostman.com/view/14010308/2s93K1oKD6\nCall log:\n\u001b[2m  - navigating to \"https://documenter.getpostman.com/view/14010308/2s93K1oKD6\", waiting until \"domcontentloaded\"\u001b[22m\n",
+      "progress": null
+    },
+    "postman-2sAXqs83S8": {
+      "status": "error",
+      "lastAttempt": "2026-11-09T03:31:07.236Z",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at https://documenter.getpostman.com/view/1345096/2sAXqs83S8\nCall log:\n\u001b[2m  - navigating to \"https://documenter.getpostman.com/view/1345096/2sAXqs83S8\", waiting until \"domcontentloaded\"\u001b[22m\n",
+      "progress": null
+    },
+    "postman-2sAYdipA2D": {
+      "status": "error",
+      "lastAttempt": "2026-11-09T03:31:07.470Z",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at https://documenter.getpostman.com/view/30137628/2sAYdipA2D\nCall log:\n\u001b[2m  - navigating to \"https://documenter.getpostman.com/view/30137628/2sAYdipA2D\", waiting until \"domcontentloaded\"\u001b[22m\n",
+      "progress": null
+    },
+    "postman-2sB3HoneRk": {
+      "status": "error",
+      "lastAttempt": "2026-11-09T03:31:07.705Z",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at https://documenter.getpostman.com/view/30137628/2sB3HoneRk\nCall log:\n\u001b[2m  - navigating to \"https://documenter.getpostman.com/view/30137628/2sB3HoneRk\", waiting until \"domcontentloaded\"\u001b[22m\n",
+      "progress": null
+    },
+    "postman-TW6upp88": {
+      "status": "error",
+      "lastAttempt": "2026-11-09T03:31:07.938Z",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at https://documenter.getpostman.com/view/8031761/TW6upp88\nCall log:\n\u001b[2m  - navigating to \"https://documenter.getpostman.com/view/8031761/TW6upp88\", waiting until \"domcontentloaded\"\u001b[22m\n",
+      "progress": null
+    },
+    "postman-2s9Ykoeh6n": {
+      "status": "error",
+      "lastAttempt": "2026-11-09T03:31:08.172Z",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at https://documenter.getpostman.com/view/11743220/2s9Ykoeh6n\nCall log:\n\u001b[2m  - navigating to \"https://documenter.getpostman.com/view/11743220/2s9Ykoeh6n\", waiting until \"domcontentloaded\"\u001b[22m\n",
+      "progress": null
+    },
+    "postman-UyrHftXj": {
+      "status": "error",
+      "lastAttempt": "2026-11-09T03:31:08.406Z",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at https://documenter.getpostman.com/view/1345096/UyrHftXj\nCall log:\n\u001b[2m  - navigating to \"https://documenter.getpostman.com/view/1345096/UyrHftXj\", waiting until \"domcontentloaded\"\u001b[22m\n",
+      "progress": null
+    },
+    "postman-2s8YRmGrgf": {
+      "status": "error",
+      "lastAttempt": "2026-11-09T03:31:08.652Z",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at https://documenter.getpostman.com/view/12068719/2s8YRmGrgf\nCall log:\n\u001b[2m  - navigating to \"https://documenter.getpostman.com/view/12068719/2s8YRmGrgf\", waiting until \"domcontentloaded\"\u001b[22m\n",
+      "progress": null
+    },
+    "postman-2s9Ykocgfc": {
+      "status": "error",
+      "lastAttempt": "2026-11-09T03:31:08.889Z",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at https://documenter.getpostman.com/view/11743220/2s9Ykocgfc\nCall log:\n\u001b[2m  - navigating to \"https://documenter.getpostman.com/view/11743220/2s9Ykocgfc\", waiting until \"domcontentloaded\"\u001b[22m\n",
+      "progress": null
+    },
+    "postman-2sA3XTfft2": {
+      "status": "error",
+      "lastAttempt": "2026-11-09T03:31:09.129Z",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at https://documenter.getpostman.com/view/25866349/2sA3XTfft2\nCall log:\n\u001b[2m  - navigating to \"https://documenter.getpostman.com/view/25866349/2sA3XTfft2\", waiting until \"domcontentloaded\"\u001b[22m\n",
+      "progress": null
+    },
+    "postman-2s9YsGiYxE": {
+      "status": "error",
+      "lastAttempt": "2026-11-09T03:31:09.374Z",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at https://documenter.getpostman.com/view/26402107/2s9YsGiYxE\nCall log:\n\u001b[2m  - navigating to \"https://documenter.getpostman.com/view/26402107/2s9YsGiYxE\", waiting until \"domcontentloaded\"\u001b[22m\n",
+      "progress": null
+    },
+    "postman-2sB2cYcfdo": {
+      "status": "error",
+      "lastAttempt": "2026-11-09T03:31:09.612Z",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at https://documenter.getpostman.com/view/24787730/2sB2cYcfdo\nCall log:\n\u001b[2m  - navigating to \"https://documenter.getpostman.com/view/24787730/2sB2cYcfdo\", waiting until \"domcontentloaded\"\u001b[22m\n",
+      "progress": null
+    },
+    "postman-2sB3QCSYsG": {
+      "status": "error",
+      "lastAttempt": "2026-11-09T03:31:09.853Z",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at https://documenter.getpostman.com/view/1345096/2sB3QCSYsG\nCall log:\n\u001b[2m  - navigating to \"https://documenter.getpostman.com/view/1345096/2sB3QCSYsG\", waiting until \"domcontentloaded\"\u001b[22m\n",
+      "progress": null
+    }
+  }
+}

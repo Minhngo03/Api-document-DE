@@ -1,0 +1,804 @@
+{
+  "slug": "asset-api",
+  "name": "Asset",
+  "version": "1.0",
+  "title": "Base Finance+ API",
+  "source": "Base Finance+ API.postman_collection.json › 5. Base Asset",
+  "description": "**Tổng hợp APIs của các apps thuộc bộ Base Finance+**\n\n_Một số lưu ý:_\n\n**(1) Cách khai báo và mã hóa dữ liệu đầu vào dạng bảng**\n\nXét ví dụ, để tạo 1 Đơn bán hàng tại Base Income, cần cung cấp dữ liệu đầu vào cho bảng Sản phẩm (Items).\n\n**B1:** Tại key \"custom_item_lines\", khai báo (các) bảng chứa dữ liệu đầu vào và cấu trúc đọc của từng bảng.\n\n- Nếu tại đầu gửi, dữ liệu được chứa tại 1 bảng có key \"san_pham\", gồm 4 cột là Tên sản phẩm, Tên mã dòng tiền vào, Số tiền (không gồm thuế), Tên chính sách thuế, thì khai báo cấu trúc đọc là \"san_pham:name.1-code.2-amount_excl.3-tax_policy.4\", trong đó 1, 2, 3, 4 là index cột tương ứng tại đầu gửi dữ liệu.\n    \n- Nếu tại đầu gửi, dữ liệu được chứa tại nhiều bảng, thì ngăn cách giữa các cấu trúc đọc bằng dấu phẩy.\n    \n\n**B2:** Tại key \"san_pham\", khai báo giá trị trong bảng được mã hóa như sau:\n\n- B2.1: Tạo mảng dữ liệu theo cấu trúc:  \n    \\[  \n    ‘0’ => ‘Sản phẩm Alpha’,  \n    ‘1’ => ‘A01’  \n    ‘2’ => 10000000,  \n    ‘3’ => VAT 10%  \n    \\]\n    \n- B2.2: Dùng hàm json_encode (PHP)\n    \n- B2.3: Dùng hàm base64_encode (PHP)\n    \n\nTương tự, thực hiện lặp lại B2 với mỗi key/bảng chứa dữ liệu đầu vào cho bảng Sản phẩm (Items).\n\n**(2) Cách khai báo và mã hóa dữ liệu đầu vào tại Danh mục báo cáo**\n\nXét ví dụ, để tạo 1 khoản Giảm trừ doanh thu tại Base Income và muốn gắn Danh mục báo cáo (Reporting Categories) cho khoản giảm trừ này, với Chiều dữ liệu là Khu vực (mã chiều = khuvuc) và Thẻ là Miền Bắc (ID của thẻ = 3).\n\n- **B1:** Tạo mảng dữ liệu theo cấu trúc:  \n    \\[ { \"dimension_code\": node_id } \\]  \n    tức là:  \n    \\[ { \"khuvuc\": 3 } \\]\n    \n- **B2:** Dùng hàm base64_encode (PHP)",
+  "importedAt": "2026-11-07T05:06:45.510Z",
+  "requests": [
+    {
+      "id": "asset-api-1",
+      "name": "5.1 Create Assets",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://asset.{{domain}}/webhook/asset/create/{{location_token}}",
+      "query": [],
+      "description": "Dùng để tạo một hoặc nhiều Tài sản trong 1 Địa điểm (Location) trên Base Asset",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "name",
+          "type": "text",
+          "value": "Màn hình máy tính DELL",
+          "description": "Tên Tài sản *",
+          "disabled": false
+        },
+        {
+          "key": "creator_username",
+          "type": "text",
+          "value": "vietphan",
+          "description": "Username của người tạo * ",
+          "disabled": false
+        },
+        {
+          "key": "code",
+          "type": "text",
+          "value": "MHDELL123",
+          "description": "(Nếu chỉ tạo 1 tài sản) Mã tài sản, có thể để trống để tự động tạo",
+          "disabled": false
+        },
+        {
+          "key": "quantity",
+          "type": "text",
+          "value": "20",
+          "description": "(Nếu tạo nhiều tài sản) Số lượng tài sản tạo ra, nếu nhập 0, 1 hoặc để trống thì chỉ tạo 1 tài sản",
+          "disabled": false
+        },
+        {
+          "key": "type_name",
+          "type": "text",
+          "value": "Màn hình máy tính",
+          "description": "Loại tài sản *, nhập tên Loại tài sản tại Base Asset",
+          "disabled": false
+        },
+        {
+          "key": "vendor_name",
+          "type": "text",
+          "value": "Điện Máy Xanh",
+          "description": "Nhà cung cấp *, nhập tên Nhà cung cấp tại Base Asset hoặc nhập tên Nhà cung mới để tạo mới",
+          "disabled": false
+        },
+        {
+          "key": "active_date",
+          "type": "text",
+          "value": "25/06/2024",
+          "description": "Ngày bắt đầu hoạt động của tài sản, có thể để trống để tự động lấy ngày hiện tại",
+          "disabled": false
+        },
+        {
+          "key": "purchase_price",
+          "type": "text",
+          "value": "12000000",
+          "description": "Giá mua tài sản",
+          "disabled": false
+        },
+        {
+          "key": "serial_number",
+          "type": "text",
+          "value": "154615615151",
+          "description": "(Nếu chỉ tạo 1 tài sản) Số serial của tài sản",
+          "disabled": false
+        },
+        {
+          "key": "tag_names",
+          "type": "text",
+          "value": "Hà Nội, Marketing",
+          "description": "Nhãn tài sản, nhập tên Nhãn tài sản tại Base Asset, ngăn cách giữa các nhãn bằng dấu phẩy",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "asset-api-2",
+      "name": "5.2 Dispose an Asset",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://asset.{{domain}}/webhook/asset/dispose/{{location_token}}",
+      "query": [],
+      "description": "Dùng để thanh lý 1 Tài sản trong 1 Địa điểm (Location) trên Base Asset",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "code",
+          "type": "text",
+          "value": "MHDELL123",
+          "description": "Mã tài sản *",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "vietphan",
+          "description": "Username của người thanh lý * ",
+          "disabled": false
+        },
+        {
+          "key": "action_date",
+          "type": "text",
+          "value": "25/06/2024",
+          "description": "Ngày thanh lý *",
+          "disabled": false
+        },
+        {
+          "key": "status_name",
+          "type": "text",
+          "value": "Đã thanh lý",
+          "description": "Trạng thái của tài sản sau khi thanh lý, nhập tên Trạng thái thể hiện đang không hoạt động tại Base Asset",
+          "disabled": false
+        },
+        {
+          "key": "sale_proceeds",
+          "type": "text",
+          "value": "8000000",
+          "description": "Số tiền thu được từ thanh lý",
+          "disabled": false
+        },
+        {
+          "key": "action_cost",
+          "type": "text",
+          "value": "200000",
+          "description": "Chi phí thanh lý",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "asset-api-3",
+      "name": "5.3 Custom Action",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://asset.{{domain}}/webhook/asset/custom.action/{{custom_action_token}}",
+      "query": [],
+      "description": "Dùng để thực hiện 1 Hành động tùy chỉnh cho 1 Tài sản trên Base Asset",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "code",
+          "type": "text",
+          "value": "MHDELL123",
+          "description": "Mã tài sản *",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "vietphan",
+          "description": "Username của người thực hiện * ",
+          "disabled": false
+        },
+        {
+          "key": "action_date",
+          "type": "text",
+          "value": "25/06/2024",
+          "description": "Ngày thực hiện *",
+          "disabled": false
+        },
+        {
+          "key": "status_name",
+          "type": "text",
+          "value": "Đang sử dụng",
+          "description": "(Nếu hành động làm thay đổi Trạng thái) Trạng thái *, nhập tên Trạng thái trên Base Asset",
+          "disabled": false
+        },
+        {
+          "key": "assignee",
+          "type": "text",
+          "value": "bichtran",
+          "description": "(Nếu hành động làm thay đổi Người sử dụng) Người sử dụng *, nhập username người sử dụng",
+          "disabled": false
+        },
+        {
+          "key": "location_name",
+          "type": "text",
+          "value": "VP Hà Nội",
+          "description": "(Nếu hành động làm thay đổi Địa điểm) Địa điểm *, nhập tên Địa điểm trên Base Asset",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "asset-api-4",
+      "name": "5.4 Get all Assets",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://asset.{{domain}}/extapi/v1/asset/assets",
+      "query": [],
+      "description": "Dùng để lấy dữ liệu của tất cả Tài sản trên Base Asset, theo các bộ lọc",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{asset_access_token}}",
+          "description": "App Access Token của Asset *",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "vietphan",
+          "description": "Username của người muốn lấy dữ liệu *",
+          "disabled": false
+        },
+        {
+          "key": "location_names",
+          "type": "text",
+          "value": "VP Hà Nội",
+          "description": "Lọc theo Địa điểm, mặc định khi để trống sẽ lọc Tất cả ",
+          "disabled": false
+        },
+        {
+          "key": "type_names",
+          "type": "text",
+          "value": "Màn hình máy tính",
+          "description": "Lọc theo Loại tài sản, mặc định khi để trống sẽ lọc Tất cả ",
+          "disabled": false
+        },
+        {
+          "key": "vendor_names",
+          "type": "text",
+          "value": "Điện Máy Xanh",
+          "description": "Lọc theo Nhà cung cấp, mặc định khi để trống sẽ lọc Tất cả ",
+          "disabled": false
+        },
+        {
+          "key": "status_names",
+          "type": "text",
+          "value": "Đang sử dụng",
+          "description": "Lọc theo Trạng thái, mặc định khi để trống sẽ lọc Tất cả ",
+          "disabled": false
+        },
+        {
+          "key": "tag_names",
+          "type": "text",
+          "value": "Marketing",
+          "description": "Lọc theo Nhãn tài sản, mặc định khi để trống sẽ lọc Tất cả ",
+          "disabled": false
+        },
+        {
+          "key": "limit",
+          "type": "text",
+          "value": "50",
+          "description": "Số bản ghi lấy ra, mặc định là tất cả",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "asset-api-5",
+      "name": "5.5 Get all Parts/Inventory",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://asset.{{domain}}/extapi/v1/asset/stocks",
+      "query": [],
+      "description": "Dùng để lấy dữ liệu của tất cả Linh kiện/Tồn kho trên Base Asset, theo các bộ lọc",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{asset_access_token}}",
+          "description": "App Access Token của Asset *",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "vietphan",
+          "description": "Username của người muốn lấy dữ liệu *",
+          "disabled": false
+        },
+        {
+          "key": "location_names",
+          "type": "text",
+          "value": "VP Hà Nội",
+          "description": "Lọc theo Địa điểm, mặc định khi để trống sẽ lọc Tất cả ",
+          "disabled": false
+        },
+        {
+          "key": "type_names",
+          "type": "text",
+          "value": "Màn hình máy tính",
+          "description": "Lọc theo Loại tài sản, mặc định khi để trống sẽ lọc Tất cả ",
+          "disabled": false
+        },
+        {
+          "key": "vendor_names",
+          "type": "text",
+          "value": "Điện Máy Xanh",
+          "description": "Lọc theo Nhà cung cấp, mặc định khi để trống sẽ lọc Tất cả ",
+          "disabled": false
+        },
+        {
+          "key": "tag_names",
+          "type": "text",
+          "value": "Marketing",
+          "description": "Lọc theo Nhãn tài sản, mặc định khi để trống sẽ lọc Tất cả ",
+          "disabled": false
+        },
+        {
+          "key": "limit",
+          "type": "text",
+          "value": "50",
+          "description": "Số bản ghi lấy ra, mặc định là tất cả",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "asset-api-6",
+      "name": "5.6 Get all Requests",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://asset.{{domain}}/extapi/v1/asset/requests",
+      "query": [],
+      "description": "Dùng để lấy dữ liệu của tất cả Đề xuất trên Base Asset, theo các bộ lọc",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{asset_access_token}}",
+          "description": "App Access Token của Asset *",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "vietphan",
+          "description": "Username của người muốn lấy dữ liệu *",
+          "disabled": false
+        },
+        {
+          "key": "request_names",
+          "type": "text",
+          "value": "cấp tài sản",
+          "description": "Tìm kiếm theo Tên tài sản",
+          "disabled": false
+        },
+        {
+          "key": "request_purposes",
+          "type": "text",
+          "value": "Đề xuất cấp tài sản",
+          "description": "Lọc theo Mục đích đề xuất, mặc định khi để trống sẽ lọc Tất cả ",
+          "disabled": false
+        },
+        {
+          "key": "location_names",
+          "type": "text",
+          "value": "VP Hà Nội",
+          "description": "Lọc theo Địa điểm, mặc định khi để trống sẽ lọc Tất cả ",
+          "disabled": false
+        },
+        {
+          "key": "status_names",
+          "type": "text",
+          "value": "approved",
+          "description": "Lọc theo Trạng thái đề xuất, nhập \"pending\", \"approved\", \"rejected\", mặc định khi để trống sẽ lọc Tất cả",
+          "disabled": false
+        },
+        {
+          "key": "request_date_from",
+          "type": "text",
+          "value": "01/06/2024",
+          "description": "Lọc theo Ngày tạo đề xuất, nhập ngày bắt đầu",
+          "disabled": false
+        },
+        {
+          "key": "request_date_to",
+          "type": "text",
+          "value": "30/06/2024",
+          "description": "Lọc theo Ngày tạo đề xuất, nhập ngày kết thúc",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "asset-api-7",
+      "name": "5.7 Get all Work Orders",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://asset.{{domain}}/extapi/v1/asset/work.orders",
+      "query": [],
+      "description": "Dùng để lấy dữ liệu của tất cả Giao việc trên Base Asset, theo các bộ lọc",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{asset_access_token}}",
+          "description": "App Access Token của Asset *",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "vietphan",
+          "description": "Username của người muốn lấy dữ liệu *",
+          "disabled": false
+        },
+        {
+          "key": "location_names",
+          "type": "text",
+          "value": "VP Hà Nội",
+          "description": "Lọc theo Địa điểm, mặc định khi để trống sẽ lọc Tất cả ",
+          "disabled": false
+        },
+        {
+          "key": "status_names",
+          "type": "text",
+          "value": "approved",
+          "description": "Lọc theo Trạng thái giao việc, nhập \"in_progress\", \"completed\", \"overdue\", mặc định khi để trống sẽ lọc Tất cả",
+          "disabled": false
+        },
+        {
+          "key": "start_date",
+          "type": "text",
+          "value": "01/06/2024",
+          "description": "Lọc theo Ngày bắt đầu của giao việc",
+          "disabled": false
+        },
+        {
+          "key": "due_date",
+          "type": "text",
+          "value": "30/06/2024",
+          "description": "Lọc theo Ngày hạn cuối của giao việc",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "asset-api-8",
+      "name": "5.8 Get all Audits",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://asset.{{domain}}/extapi/v1/asset/audits",
+      "query": [],
+      "description": "Dùng để lấy dữ liệu của tất cả Kiểm kê trên Base Asset, theo các bộ lọc",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{asset_access_token}}",
+          "description": "App Access Token của Asset *",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "vietphan",
+          "description": "Username của người muốn lấy dữ liệu *",
+          "disabled": false
+        },
+        {
+          "key": "location_names",
+          "type": "text",
+          "value": "VP Hà Nội",
+          "description": "Lọc theo Địa điểm, mặc định khi để trống sẽ lọc Tất cả ",
+          "disabled": false
+        },
+        {
+          "key": "status_names",
+          "type": "text",
+          "value": "approved",
+          "description": "Lọc theo Trạng thái kiểm kê, nhập \"open\", \"closed\", mặc định khi để trống sẽ lọc Tất cả",
+          "disabled": false
+        },
+        {
+          "key": "start_date",
+          "type": "text",
+          "value": "01/06/2024",
+          "description": "Lọc theo Ngày bắt đầu của kiểm kê",
+          "disabled": false
+        },
+        {
+          "key": "end_date",
+          "type": "text",
+          "value": "30/06/2024",
+          "description": "Lọc theo Ngày hạn cuối của kiểm kê",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "asset-api-9",
+      "name": "5.9 Get all Transactions by Asset Code",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://asset.{{domain}}/extapi/v1/asset/transactions.by.code",
+      "query": [],
+      "description": "Dùng để lấy dữ liệu giao dịch của 1 Tài sản hoặc 1 Linh kiện/Tồn kho trên Base Asset, theo Mã tài sản",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{asset_access_token}}",
+          "description": "App Access Token của Asset *",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "vietphan",
+          "description": "Username của người muốn lấy dữ liệu *",
+          "disabled": false
+        },
+        {
+          "key": "code",
+          "type": "text",
+          "value": "MHDELL123",
+          "description": "Mã của tài sản/ linh kiện/tồn kho *",
+          "disabled": false
+        },
+        {
+          "key": "object_type",
+          "type": "text",
+          "value": "approved",
+          "description": "Kiểu tài sản *, nhập \"asset\" nếu là Tài sản, hoặc \"stock\" nếu là Linh kiện/Tồn kho",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "asset-api-10",
+      "name": "5.10 Get a Transaction by Transaction ID",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://asset.{{domain}}/extapi/v1/asset/transactions.by.id",
+      "query": [],
+      "description": "Dùng để lấy dữ liệu 1 giao dịch trên Base Asset, theo Mã giao dịch",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{asset_access_token}}",
+          "description": "App Access Token của Asset *",
+          "disabled": false
+        },
+        {
+          "key": "username",
+          "type": "text",
+          "value": "vietphan",
+          "description": "Username của người muốn lấy dữ liệu *",
+          "disabled": false
+        },
+        {
+          "key": "ids",
+          "type": "text",
+          "value": "2156",
+          "description": "Mã ID của giao dịch *",
+          "disabled": false
+        },
+        {
+          "key": "object_type",
+          "type": "text",
+          "value": "approved",
+          "description": "Kiểu tài sản *, nhập \"asset\" nếu là Tài sản, hoặc \"stock\" nếu là Linh kiện/Tồn kho",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "asset-api-11",
+      "name": "5.11 Get List Locations",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://asset.{{domain}}/extapi/v1/asset/locations",
+      "query": [],
+      "description": "Dùng để lấy dữ liệu danh sách Địa điểm trên Base Asset",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{asset_access_token}}",
+          "description": "App Access Token của Asset *",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "asset-api-12",
+      "name": "5.12 Get List Vendors",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://asset.{{domain}}/extapi/v1/asset/vendors",
+      "query": [],
+      "description": "Dùng để lấy dữ liệu danh sách Nhà cung cấp trên Base Asset",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{asset_access_token}}",
+          "description": "App Access Token của Asset *",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "asset-api-13",
+      "name": "5.13 Get List Asset Types",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://asset.{{domain}}/extapi/v1/asset/types",
+      "query": [],
+      "description": "Dùng để lấy dữ liệu danh sách Loại tài sản trên Base Asset",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{asset_access_token}}",
+          "description": "App Access Token của Asset *",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "asset-api-14",
+      "name": "5.14 Get List Tags",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://asset.{{domain}}/extapi/v1/asset/tags",
+      "query": [],
+      "description": "Dùng để lấy dữ liệu danh sách Nhãn tài sản trên Base Asset",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{asset_access_token}}",
+          "description": "App Access Token của Asset *",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "asset-api-15",
+      "name": "5.15 Get List Asset Status",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://asset.{{domain}}/extapi/v1/asset/statuses",
+      "query": [],
+      "description": "Dùng để lấy dữ liệu danh sách Trạng thái tài sản trên Base Asset",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{asset_access_token}}",
+          "description": "App Access Token của Asset *",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "asset-api-16",
+      "name": "5.16 Get List Custom Actions",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://asset.{{domain}}/extapi/v1/asset/custom.actions",
+      "query": [],
+      "description": "Dùng để lấy dữ liệu danh sách Hành động tùy chỉnh trên Base Asset",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{asset_access_token}}",
+          "description": "App Access Token của Asset *",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    },
+    {
+      "id": "asset-api-17",
+      "name": "5.17 Get List Request Purposes",
+      "groupPath": [],
+      "method": "POST",
+      "url": "https://asset.{{domain}}/extapi/v1/asset/request.purposes",
+      "query": [],
+      "description": "Dùng để lấy dữ liệu danh sách Mục đích đề xuất trên Base Asset",
+      "bodyMode": "urlencoded",
+      "fields": [
+        {
+          "key": "access_token",
+          "type": "text",
+          "value": "{{asset_access_token}}",
+          "description": "App Access Token của Asset *",
+          "disabled": false
+        }
+      ],
+      "raw": "",
+      "headers": [],
+      "auth": null,
+      "examples": [],
+      "source": "postman"
+    }
+  ]
+}
