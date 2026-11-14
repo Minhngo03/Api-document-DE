@@ -1,0 +1,127 @@
+/* GENERATED từ .frontend/tokens/tokens.json — KHÔNG sửa tay. Sửa tokens.json rồi chạy: node scripts/build.mjs
+ * Tailwind v4. Dùng trong globals.css, sau @import "tailwindcss":
+ *   @import "../.frontend/tokens/generated/tokens.css";
+ *   @import "../.frontend/tokens/generated/tailwind-v4.css";
+ * Reset thang mặc định rồi chỉ khai báo thang của team.
+ */
+@theme inline {
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --font-weight-*: initial;
+  --spacing-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --breakpoint-*: initial;
+  --default-transition-duration: var(--ds-duration-base);
+
+  --font-sans: var(--ds-font-sans);
+  --font-mono: var(--ds-font-mono);
+  --text-caption: var(--ds-text-caption-size);
+  --text-caption--line-height: var(--ds-text-caption-lh);
+  --text-caption--font-weight: var(--ds-weight-regular);
+  --text-body: var(--ds-text-body-size);
+  --text-body--line-height: var(--ds-text-body-lh);
+  --text-body--font-weight: var(--ds-weight-regular);
+  --text-lead: var(--ds-text-lead-size);
+  --text-lead--line-height: var(--ds-text-lead-lh);
+  --text-lead--font-weight: var(--ds-weight-regular);
+  --text-h3: var(--ds-text-h3-size);
+  --text-h3--line-height: var(--ds-text-h3-lh);
+  --text-h3--font-weight: var(--ds-weight-semibold);
+  --text-h2: var(--ds-text-h2-size);
+  --text-h2--line-height: var(--ds-text-h2-lh);
+  --text-h2--font-weight: var(--ds-weight-semibold);
+  --text-h1: var(--ds-text-h1-size);
+  --text-h1--line-height: var(--ds-text-h1-lh);
+  --text-h1--font-weight: var(--ds-weight-semibold);
+  --text-display: var(--ds-text-display-size);
+  --text-display--line-height: var(--ds-text-display-lh);
+  --text-display--font-weight: var(--ds-weight-semibold);
+  --font-weight-regular: var(--ds-weight-regular);
+  --font-weight-medium: var(--ds-weight-medium);
+  --font-weight-semibold: var(--ds-weight-semibold);
+  --spacing-0: 0px;
+  --spacing-px: 1px;
+  --spacing-1: var(--ds-space-1);
+  --spacing-2: var(--ds-space-2);
+  --spacing-3: var(--ds-space-3);
+  --spacing-4: var(--ds-space-4);
+  --spacing-6: var(--ds-space-6);
+  --spacing-8: var(--ds-space-8);
+  --spacing-12: var(--ds-space-12);
+  --spacing-control-sm: var(--ds-control-sm);
+  --spacing-control-md: var(--ds-control-md);
+  --spacing-control-lg: var(--ds-control-lg);
+  --spacing-header: var(--ds-header-height);
+  --spacing-sidebar: var(--ds-sidebar-width);
+  --spacing-sidebar-collapsed: var(--ds-sidebar-width-collapsed);
+  --radius-sm: var(--ds-radius-sm);
+  --radius-md: var(--ds-radius-md);
+  --radius-lg: var(--ds-radius-lg);
+  --radius-xl: var(--ds-radius-xl);
+  --radius-full: var(--ds-radius-full);
+  --shadow-sm: var(--ds-shadow-sm);
+  --shadow-md: var(--ds-shadow-md);
+  --shadow-lg: var(--ds-shadow-lg);
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-primary: var(--ds-color-primary);
+  --color-primary-hover: var(--ds-color-primary-hover);
+  --color-primary-active: var(--ds-color-primary-active);
+  --color-primary-subtle: var(--ds-color-primary-subtle);
+  --color-primary-fg: var(--ds-color-primary-fg);
+  --color-primary-foreground: var(--ds-color-primary-fg);
+  --color-bg: var(--ds-color-bg);
+  --color-surface: var(--ds-color-surface);
+  --color-surface-hover: var(--ds-color-surface-hover);
+  --color-border: var(--ds-color-border);
+  --color-border-strong: var(--ds-color-border-strong);
+  --color-text: var(--ds-color-text);
+  --color-text-secondary: var(--ds-color-text-secondary);
+  --color-text-muted: var(--ds-color-text-muted);
+  --color-text-disabled: var(--ds-color-text-disabled);
+  --color-overlay: var(--ds-color-overlay);
+  --color-focus-ring: var(--ds-color-focus-ring);
+  --color-success: var(--ds-color-success);
+  --color-success-subtle: var(--ds-color-success-subtle);
+  --color-warning: var(--ds-color-warning);
+  --color-warning-subtle: var(--ds-color-warning-subtle);
+  --color-danger: var(--ds-color-danger);
+  --color-danger-subtle: var(--ds-color-danger-subtle);
+  --color-info: var(--ds-color-info);
+  --color-info-subtle: var(--ds-color-info-subtle);
+  --color-background: var(--ds-color-bg);
+  --color-foreground: var(--ds-color-text);
+  --color-card: var(--ds-color-surface);
+  --color-card-foreground: var(--ds-color-text);
+  --color-popover: var(--ds-color-surface);
+  --color-popover-foreground: var(--ds-color-text);
+  --color-muted: var(--ds-color-surface-hover);
+  --color-muted-foreground: var(--ds-color-text-muted);
+  --color-accent: var(--ds-color-surface-hover);
+  --color-accent-foreground: var(--ds-color-text);
+  --color-secondary: var(--ds-color-surface-hover);
+  --color-secondary-foreground: var(--ds-color-text);
+  --color-destructive: var(--ds-color-danger);
+  --color-destructive-foreground: var(--ds-color-primary-fg);
+  --color-input: var(--ds-color-border-strong);
+  --color-ring: var(--ds-color-focus-ring);
+}
+
+/* z-index và max-width của layout dùng utility tuỳ biến */
+@utility z-sticky { z-index: var(--ds-z-sticky); }
+@utility z-header { z-index: var(--ds-z-header); }
+@utility z-sidebar { z-index: var(--ds-z-sidebar); }
+@utility z-dropdown { z-index: var(--ds-z-dropdown); }
+@utility z-modal { z-index: var(--ds-z-modal); }
+@utility z-toast { z-index: var(--ds-z-toast); }
+@utility max-w-content { max-width: var(--ds-content-max-width); }
+@utility max-w-narrow { max-width: var(--ds-content-max-width-narrow); }
+@utility max-w-auth { max-width: var(--ds-content-max-width-auth); }
+@utility duration-fast { transition-duration: var(--ds-duration-fast); }
+@utility duration-base { transition-duration: var(--ds-duration-base); }

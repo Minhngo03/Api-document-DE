@@ -1,0 +1,31 @@
+@import "tailwindcss";
+@import "../../.frontend/tokens/generated/tokens.css";
+@import "../../.frontend/tokens/generated/tailwind-v4.css";
+/* team-frontend: wired */
+
+:root { --ds-font-sans: var(--font-inter, "Inter"), "Be Vietnam Pro", system-ui, sans-serif; }
+
+
+/* Vùng cuộn của danh sách kết quả: không vượt quá chiều cao màn hình dưới header. */
+@utility max-h-results { max-height: calc(100vh - var(--ds-header-height) - var(--ds-space-6)); }
+
+/* Nội dung HTML của tài liệu Rework (đã được làm sạch khi build): định kiểu theo token. */
+.api-prose { color: var(--ds-color-text-secondary); font-size: var(--ds-text-body-size); line-height: var(--ds-text-body-lh); overflow-wrap: anywhere; }
+.api-prose > * + * { margin-top: var(--ds-space-3); }
+.api-prose h1, .api-prose h2, .api-prose h3, .api-prose h4 { color: var(--ds-color-text); font-weight: var(--ds-weight-semibold); margin-top: var(--ds-space-6); }
+.api-prose h1 { font-size: var(--ds-text-h2-size); line-height: var(--ds-text-h2-lh); }
+.api-prose h2 { font-size: var(--ds-text-h3-size); line-height: var(--ds-text-h3-lh); }
+.api-prose h3, .api-prose h4 { font-size: var(--ds-text-body-size); line-height: var(--ds-text-body-lh); }
+.api-prose a { color: var(--ds-color-primary); text-decoration: underline; }
+.api-prose ul, .api-prose ol { padding-left: var(--ds-space-6); }
+.api-prose ul { list-style: disc; }
+.api-prose ol { list-style: decimal; }
+.api-prose li + li { margin-top: var(--ds-space-1); }
+.api-prose strong { color: var(--ds-color-text); font-weight: var(--ds-weight-medium); }
+.api-prose code { font-family: var(--ds-font-mono); font-size: var(--ds-text-caption-size); background: var(--ds-color-surface-hover); color: var(--ds-color-primary); padding-inline: var(--ds-space-1); border-radius: var(--ds-radius-sm); }
+.api-prose pre { font-family: var(--ds-font-mono); font-size: var(--ds-text-caption-size); line-height: var(--ds-text-body-lh); background: var(--ds-color-surface-hover); color: var(--ds-color-text); border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-lg); padding: var(--ds-space-4); overflow: auto; }
+.api-prose pre code { background: none; color: inherit; padding-inline: 0; }
+.api-prose blockquote { border-left: 2px solid var(--ds-color-warning); background: var(--ds-color-warning-subtle); border-radius: var(--ds-radius-sm); padding: var(--ds-space-2) var(--ds-space-4); }
+.api-prose table { width: 100%; border-collapse: collapse; display: block; overflow-x: auto; }
+.api-prose th, .api-prose td { text-align: left; padding: var(--ds-space-2) var(--ds-space-3); border: 1px solid var(--ds-color-border); vertical-align: top; }
+.api-prose th { background: var(--ds-color-bg); color: var(--ds-color-text-secondary); font-weight: var(--ds-weight-medium); }

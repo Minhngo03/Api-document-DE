@@ -1,0 +1,636 @@
+{
+ "generatedAt": "2026-11-13T11:03:58.166Z",
+ "apps": [
+  {
+   "version": "1.0",
+   "slug": "account",
+   "name": "Account",
+   "description": "",
+   "source": "Base Account Public API.postman_collection.json",
+   "count": 19,
+   "guides": 0,
+   "groups": 1,
+   "kinds": {
+    "read": 8,
+    "delete": 3,
+    "create": 4,
+    "update": 4
+   }
+  },
+  {
+   "version": "1.0",
+   "slug": "asset-api",
+   "name": "Asset",
+   "description": "",
+   "source": "Base Finance+ API.postman_collection.json › 5. Base Asset",
+   "count": 17,
+   "guides": 0,
+   "groups": 1,
+   "kinds": {
+    "create": 1,
+    "delete": 1,
+    "read": 15
+   }
+  },
+  {
+   "version": "3.0",
+   "slug": "asset",
+   "name": "Asset",
+   "description": "Asset Management · API & Webhook",
+   "source": "Tài liệu API & Webhook.docx",
+   "count": 22,
+   "guides": 0,
+   "groups": 2,
+   "kinds": {
+    "create": 1,
+    "delete": 1,
+    "other": 3,
+    "read": 17
+   }
+  },
+  {
+   "version": "1.0",
+   "slug": "bankfeed",
+   "name": "Bankfeed",
+   "description": "",
+   "source": "Base Finance+ API.postman_collection.json › 4. Base BankFeeds",
+   "count": 3,
+   "guides": 0,
+   "groups": 1,
+   "kinds": {
+    "create": 2,
+    "read": 1
+   }
+  },
+  {
+   "version": "1.0",
+   "slug": "booking",
+   "name": "Booking",
+   "description": "",
+   "source": "Base Booking.postman_collection.json",
+   "count": 4,
+   "guides": 0,
+   "groups": 1,
+   "kinds": {
+    "read": 4
+   }
+  },
+  {
+   "version": "3.0",
+   "slug": "booking",
+   "name": "Booking",
+   "description": "",
+   "source": "booking3.postman_collection.json",
+   "count": 1,
+   "guides": 0,
+   "groups": 1,
+   "kinds": {
+    "read": 1
+   }
+  },
+  {
+   "version": "3.0",
+   "slug": "bpm",
+   "name": "BPM",
+   "description": "Business Process Management",
+   "source": "BPM - Dataset 3 (1).0 postman_collection",
+   "count": 17,
+   "guides": 0,
+   "groups": 3,
+   "kinds": {
+    "read": 9,
+    "create": 3,
+    "update": 3,
+    "other": 2
+   }
+  },
+  {
+   "version": "1.0",
+   "slug": "checkin",
+   "name": "Checkin",
+   "description": "",
+   "source": "checkin.postman_collection.json",
+   "count": 4,
+   "guides": 0,
+   "groups": 1,
+   "kinds": {
+    "other": 2,
+    "read": 2
+   }
+  },
+  {
+   "version": "1.0",
+   "slug": "crm",
+   "name": "CRM",
+   "description": "",
+   "source": "crm.postman_collection.json",
+   "count": 74,
+   "guides": 0,
+   "groups": 18,
+   "kinds": {
+    "read": 41,
+    "create": 12,
+    "update": 15,
+    "delete": 3,
+    "other": 3
+   }
+  },
+  {
+   "version": "1.0",
+   "slug": "ehiring",
+   "name": "E-Hiring",
+   "description": "",
+   "source": "Base E-Hiring v2.postman_collection.json",
+   "count": 39,
+   "guides": 0,
+   "groups": 9,
+   "kinds": {
+    "read": 23,
+    "create": 7,
+    "delete": 3,
+    "update": 5,
+    "other": 1
+   }
+  },
+  {
+   "version": "3.0",
+   "slug": "office",
+   "name": "eOffice",
+   "description": "",
+   "source": "Rework · Rework - Public APIs",
+   "count": 16,
+   "guides": 1,
+   "groups": 6,
+   "kinds": {
+    "read": 10,
+    "create": 2,
+    "update": 2,
+    "other": 2
+   }
+  },
+  {
+   "version": "1.0",
+   "slug": "expense",
+   "name": "Expense",
+   "description": "",
+   "source": "Base Finance+ API.postman_collection.json › 3. Base Expense",
+   "count": 21,
+   "guides": 0,
+   "groups": 4,
+   "kinds": {
+    "read": 9,
+    "create": 6,
+    "update": 4,
+    "other": 2
+   }
+  },
+  {
+   "version": "1.0",
+   "slug": "finance",
+   "name": "Finance",
+   "description": "",
+   "source": "Base Finance+ API.postman_collection.json › 1. Base Finance",
+   "count": 8,
+   "guides": 0,
+   "groups": 4,
+   "kinds": {
+    "read": 4,
+    "create": 2,
+    "other": 1,
+    "update": 1
+   }
+  },
+  {
+   "version": "1.0",
+   "slug": "goal",
+   "name": "Goal",
+   "description": "",
+   "source": "Base Goal - Public APIs.postman_collection.json",
+   "count": 23,
+   "guides": 0,
+   "groups": 5,
+   "kinds": {
+    "read": 13,
+    "create": 10
+   }
+  },
+  {
+   "version": "3.0",
+   "slug": "hiring",
+   "name": "Hiring",
+   "description": "",
+   "source": "Rework · Rework - Public APIs",
+   "count": 21,
+   "guides": 2,
+   "groups": 8,
+   "kinds": {
+    "read": 15,
+    "create": 3,
+    "delete": 2,
+    "update": 1
+   }
+  },
+  {
+   "version": "1.0",
+   "slug": "hrm",
+   "name": "HRM",
+   "description": "",
+   "source": "HRM public.postman_collection.json",
+   "count": 40,
+   "guides": 0,
+   "groups": 1,
+   "kinds": {
+    "create": 2,
+    "read": 32,
+    "update": 4,
+    "delete": 2
+   }
+  },
+  {
+   "version": "1.0",
+   "slug": "income",
+   "name": "Income",
+   "description": "",
+   "source": "Base Finance+ API.postman_collection.json › 2. Base Income",
+   "count": 26,
+   "guides": 0,
+   "groups": 5,
+   "kinds": {
+    "create": 6,
+    "read": 6,
+    "update": 5,
+    "other": 6,
+    "delete": 3
+   }
+  },
+  {
+   "version": "1.0",
+   "slug": "inside",
+   "name": "Inside",
+   "description": "",
+   "source": "API Base inside.postman_collection.json",
+   "count": 8,
+   "guides": 0,
+   "groups": 1,
+   "kinds": {
+    "create": 2,
+    "read": 6
+   }
+  },
+  {
+   "version": "3.0",
+   "slug": "lead",
+   "name": "Lead",
+   "description": "",
+   "source": "Rework · Sales & Customer Ops",
+   "count": 32,
+   "guides": 1,
+   "groups": 6,
+   "kinds": {
+    "read": 15,
+    "update": 7,
+    "delete": 2,
+    "create": 5,
+    "other": 3
+   }
+  },
+  {
+   "version": "1.0",
+   "slug": "meeting",
+   "name": "Meeting",
+   "description": "",
+   "source": "Meeting Public API.postman_collection.json",
+   "count": 3,
+   "guides": 0,
+   "groups": 1,
+   "kinds": {
+    "read": 3
+   }
+  },
+  {
+   "version": "1.0",
+   "slug": "office",
+   "name": "Office",
+   "description": "",
+   "source": "Base office.postman_collection.json",
+   "count": 2,
+   "guides": 0,
+   "groups": 1,
+   "kinds": {
+    "create": 1,
+    "read": 1
+   }
+  },
+  {
+   "version": "1.0",
+   "slug": "onboard",
+   "name": "Onboard",
+   "description": "",
+   "source": "onboard.postman_collection.json",
+   "count": 1,
+   "guides": 0,
+   "groups": 1,
+   "kinds": {
+    "read": 1
+   }
+  },
+  {
+   "version": "1.0",
+   "slug": "overtime",
+   "name": "Overtime",
+   "description": "",
+   "source": "Overtime Public API.postman_collection.json",
+   "count": 2,
+   "guides": 0,
+   "groups": 1,
+   "kinds": {
+    "read": 2
+   }
+  },
+  {
+   "version": "1.0",
+   "slug": "payroll",
+   "name": "Payroll",
+   "description": "",
+   "source": "Payroll public.postman_collection.json",
+   "count": 4,
+   "guides": 0,
+   "groups": 1,
+   "kinds": {
+    "read": 3,
+    "other": 1
+   }
+  },
+  {
+   "version": "3.0",
+   "slug": "project",
+   "name": "Project",
+   "description": "Project & Task Management",
+   "source": "Product Architect 3 .pdf",
+   "count": 7,
+   "guides": 0,
+   "groups": 1,
+   "kinds": {
+    "update": 4,
+    "create": 2,
+    "delete": 1
+   }
+  },
+  {
+   "version": "3.0",
+   "slug": "project-rework",
+   "name": "Project (Rework)",
+   "description": "",
+   "source": "Rework · Rework - Public APIs",
+   "count": 23,
+   "guides": 1,
+   "groups": 5,
+   "kinds": {
+    "read": 16,
+    "create": 2,
+    "update": 3,
+    "other": 1,
+    "delete": 1
+   }
+  },
+  {
+   "version": "3.0",
+   "slug": "prospect",
+   "name": "Prospect",
+   "description": "",
+   "source": "Rework · Sales & Customer Ops",
+   "count": 26,
+   "guides": 1,
+   "groups": 7,
+   "kinds": {
+    "read": 26
+   }
+  },
+  {
+   "version": "1.0",
+   "slug": "request",
+   "name": "Request",
+   "description": "",
+   "source": "Request Public API.postman_collection.json",
+   "count": 10,
+   "guides": 0,
+   "groups": 5,
+   "kinds": {
+    "read": 7,
+    "create": 3
+   }
+  },
+  {
+   "version": "3.0",
+   "slug": "request",
+   "name": "Request",
+   "description": "",
+   "source": "Rework · Rework - Public APIs",
+   "count": 7,
+   "guides": 2,
+   "groups": 4,
+   "kinds": {
+    "read": 6,
+    "create": 1
+   }
+  },
+  {
+   "version": "3.0",
+   "slug": "sales",
+   "name": "Sales",
+   "description": "",
+   "source": "Rework · Sales & Customer Ops",
+   "count": 49,
+   "guides": 1,
+   "groups": 8,
+   "kinds": {
+    "read": 26,
+    "create": 7,
+    "update": 13,
+    "other": 1,
+    "delete": 2
+   }
+  },
+  {
+   "version": "1.0",
+   "slug": "schedule",
+   "name": "Schedule",
+   "description": "",
+   "source": "Schedule - Public.postman_collection.json",
+   "count": 21,
+   "guides": 0,
+   "groups": 1,
+   "kinds": {
+    "read": 6,
+    "create": 5,
+    "update": 7,
+    "delete": 3
+   }
+  },
+  {
+   "version": "1.0",
+   "slug": "service",
+   "name": "Service",
+   "description": "",
+   "source": "Base Service.postman_collection.json",
+   "count": 17,
+   "guides": 0,
+   "groups": 3,
+   "kinds": {
+    "create": 2,
+    "update": 2,
+    "other": 4,
+    "read": 8,
+    "delete": 1
+   }
+  },
+  {
+   "version": "1.0",
+   "slug": "sign",
+   "name": "Sign",
+   "description": "",
+   "source": "SIGN API.postman_collection.json",
+   "count": 1,
+   "guides": 0,
+   "groups": 1,
+   "kinds": {
+    "read": 1
+   }
+  },
+  {
+   "version": "1.0",
+   "slug": "square",
+   "name": "Square",
+   "description": "",
+   "source": "Square Public API.postman_collection.json",
+   "count": 4,
+   "guides": 0,
+   "groups": 3,
+   "kinds": {
+    "read": 4
+   }
+  },
+  {
+   "version": "1.0",
+   "slug": "table",
+   "name": "Table",
+   "description": "",
+   "source": "Table Public API.postman_collection.json",
+   "count": 3,
+   "guides": 0,
+   "groups": 1,
+   "kinds": {
+    "create": 1,
+    "update": 1,
+    "read": 1
+   }
+  },
+  {
+   "version": "3.0",
+   "slug": "task",
+   "name": "Task",
+   "description": "",
+   "source": "Rework · Rework - Public APIs",
+   "count": 26,
+   "guides": 2,
+   "groups": 6,
+   "kinds": {
+    "read": 17,
+    "create": 3,
+    "update": 3,
+    "delete": 3
+   }
+  },
+  {
+   "version": "1.0",
+   "slug": "timeoff",
+   "name": "Timeoff",
+   "description": "",
+   "source": "Timeoff Public API.postman_collection.json",
+   "count": 4,
+   "guides": 0,
+   "groups": 2,
+   "kinds": {
+    "read": 4
+   }
+  },
+  {
+   "version": "3.0",
+   "slug": "timeoff",
+   "name": "Timeoff",
+   "description": "",
+   "source": "timesheets3-modules.postman_collection.json › Timeoff",
+   "count": 7,
+   "guides": 0,
+   "groups": 2,
+   "kinds": {
+    "read": 7
+   }
+  },
+  {
+   "version": "3.0",
+   "slug": "timesheets",
+   "name": "Timesheets",
+   "description": "",
+   "source": "timesheets3-modules.postman_collection.json › Timesheets",
+   "count": 47,
+   "guides": 0,
+   "groups": 8,
+   "kinds": {
+    "read": 28,
+    "create": 8,
+    "update": 5,
+    "delete": 6
+   }
+  },
+  {
+   "version": "1.0",
+   "slug": "wework",
+   "name": "Wework",
+   "description": "",
+   "source": "Wework Public API.postman_collection.json",
+   "count": 33,
+   "guides": 0,
+   "groups": 10,
+   "kinds": {
+    "create": 7,
+    "update": 5,
+    "other": 3,
+    "delete": 3,
+    "read": 15
+   }
+  },
+  {
+   "version": "1.0",
+   "slug": "workflow",
+   "name": "Workflow",
+   "description": "",
+   "source": "Workflow Public API.postman_collection.json",
+   "count": 14,
+   "guides": 0,
+   "groups": 6,
+   "kinds": {
+    "read": 9,
+    "create": 1,
+    "update": 1,
+    "other": 3
+   }
+  },
+  {
+   "version": "3.0",
+   "slug": "workflow",
+   "name": "Workflow",
+   "description": "",
+   "source": "Rework · Rework - Public APIs",
+   "count": 25,
+   "guides": 2,
+   "groups": 8,
+   "kinds": {
+    "read": 13,
+    "other": 3,
+    "create": 6,
+    "update": 3
+   }
+  }
+ ]
+}
