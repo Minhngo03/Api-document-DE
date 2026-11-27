@@ -4,7 +4,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "npx serve out",
+    "start": "next start",
     "normalize": "node tools/normalize.mjs",
     "verify": "node tools/verify-data.mjs",
     "check:design": "node .frontend/scripts/check-design.mjs src",

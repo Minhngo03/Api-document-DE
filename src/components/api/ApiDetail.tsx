@@ -6,6 +6,7 @@ import { Alert, Table, TBody, Td, Th, THead, Tr, TabPanel, Tabs, type TabItem } 
 import { PageHeader } from "@/components/layout/PageHeader";
 import { CodeBlock, CopyButton } from "./CodeBlock";
 import { ParamTable } from "./ParamTable";
+import { TryIt } from "./TryIt";
 import { useEnv } from "@/components/env/EnvProvider";
 import { buildBody, buildCurl } from "@/lib/curl";
 import { apiHref, appHref, versionHref, versionLabel } from "@/lib/format";
@@ -29,6 +30,7 @@ export function ApiDetail({ appName, appSlug, version, guide, api, prev, next }:
   const tabs: TabItem[] = [{ id: "overview", label: "Tài liệu" }];
   if (isApi && (api.body.length > 0 || api.raw)) tabs.push({ id: "body", label: "Request body" });
   if (curl) tabs.push({ id: "curl", label: "cURL" });
+  if (isApi && api.url) tabs.push({ id: "try", label: "Thử API" });
   if (api.responses.length) tabs.push({ id: "responses", label: "Responses", count: api.responses.length });
 
   const methodLabel = api.method || (api.type === "webhook" ? "WEBHOOK" : "API");
@@ -57,7 +59,7 @@ export function ApiDetail({ appName, appSlug, version, guide, api, prev, next }:
 
       {api.deprecated && <Alert tone="warning" title="Deprecated — theo tài liệu gốc." />}
       {isApi && api.kind !== "read" && (
-        <Alert tone="info">Endpoint này có thể thay đổi dữ liệu. Trang tra cứu chỉ tạo ví dụ request, không tự gửi API.</Alert>
+        <Alert tone="info">Endpoint này có thể thay đổi dữ liệu thật. Tab “Thử API” sẽ hỏi xác nhận trước khi gửi.</Alert>
       )}
       {api.notes.map((n, i) => <Alert key={i} tone={n.tone} title={n.title}>{n.text}</Alert>)}
 
@@ -153,6 +155,10 @@ export function ApiDetail({ appName, appSlug, version, guide, api, prev, next }:
           (hoặc lưu biến không nhạy cảm ở nút “Biến môi trường”).
         </p>
         {curl && <CodeBlock label="cURL" text={resolve(curl)} />}
+      </TabPanel>
+
+      <TabPanel id="try" value={tab}>
+        {tab === "try" && <TryIt api={api} />}
       </TabPanel>
 
       <TabPanel id="responses" value={tab} className="flex flex-col gap-6">

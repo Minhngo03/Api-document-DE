@@ -1,11 +1,18 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { ApiTable, type ApiRow } from "@/components/api/ApiTable";
-import { Badge } from "@/components/ui";
+import { EndpointList, type EndpointGroup } from "@/components/api/EndpointList";
 import { getApp, getApps } from "@/lib/data";
 import { appHref, segVersion, versionHref, versionLabel } from "@/lib/format";
 import { descOf } from "@/lib/descriptions";
+import type { ApiDoc } from "@/lib/schema";
+
+/** Bản rút gọn gửi xuống trình duyệt: bỏ HTML dài, giữ tối đa 2 response mẫu và cắt bớt ví dụ quá lớn. */
+const MAX_EXAMPLE = 4000;
+const lite = ({ html: _html, ...a }: ApiDoc): ApiDoc => ({
+  ...a,
+  responses: a.responses.slice(0, 2).map((r) => ({ ...r, example: r.example.length > MAX_EXAMPLE ? r.example.slice(0, MAX_EXAMPLE) + "\n… (xem đầy đủ ở trang Chi tiết)" : r.example })),
+});
 
 export const dynamicParams = false;
 export const generateStaticParams = () => getApps().map((a) => ({ version: a.version === "3.0" ? "v3" : "v1", app: a.slug }));
@@ -25,11 +32,11 @@ export default async function AppPage({ params }: P) {
   const data = v ? getApp(v, app) : null;
   if (!v || !data) notFound();
 
-  const groups = new Map<string, ApiRow[]>();
+  const groups = new Map<string, EndpointGroup>();
   for (const a of data.apis) {
     const g = a.group.join(" / ") || "Chung";
-    if (!groups.has(g)) groups.set(g, []);
-    groups.get(g)!.push({ id: a.id, name: a.name, method: a.method, url: a.url, kind: a.kind, type: a.type });
+    if (!groups.has(g)) groups.set(g, { name: g, apis: [] });
+    groups.get(g)!.apis.push(lite(a));
   }
   const count = data.apis.filter((a) => a.type !== "guide").length;
 
@@ -48,14 +55,7 @@ export default async function AppPage({ params }: P) {
         </details>
       )}
 
-      {[...groups.entries()].map(([g, rows]) => (
-        <section key={g} className="flex flex-col gap-3" aria-labelledby={`g-${g}`}>
-          <h2 id={`g-${g}`} className="flex items-center gap-2 text-h3">
-            {g} <Badge tone="neutral" dot={false}>{rows.length}</Badge>
-          </h2>
-          <ApiTable version={v} app={app} rows={rows} caption={`API nhóm ${g}`} />
-        </section>
-      ))}
+      <EndpointList version={v} app={app} groups={[...groups.values()]} />
     </>
   );
 }

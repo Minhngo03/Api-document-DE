@@ -4,6 +4,8 @@
  * - Tìm không cần gõ dấu, nhiều từ, xếp hạng theo tên, tô sáng chỗ khớp.
  * - ↑ ↓ chọn, Enter mở, Esc đóng; "/" hoặc Ctrl+K để vào ô tìm.
  * - Từ khoá được ghi lên URL (?q=).
+ * - Tìm theo endpoint ("/user/create") và lọc method gõ in hoa ("POST user") — xem lib/search.ts.
+ * - Bấm vào ô khi chưa gõ gì: hiện các API xem gần đây (lib/recent.ts).
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
@@ -11,8 +13,9 @@ import { createPortal } from "react-dom";
 import { usePathname, useRouter } from "next/navigation";
 import { Search } from "lucide-react";
 import { Button, Skeleton, cn } from "@/components/ui";
-import { apiHref, KIND_LABEL, KIND_TONE } from "@/lib/format";
-import { highlight, isActive, search, tokensOf, type Filters } from "@/lib/search";
+import { apiHref, KIND_LABEL, KIND_TONE, segVersion } from "@/lib/format";
+import { clearRecent, pushRecent, readRecent, type RecentKey } from "@/lib/recent";
+import { highlight, isActive, search, tokensOf, type Filters, type Indexed } from "@/lib/search";
 import type { Version } from "@/lib/schema";
 import { useSearchIndex } from "./SearchProvider";
 
@@ -60,8 +63,21 @@ export function HeaderSearch({ apps }: { apps: AppOpt[] }) {
   // Đóng danh sách khi chuyển trang
   useEffect(() => setOpen(false), [pathname]);
 
+  // API xem gần đây: mở trang chi tiết /vX/<app>/<api>/ thì ghi vào lịch sử.
+  const [recent, setRecent] = useState<RecentKey[]>([]);
+  useEffect(() => {
+    const [, seg, a, id] = pathname.split("/");
+    const v = segVersion(seg ?? "");
+    setRecent(v && a && id ? pushRecent({ v, a, id }) : readRecent());
+  }, [pathname]);
+  const recentRows = useMemo(() => {
+    const byKey = new Map(index.map((e) => [`${e.v}/${e.a}/${e.id}`, e]));
+    return recent.map((r) => byKey.get(`${r.v}/${r.a}/${r.id}`)).filter((e): e is Indexed => !!e);
+  }, [index, recent]);
+
   const { results, relaxed } = useMemo(() => (status === "ready" ? search(index, f) : { results: [], relaxed: false }), [index, f, status]);
-  const rows = results.slice(0, MAX_ROWS);
+  const showRecent = !f.q && status === "ready" && recentRows.length > 0;
+  const rows = showRecent ? recentRows : results.slice(0, MAX_ROWS);
   const toks = useMemo(() => tokensOf(f.q), [f.q]);
   const active = isActive(f);
 
@@ -108,14 +124,14 @@ export function HeaderSearch({ apps }: { apps: AppOpt[] }) {
   return (
     <div ref={wrapRef} className="relative flex min-w-0 flex-1 items-center">
       {/* Ô tìm */}
-      <label className="flex h-control-md w-full max-w-md min-w-0 items-center gap-2 rounded-md border border-border-strong bg-surface px-3 text-text-muted focus-within:border-focus-ring">
+      <label className="flex h-control-md w-full min-w-0 items-center gap-2 rounded-md border border-border-strong bg-surface px-3 text-text-muted focus-within:border-focus-ring">
         <Search size={16} aria-hidden="true" className="shrink-0" />
         <input
           ref={inputRef}
           type="search"
           value={f.q}
           onChange={(e) => { setQ(e.target.value); setOpen(true); }}
-          onFocus={() => { if (f.q) setOpen(true); }}
+          onFocus={() => setOpen(true)}
           onKeyDown={onInputKey}
           placeholder="Tìm API theo tên, endpoint, nhóm…"
           aria-label="Tìm API"
@@ -128,7 +144,7 @@ export function HeaderSearch({ apps }: { apps: AppOpt[] }) {
       </label>
 
       {/* Kết quả */}
-      {open && active && mounted && createPortal(
+      {open && (active || showRecent) && mounted && createPortal(
         <div className="pointer-events-none fixed inset-x-0 top-header z-dropdown md:pl-sidebar">
          <div className="mx-auto max-w-content px-4 pt-2 md:px-6">
         <div
@@ -146,10 +162,17 @@ export function HeaderSearch({ apps }: { apps: AppOpt[] }) {
           {status === "error" && <p className="p-6 text-center text-body text-danger" role="alert">Không tải được chỉ mục tìm kiếm. Hãy tải lại trang.</p>}
           {status === "ready" && (
             <>
-              <div className="sticky top-0 border-b border-border bg-bg px-4 py-2 text-caption text-text-secondary">
-                {relaxed && rows.length > 0 && "Không có API khớp đủ mọi từ · hiện kết quả khớp một phần · "}
-                {results.length} kết quả{results.length > rows.length && ` · hiện ${rows.length} đầu, gõ thêm để thu hẹp`}
-              </div>
+              {showRecent ? (
+                <div className="sticky top-0 flex items-center justify-between border-b border-border bg-bg px-4 py-1 text-caption text-text-secondary">
+                  <span>Xem gần đây · gõ để tìm, vd <span className="font-mono">/user/create</span> hoặc <span className="font-mono">POST user</span></span>
+                  <Button variant="link" size="sm" onClick={() => setRecent(clearRecent())}>Xóa lịch sử</Button>
+                </div>
+              ) : (
+                <div className="sticky top-0 border-b border-border bg-bg px-4 py-2 text-caption text-text-secondary">
+                  {relaxed && rows.length > 0 && "Không có API khớp đủ mọi từ · hiện kết quả khớp một phần · "}
+                  {results.length} kết quả{results.length > rows.length && ` · hiện ${rows.length} đầu, gõ thêm để thu hẹp`}
+                </div>
+              )}
               {rows.length === 0 ? (
                 <div className="flex flex-col items-center gap-3 p-6 text-center">
                   <p className="text-body text-text-secondary">Không có API khớp.</p>
@@ -178,7 +201,13 @@ export function HeaderSearch({ apps }: { apps: AppOpt[] }) {
                         {highlight(e.n, toks).map((p, k) => (p.hit ? <mark key={k} className="rounded-sm bg-warning-subtle text-text">{p.text}</mark> : <span key={k}>{p.text}</span>))}
                       </span>
                       <span className="truncate font-mono text-caption text-text-muted">
-                        {[e.u ? `${e.m} ${e.u}`.trim() : "", e.g].filter(Boolean).join(" · ") || "Tài liệu hướng dẫn"}
+                        {e.u ? (
+                          <>
+                            {e.m && `${e.m} `}
+                            {highlight(e.u, toks).map((p, k) => (p.hit ? <mark key={k} className="rounded-sm bg-warning-subtle text-text">{p.text}</mark> : <span key={k}>{p.text}</span>))}
+                            {e.g && ` · ${e.g}`}
+                          </>
+                        ) : e.g || "Tài liệu hướng dẫn"}
                       </span>
                     </span>
                     <span className="mt-1 shrink-0 text-caption text-text-muted">{appName.get(`${e.v}/${e.a}`)} · {e.v}</span>

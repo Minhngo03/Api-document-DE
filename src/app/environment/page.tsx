@@ -9,7 +9,7 @@ export default function EnvironmentPage() {
     <>
       <PageHeader
         title="Biến môi trường"
-        description="Quản lý các giá trị dùng để điền sẵn {{placeholder}} trong URL và cURL."
+        description="Chọn hệ thống gửi thử, quản lý token của bạn và các giá trị điền sẵn {{placeholder}} trong URL, cURL."
         breadcrumbs={[{ label: "Tổng quan", href: "/" }, { label: "Biến môi trường" }]}
       />
       <EnvManager />
