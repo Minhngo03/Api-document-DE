@@ -4,11 +4,13 @@
  * Mở rộng so với template:
  * - Logo nằm trong sidebar; header chỉ còn ô tìm (`headerCenter`) và `headerRight`.
  * - Menu cha–con: item có `children` thì bấm mũi tên để mở/đóng; cha luôn có icon, con không cần icon và có thể có `count`.
+ * - Ô "Lọc menu" đầu sidebar: gõ là lọc mục con theo tên (không cần dấu), nhóm cha có kết quả tự mở.
  */
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { ChevronDown, ListFilter, Menu, PanelLeftClose, PanelLeftOpen, X } from "lucide-react";
+import { norm } from "@/lib/search";
 
 // icon truyền dạng phần tử (<Users size={20} />), KHÔNG truyền component — Server Component không gửi được hàm sang Client Component.
 export type NavItem = { label: string; href: string; icon?: ReactNode; count?: number; children?: NavItem[] };
@@ -28,7 +30,22 @@ export function AppShell({ brand, nav, headerCenter, headerRight, children }: Pr
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [open, setOpen] = useState<Record<string, boolean>>({});
+  const [filter, setFilter] = useState("");
   const pathname = usePathname();
+
+  // Lọc menu: mục cha khớp tên thì giữ cả nhóm; không thì chỉ giữ mục con khớp. Đang lọc thì mọi nhóm còn lại đều mở.
+  const q = norm(filter.trim());
+  const shownNav = useMemo<NavGroup[]>(() => {
+    if (!q) return nav;
+    return nav.map((g) => ({
+      ...g,
+      items: g.items.flatMap((it) => {
+        if (norm(it.label).includes(q)) return [it];
+        const kids = it.children?.filter((c) => norm(c.label).includes(q));
+        return kids?.length ? [{ ...it, children: kids }] : [];
+      }),
+    })).filter((g) => g.items.length);
+  }, [nav, q]);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
@@ -82,14 +99,38 @@ export function AppShell({ brand, nav, headerCenter, headerRight, children }: Pr
           </Link>
         </div>
 
+        {!collapsed && (
+          <div className="shrink-0 px-3 pt-3">
+            <label className="flex h-control-sm items-center gap-2 rounded-md border border-border-strong bg-surface px-2 text-text-muted focus-within:border-focus-ring">
+              <ListFilter size={16} aria-hidden="true" className="shrink-0" />
+              <input
+                type="text"
+                value={filter}
+                onChange={(e) => setFilter(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Escape") setFilter(""); }}
+                placeholder="Lọc app, menu…"
+                aria-label="Lọc menu"
+                autoComplete="off"
+                className="min-w-0 flex-1 bg-transparent text-body text-text outline-none placeholder:text-text-muted"
+              />
+              {filter && (
+                <button type="button" aria-label="Xóa bộ lọc" onClick={() => setFilter("")} className="flex shrink-0 items-center rounded-sm hover:text-text">
+                  <X size={16} />
+                </button>
+              )}
+            </label>
+          </div>
+        )}
+
         <nav aria-label="Danh mục" className="flex flex-1 flex-col gap-4 overflow-y-auto p-3">
-          {nav.map((group, i) => (
+          {q && shownNav.length === 0 && <p className="px-3 py-2 text-caption text-text-muted">Không có mục nào khớp “{filter.trim()}”.</p>}
+          {shownNav.map((group, i) => (
             <div key={i} className="flex flex-col gap-1">
               {group.title && !collapsed && <span className="px-3 text-caption font-medium text-text-muted">{group.title}</span>}
               {group.items.map((it) => {
                 const active = isActive(it.href);
                 const kids = it.children;
-                const expanded = !!kids && !collapsed && !!open[it.href];
+                const expanded = !!kids && !collapsed && (!!q || !!open[it.href]);
                 const label = (
                   <>
                     {it.icon ?? (collapsed ? <span className="text-caption font-medium">{it.label.slice(0, 2).toUpperCase()}</span> : null)}

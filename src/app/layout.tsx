@@ -7,6 +7,7 @@ import { AppShell, type NavGroup } from "@/components/layout/AppShell";
 import { EnvProvider } from "@/components/env/EnvProvider";
 import { SearchProvider } from "@/components/search/SearchProvider";
 import { HeaderSearch } from "@/components/search/HeaderSearch";
+import { HeaderAppPicker } from "@/components/search/HeaderAppPicker";
 import { getApps } from "@/lib/data";
 import { appHref } from "@/lib/format";
 
@@ -43,7 +44,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <AppShell
               brand={{ name: "Data Service", logoSrc: "/logo.png", href: "/" }}
               nav={nav}
-              headerCenter={<HeaderSearch apps={apps.map((a) => ({ version: a.version, slug: a.slug, name: a.name }))} />}
+              headerCenter={
+                <div className="flex min-w-0 flex-1 items-center gap-3">
+                  <HeaderSearch apps={apps.map((a) => ({ version: a.version, slug: a.slug, name: a.name }))} />
+                  <HeaderAppPicker apps={apps.map((a) => ({ version: a.version, slug: a.slug, name: a.name, count: a.count }))} />
+                </div>
+              }
             >
               {children}
             </AppShell>

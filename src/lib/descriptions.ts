@@ -39,4 +39,22 @@ export const DESC: Record<string, string> = {
   "project (rework)": "Dự án & công việc trên nền tảng Rework 3.0 (project, task, workload).",
 };
 
-export const descOf = (name: string, fallback = "") => DESC[name.toLowerCase()] || fallback || `Bộ API ${name} của Base.`;
+const keyOf = (name: string) => name.toLowerCase();
+export const descOf = (name: string, fallback = "") =>
+  DESC[keyOf(name)] || DESC[keyOf(name).replace(/-/g, "")] || fallback || `Bộ API ${name} của Base.`;
+
+/**
+ * Nhóm lĩnh vực cho trang chủ (khoá app = tên app, chữ thường — cùng khoá với DESC).
+ * App mới chưa có trong danh sách sẽ rơi vào nhóm "Khác".
+ */
+export type CategoryKey = "hr" | "sales" | "work" | "finance" | "office" | "comms" | "other";
+export const CATEGORIES: { key: CategoryKey; label: string; desc: string; apps: string[] }[] = [
+  { key: "hr", label: "Nhân sự & Chấm công", desc: "Hồ sơ, tuyển dụng, chấm công, nghỉ phép, lương.", apps: ["account", "hrm", "hiring", "e-hiring", "onboard", "checkin", "timesheets", "schedule", "timeoff", "overtime", "payroll"] },
+  { key: "sales", label: "Bán hàng & Khách hàng", desc: "Khách hàng, lead, cơ hội và giao dịch.", apps: ["crm", "sales", "lead", "prospect"] },
+  { key: "work", label: "Công việc & Quy trình", desc: "Dự án, công việc, mục tiêu, quy trình và phê duyệt.", apps: ["task", "project", "project (rework)", "wework", "goal", "workflow", "bpm", "request"] },
+  { key: "finance", label: "Tài chính", desc: "Thu chi, hoàn ứng, đối soát ngân hàng.", apps: ["finance", "expense", "income", "bankfeed"] },
+  { key: "office", label: "Văn phòng & Tài sản", desc: "Tài sản, phòng họp, công văn, ký số, dịch vụ nội bộ.", apps: ["asset", "booking", "meeting", "office", "eoffice", "sign", "service", "table"] },
+  { key: "comms", label: "Truyền thông nội bộ", desc: "Tin tức và mạng xã hội nội bộ.", apps: ["inside", "square"] },
+];
+export const categoryOf = (name: string): CategoryKey =>
+  CATEGORIES.find((c) => c.apps.includes(keyOf(name)))?.key ?? "other";
