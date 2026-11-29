@@ -14,7 +14,7 @@ export function StatCards({ items }: { items: Stat[] }) {
             <span className="text-h1 tabular-nums text-text">{s.value}</span>
             <span className="text-caption text-text-muted">{s.hint}</span>
           </div>
-          <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-md bg-primary-subtle text-primary">{s.icon}</span>
+          <span aria-hidden="true" className="flex size-control-lg shrink-0 items-center justify-center rounded-md bg-primary-subtle text-primary">{s.icon}</span>
         </div>
       ))}
     </div>

@@ -6,8 +6,8 @@ import "./globals.css";
 import { AppShell, type NavGroup } from "@/components/layout/AppShell";
 import { EnvProvider } from "@/components/env/EnvProvider";
 import { SearchProvider } from "@/components/search/SearchProvider";
-import { HeaderSearch } from "@/components/search/HeaderSearch";
-import { HeaderAppPicker } from "@/components/search/HeaderAppPicker";
+import { HeaderCenter } from "@/components/search/HeaderCenter";
+import { DemoFilterProvider } from "@/components/demo/DemoFilterProvider";
 import { getApps } from "@/lib/data";
 import { appHref } from "@/lib/format";
 
@@ -41,18 +41,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <EnvProvider>
           <SearchProvider>
+           <DemoFilterProvider baseApps={apps.map((a) => ({ name: a.name, version: a.version }))}>
             <AppShell
               brand={{ name: "Data Service", logoSrc: "/logo.png", href: "/" }}
               nav={nav}
-              headerCenter={
-                <div className="flex min-w-0 flex-1 items-center gap-3">
-                  <HeaderSearch apps={apps.map((a) => ({ version: a.version, slug: a.slug, name: a.name }))} />
-                  <HeaderAppPicker apps={apps.map((a) => ({ version: a.version, slug: a.slug, name: a.name, count: a.count }))} />
-                </div>
-              }
+              headerCenter={<HeaderCenter apps={apps.map((a) => ({ version: a.version, slug: a.slug, name: a.name, count: a.count }))} />}
             >
               {children}
             </AppShell>
+           </DemoFilterProvider>
           </SearchProvider>
         </EnvProvider>
         <Toaster position="bottom-right" />

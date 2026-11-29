@@ -17,7 +17,7 @@ export function QuickLinks() {
           href={l.href}
           className="group flex items-start gap-3 rounded-lg border border-border bg-surface p-4 transition-colors hover:border-primary hover:shadow-sm"
         >
-          <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-md bg-primary-subtle text-primary">{l.icon}</span>
+          <span aria-hidden="true" className="flex size-control-lg shrink-0 items-center justify-center rounded-md bg-primary-subtle text-primary">{l.icon}</span>
           <span className="flex min-w-0 flex-1 flex-col gap-1">
             <span className="flex items-center gap-1 text-body font-semibold text-text group-hover:text-primary">
               {l.title}
