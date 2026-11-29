@@ -13,11 +13,12 @@ import { useDemoFilter } from "./DemoFilterProvider";
 const VERSIONS: Version[] = ["3.0", "1.0"];
 
 export function DemoHeaderFilter() {
-  const { q, f, setQ, setSource, setTarget, setVersion, bases, externals } = useDemoFilter();
+  const { q, f, setQ, setSource, setTarget, setVersion, bases, externals, miniapps } = useDemoFilter();
 
   /** Nhóm lựa chọn: Base / hệ thống ngoài; bỏ app đã chọn ở ô còn lại. */
   const groups = (exclude: string): ComboGroup[] => [
     { label: f.version ? `Hệ thống ${versionLabel(f.version)}` : "Hệ thống Base (3.0 và 1.0)", options: bases.filter((n) => n !== exclude) },
+    { label: "Miniapp", options: miniapps.filter((n) => n !== exclude) },
     { label: "Hệ thống ngoài", options: externals.filter((n) => n !== exclude) },
   ];
 

@@ -6,7 +6,7 @@
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { EMPTY_FILTER, externalApps, type DemoFilter, type VersionFilter } from "@/lib/demos";
+import { EMPTY_FILTER, externalApps, miniApps, type DemoFilter, type VersionFilter } from "@/lib/demos";
 import type { Version } from "@/lib/schema";
 
 export type BaseApp = { name: string; version: Version };
@@ -22,6 +22,7 @@ type Ctx = State & {
   /** Tên app Base của phiên bản đang chọn và hệ thống ngoài — cho dropdown. */
   bases: string[];
   externals: string[];
+  miniapps: string[];
 };
 
 const LIST = "/demo/";
@@ -52,6 +53,7 @@ export function DemoFilterProvider({ baseApps, children }: { baseApps: BaseApp[]
   const [state, setState] = useState<State>({ q: "", f: EMPTY_FILTER });
 
   const externals = useMemo(() => externalApps(), []);
+  const miniapps = useMemo(() => miniApps(), []);
   const basesOf = useCallback(
     // Chưa chọn phiên bản: gộp app Base của cả hai bản (trùng tên thì một dòng).
     (v: VersionFilter) => [...new Set(baseApps.filter((a) => !v || a.version === v).map((a) => a.name))].sort((a, b) => a.localeCompare(b, "vi")),
@@ -85,7 +87,7 @@ export function DemoFilterProvider({ baseApps, children }: { baseApps: BaseApp[]
       // Đổi phiên bản: giữ lựa chọn nếu vẫn có ở phiên bản mới (hoặc là hệ thống ngoài), không thì bỏ.
       setVersion: (picked) => update((s) => {
         const version: VersionFilter = s.f.version === picked ? "" : picked;
-        const ok = (n: string) => !n || externals.includes(n) || basesOf(version).includes(n);
+        const ok = (n: string) => !n || externals.includes(n) || miniapps.includes(n) || basesOf(version).includes(n);
         return { ...s, f: { version, source: ok(s.f.source) ? s.f.source : "", target: ok(s.f.target) ? s.f.target : "" } };
       }),
       // Bỏ lọc: bỏ hết, kể cả phiên bản, để trang trở về Tổng quan.
@@ -93,8 +95,9 @@ export function DemoFilterProvider({ baseApps, children }: { baseApps: BaseApp[]
       filtered: !!(q || f.source || f.target),
       bases: basesOf(f.version),
       externals,
+      miniapps,
     };
-  }, [state, update, basesOf, externals]);
+  }, [state, update, basesOf, externals, miniapps]);
 
   return <DemoFilterContext.Provider value={value}>{children}</DemoFilterContext.Provider>;
 }

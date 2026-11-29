@@ -6,13 +6,19 @@ import { norm, tokensOf } from "./search";
  * Chữ đậm trong mô tả viết bằng **...** (component demo/Rich hiển thị).
  */
 export type DemoTile = { title: string; text: string };
-/** App trong một luồng tích hợp. Có `base` = app nội bộ Base (lọc theo phiên bản); không có = hệ thống ngoài (Google Drive, KiotViet…). */
-export type DemoApp = { name: string; base?: Version };
+/**
+ * App trong một luồng tích hợp.
+ * - Có `base`: app nội bộ Base (lọc theo phiên bản).
+ * - `miniapp: true`: miniapp dựng riêng cho khách (không phải hệ thống ngoài, không phụ thuộc phiên bản).
+ * - Không có cả hai: hệ thống ngoài (Google Drive, KiotViet…).
+ */
+export type DemoApp = { name: string; base?: Version; miniapp?: true };
 /** Nhóm nghiệp vụ để chia demo trên trang /demo/. */
 export const DEMO_DOMAINS = [
   { key: "finance", label: "Kế toán & Tài chính", desc: "Chứng từ, thanh toán, đối soát, lưu trữ hồ sơ." },
   { key: "hr", label: "Nhân sự", desc: "Tuyển dụng, chấm công, nghỉ phép, tính lương." },
   { key: "sales", label: "Bán hàng & CRM", desc: "Khách hàng, cơ hội, đơn hàng, kênh bán." },
+  { key: "qa", label: "Kiểm tra chất lượng", desc: "Ghi nhận lỗi, giải trình, đánh giá và chốt xử lý vi phạm." },
   { key: "ops", label: "Quản lý tồn kho", desc: "Vật tư, định mức, xuất nhập kho, điều phối giữa các chi nhánh." },
 ] as const;
 export type DemoDomain = (typeof DEMO_DOMAINS)[number]["key"];
@@ -285,6 +291,225 @@ export const DEMOS: Demo[] = [
     slideHint: "Khung đỏ trong video: thao tác và dữ liệu cần chú ý.",
     link: "https://giaiphapdemo-sanxuat.vercel.app/",
   },
+  {
+    slug: "qaqc",
+    title: "Quy trình QA/QC xử lý phiếu lỗi",
+    accent: "từ ghi nhận vi phạm đến giải trình và chốt kết quả",
+    summary: "QA/QC ghi nhận và phát hành phiếu lỗi theo danh mục, cửa hàng trưởng giải trình cho từng lỗi trong thời hạn, QA/QC đánh giá và chốt kết quả. Quá 48 giờ không giải trình, hệ thống tự áp dụng mức xử lý đề xuất và khoá phiếu.",
+    domain: "qa",
+    source: { name: "Miniapp QA/QC", miniapp: true },
+    targets: [],
+    tags: ["QA/QC", "Miniapp", "Cửa hàng", "Phiếu lỗi", "Giải trình"],
+    steps: [
+      {
+        title: "QA/QC ghi nhận và phát hành phiếu lỗi",
+        text: "QA/QC đăng nhập ứng dụng QA/QC, chọn cửa hàng, nhân viên vi phạm và lỗi phù hợp với vai trò của nhân viên. Hệ thống tự động hiển thị thông tin nhân viên, nội dung vi phạm, cấp độ lỗi, hình thức và mức xử lý đề xuất theo danh mục đã thiết lập. QA/QC bổ sung nội dung ghi nhận, đính kèm minh chứng nếu có và phát hành phiếu. Phiếu được **tự động chuyển đến cửa hàng trưởng phụ trách**, đồng thời hệ thống **bắt đầu tính thời hạn giải trình**.",
+      },
+      {
+        title: "Cửa hàng trưởng tiếp nhận và gửi giải trình",
+        text: "Cửa hàng trưởng đăng nhập, xem các phiếu lỗi thuộc cửa hàng mình quản lý và kiểm tra thông tin nhân viên, nội dung lỗi, mức xử lý đề xuất cùng các minh chứng liên quan. Cửa hàng trưởng nhập nội dung giải trình, nguyên nhân, biện pháp khắc phục, bổ sung hình ảnh hoặc tài liệu minh chứng và gửi lại hệ thống. Mỗi nội dung giải trình được **gắn trực tiếp với từng lỗi** để tránh nhầm lẫn giữa nhiều nhân viên hoặc nhiều vi phạm.",
+      },
+      {
+        title: "QA/QC đánh giá và chốt kết quả",
+        text: "QA/QC xem xét nội dung lỗi, mức xử lý đề xuất, giải trình, minh chứng và lịch sử xử lý để đưa ra quyết định cuối cùng. Kết quả có thể **giữ nguyên, giảm, miễn hoặc điều chỉnh** mức xử lý; mọi thay đổi đều phải có lý do và được lưu lại trên hệ thống. Sau khi chốt, **phiếu được khoá** để bảo đảm tính toàn vẹn dữ liệu. Nếu cửa hàng không gửi giải trình trong vòng **48 giờ** kể từ khi phiếu được phát hành, hệ thống **tự động áp dụng mức xử lý đề xuất và khoá phiếu**.",
+      },
+    ],
+    benefitsTitle: "Xử lý vi phạm minh bạch, đúng hạn",
+    benefitsSummary: "Mọi phiếu lỗi đi qua cùng một luồng: ghi nhận theo danh mục, giải trình đúng người, đánh giá có lý do và khoá khi đã chốt.",
+    benefits: [
+      { title: "Ghi nhận nhanh, đúng danh mục", text: "Chọn nhân viên và lỗi là hệ thống tự hiển thị nội dung vi phạm, cấp độ, hình thức và mức xử lý đề xuất." },
+      { title: "Chuyển đúng người", text: "Phiếu tự đến cửa hàng trưởng phụ trách ngay khi phát hành, không phải gửi tay." },
+      { title: "Không lẫn giải trình", text: "Mỗi giải trình gắn với từng lỗi, rõ ràng khi một phiếu có nhiều nhân viên hoặc nhiều vi phạm." },
+      { title: "Quyết định có lý do", text: "Giữ nguyên, giảm, miễn hay điều chỉnh mức xử lý đều phải ghi lý do và được lưu lịch sử." },
+      { title: "Đúng thời hạn", text: "Hệ thống tự tính hạn giải trình; quá 48 giờ tự áp dụng mức xử lý đề xuất." },
+      { title: "Dữ liệu toàn vẹn", text: "Phiếu được khoá sau khi chốt, không thể sửa đổi về sau." },
+    ],
+    slides: [
+      {
+        title: "Toàn bộ luồng xử lý phiếu lỗi QA/QC",
+        desc: "Video thao tác thực tế trên ứng dụng QA/QC: phát hành phiếu lỗi, cửa hàng trưởng giải trình, QA/QC đánh giá và chốt kết quả.",
+        video: "/demo/qaqc/guide.mp4",
+        notes: [
+          "QA/QC chọn cửa hàng, nhân viên vi phạm và lỗi; thông tin vi phạm và **mức xử lý đề xuất tự hiển thị** theo danh mục.",
+          "Bổ sung nội dung ghi nhận, đính kèm minh chứng, **phát hành phiếu**: phiếu tự chuyển cho cửa hàng trưởng.",
+          "Cửa hàng trưởng nhập **giải trình cho từng lỗi**: nguyên nhân, biện pháp khắc phục, minh chứng.",
+          "QA/QC **giữ nguyên, giảm, miễn hoặc điều chỉnh** mức xử lý, ghi rõ lý do; phiếu được khoá sau khi chốt.",
+          "Quá **48 giờ** không giải trình: hệ thống tự áp dụng mức xử lý đề xuất và khoá phiếu.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "artemis",
+    title: "QAQC Artemis 2",
+    accent: "ghi nhận lỗi, giải trình và chốt xử lý trên một ứng dụng",
+    summary: "Ứng dụng QA/QC cho chuỗi cửa hàng Artemis: QA/QC tạo phiếu lỗi theo danh mục lỗi chuẩn, quản lý đơn vị giải trình ngay trên phiếu, QA/QC duyệt và chốt. Danh sách phiếu lọc theo tình trạng, mã nhân viên, bộ phận và hạn giải trình.",
+    domain: "qa",
+    source: { name: "QAQC Artemis 2", miniapp: true },
+    targets: [],
+    tags: ["QA/QC", "Phiếu lỗi", "Giải trình", "Cửa hàng", "KPI"],
+    steps: [
+      { title: "Phiếu lỗi theo danh mục chuẩn", text: "Chọn nhân viên là hệ thống điền tên, chức vụ, bộ phận, cửa hàng; chọn **mã lỗi chuẩn** là điền nội dung vi phạm, cấp độ, loại và **mức phạt** (ví dụ % KPI). QA/QC chỉ cần ghi nhận và phát hành." },
+      { title: "Giải trình đúng đơn vị", text: "Mỗi quản lý đơn vị chỉ thấy phiếu của đơn vị mình, nhập **giải trình** ngay trên phiếu và gửi lại. Phiếu chuyển sang **QA/QC đang duyệt**, hạn giải trình hiển thị trên danh sách." },
+      { title: "Duyệt và chốt", text: "QA/QC xem ghi nhận, giải trình và mức phạt rồi **duyệt & chốt**. Phiếu chuyển **Đã chốt**; danh sách có lọc theo tình trạng, bộ phận và xuất file." },
+    ],
+    benefitsTitle: "Một luồng phiếu lỗi thống nhất cho mọi đơn vị",
+    benefitsSummary: "Từ ghi nhận đến chốt xử lý đều nằm trên một ứng dụng, mỗi vai trò thấy đúng phần việc của mình.",
+    benefits: [
+      { title: "Nhập nhanh, đúng chuẩn", text: "Thông tin nhân sự và mức phạt tự điền theo danh mục, hạn chế nhập sai." },
+      { title: "Đúng người, đúng phiếu", text: "Quản lý đơn vị chỉ thấy và giải trình phiếu thuộc đơn vị mình." },
+      { title: "Trạng thái rõ ràng", text: "Chờ giải trình → QA/QC đang duyệt → Đã chốt, kèm hạn giải trình trên từng phiếu." },
+      { title: "Lọc và xuất dữ liệu", text: "Lọc theo tình trạng, mã nhân viên, bộ phận; xuất danh sách để tổng hợp." },
+      { title: "Minh chứng đi kèm", text: "Ảnh QA/QC và ảnh giải trình gắn ngay trên phiếu." },
+      { title: "Theo vai trò", text: "QA/QC, quản lý đơn vị, cửa hàng trưởng và nhân viên dùng chung một hệ thống với quyền khác nhau." },
+    ],
+    slides: [
+      {
+        title: "QA/QC đăng nhập và xem danh sách phiếu lỗi",
+        desc: "Danh sách phiếu lỗi với tình trạng, nhân viên, mã lỗi chuẩn, cấp độ, mức phạt và hạn giải trình; lọc theo tình trạng và bộ phận.",
+        video: "/demo/artemis/step1.mp4",
+        notes: ["Chọn tài khoản **QA/QC** và đăng nhập.", "Xem số phiếu và các cột thông tin chính.", "Lọc theo **Tình trạng**: Chờ giải trình, QA/QC đang duyệt, Đã chốt, Quá hạn."],
+      },
+      {
+        title: "Tạo phiếu lỗi, mức xử lý tự điền theo danh mục",
+        desc: "Chọn nhân viên và mã lỗi chuẩn: thông tin nhân sự, nội dung vi phạm, cấp độ và mức phạt được điền tự động.",
+        video: "/demo/artemis/step2.mp4",
+        notes: ["Bấm **Tạo phiếu lỗi**.", "Chọn **mã nhân viên**: tên, bộ phận, cửa hàng/đơn vị tự điền.", "Chọn **mã lỗi chuẩn**: nội dung vi phạm, cấp độ, **mức phạt** tự điền.", "Nhập ghi nhận QA/QC và tạo phiếu: phiếu mới ở trạng thái **Chờ giải trình**."],
+      },
+      {
+        title: "Quản lý đơn vị gửi giải trình",
+        desc: "Quản lý đơn vị chỉ thấy phiếu của đơn vị mình, mở phiếu và nhập giải trình trước hạn.",
+        video: "/demo/artemis/step3.mp4",
+        notes: ["Đăng nhập tài khoản **quản lý đơn vị**.", "Mở phiếu vừa phát hành.", "Nhập **giải trình** và bấm **Gửi giải trình**.", "Phiếu chuyển sang **QA/QC đang duyệt**."],
+      },
+      {
+        title: "QA/QC duyệt và chốt phiếu",
+        desc: "QA/QC xem giải trình, quyết định mức xử lý và chốt phiếu.",
+        video: "/demo/artemis/step4.mp4",
+        notes: ["Đăng nhập lại tài khoản **QA/QC**, mở phiếu.", "Xem tình trạng, mức phạt và nội dung giải trình.", "Bấm **Duyệt & chốt**: phiếu chuyển **Đã chốt**."],
+      },
+    ],
+    slideHint: "Khung đỏ trong video: thao tác cần chú ý.",
+    link: "https://artemisqaqc.vercel.app/",
+  },
+  {
+    slug: "vhg-qc",
+    title: "VHG QC Work Center",
+    accent: "kiểm soát tiến độ và chất lượng xưởng gỗ theo từng PO",
+    summary: "Quality center cho xưởng gỗ nội thất: theo dõi 10 công đoạn (RML, White Wood, Paint, Finishing, Packing), chấm checklist chất lượng, đo màu X-Rite theo mốc và lưu ảnh bằng chứng cho từng PO, trong một hàng đợi việc dùng được trên cả điện thoại ngoài xưởng và máy tính văn phòng.",
+    domain: "qa",
+    source: { name: "VHG QC Work Center", miniapp: true },
+    targets: [],
+    tags: ["QC xưởng", "Sản xuất", "X-Rite", "PO", "Nội thất"],
+    steps: [
+      { title: "Tổng quan rủi ro theo PO", text: "Dashboard cho thấy số lượng, giá trị đơn hàng, **tiến độ theo gate**, các việc **cần hành động** và **dự báo giao hàng** dựa trên điểm nghẽn hiện tại." },
+      { title: "Một hàng đợi, hai loại check", text: "**Production Check** nhập pcs hoàn thành theo công đoạn và ghi điểm nghẽn; **Quality Inspection** chấm checklist **Pass / Fail**, điểm QC cập nhật ngay, kèm ảnh bằng chứng." },
+      { title: "Đo màu X-Rite theo mốc", text: "Hệ thống nhắc mốc đo (1, 3, 5, 7, 30, 45 ngày); nhập L*/a*/b* là **tự tính ΔE** so với chuẩn. Mọi cập nhật được ghi vào **Activity History**." },
+    ],
+    benefitsTitle: "Tiến độ và chất lượng trên cùng một màn hình",
+    benefitsSummary: "QC ngoài xưởng và quản lý văn phòng cùng nhìn một nguồn dữ liệu theo PO, phát hiện sớm điểm nghẽn và lỗi chất lượng.",
+    benefits: [
+      { title: "Thấy sớm rủi ro giao hàng", text: "Dự báo lệch ETD theo điểm nghẽn hiện tại của từng PO." },
+      { title: "Một hàng đợi việc", text: "Production Check và Quality Inspection chung một danh sách, lọc theo hôm nay, quá hạn, sắp tới." },
+      { title: "Chấm QC nhanh", text: "Pass / Fail từng checkpoint, điểm QC cập nhật tức thì." },
+      { title: "Đo màu chính xác", text: "ΔE tự tính so với chuẩn, ngưỡng đạt hiển thị rõ." },
+      { title: "Bằng chứng đầy đủ", text: "Ảnh theo bước, theo bộ phận và ảnh máy đo lưu cùng phiếu QC." },
+      { title: "Truy vết dễ dàng", text: "Activity History ghi lại mọi lần cập nhật QC theo thời gian và người thực hiện." },
+    ],
+    slides: [
+      {
+        title: "Dashboard: tổng quan rủi ro theo PO",
+        desc: "QC Control Center cho thấy tổng số lượng, giá trị đơn hàng, việc cần hành động, tiến độ theo gate và dự báo giao hàng.",
+        video: "/demo/vhg/step1.mp4",
+        notes: ["Đăng nhập vai trò **Manager**.", "Mở **Cần hành động**: lệch màu, quá hạn đo màu, thiếu NVL…", "Xem **tiến độ PO theo gate** và mức rủi ro.", "Xem **dự báo giao hàng** theo điểm nghẽn."],
+      },
+      {
+        title: "Production Check: cập nhật tiến độ công đoạn",
+        desc: "Nhập số lượng hoàn thành hôm nay cho từng công đoạn, đánh dấu cụm bị lỗi và ghi chi tiết điểm nghẽn.",
+        video: "/demo/vhg/step2.mp4",
+        notes: ["Mở việc **Cập nhật tiến độ PO** trong QC Work.", "Chọn công đoạn, nhập **pcs hôm nay**.", "Xem cụm/bộ phận lỗi và **chi tiết điểm nghẽn**.", "Bấm **Lưu tiến độ hôm nay**."],
+      },
+      {
+        title: "Quality Inspection: chấm checkpoint Pass / Fail",
+        desc: "Mở phiếu duyệt mẫu, chấm từng checkpoint; điểm QC cập nhật ngay và ảnh bằng chứng theo bước.",
+        video: "/demo/vhg/step3.mp4",
+        notes: ["Mở việc **Duyệt mẫu** trong QC Work.", "Mở checkpoint, xem lý do và hướng xử lý.", "Chuyển **Fail → Pass**: **điểm QC** cập nhật.", "Xem ảnh theo bước và bấm **Gửi phiếu QC**."],
+      },
+      {
+        title: "Đo màu X-Rite theo mốc",
+        desc: "Nhập L*/a*/b* của mốc đo hôm nay, hệ thống tính ΔE so với chuẩn và so với ngưỡng đạt.",
+        video: "/demo/vhg/step4.mp4",
+        notes: ["Mở việc **Đo màu** đến hạn.", "Xem lịch đo theo mốc và các lần đo trước.", "Nhập **L*, a*, b***: **ΔE** tự tính.", "Bấm **Lưu kết quả đo màu**."],
+      },
+      {
+        title: "Activity History",
+        desc: "Mọi lần cập nhật Production Check và Quality Inspection được ghi lại theo thời gian và người thực hiện.",
+        video: "/demo/vhg/step5.mp4",
+        notes: ["Mở **Activity History**.", "Lần đo màu vừa lưu xuất hiện ngay đầu danh sách."],
+      },
+    ],
+    slideHint: "Khung đỏ trong video: thao tác cần chú ý.",
+    link: "https://qaqcvhg.vercel.app/",
+  },
+  {
+    slug: "lafco",
+    title: "LAFCO Workforce Hub",
+    accent: "chấm công và lương theo đúng nghiệp vụ từng đơn vị",
+    summary: "Hệ thống công lương cho PLNC Lào Cai: mỗi người dùng vào đúng giao diện theo phòng ban. Lò cao chấm điểm bán thành phẩm theo sheet CLC/LLC, Mỏ Apatit theo nhật trình lái xe, Thủy điện Cốc San theo lịch trực và nhật trình vận hành; quản lý duyệt khai báo rồi tổng hợp công và lương.",
+    domain: "hr",
+    source: { name: "LAFCO Workforce Hub", miniapp: true },
+    targets: [],
+    tags: ["Chấm công", "Lương", "Lò cao", "Mỏ Apatit", "Thủy điện"],
+    steps: [
+      { title: "Mỗi đơn vị một cách chấm công", text: "Lò cao chấm theo **điểm BTP**, dừng SX, công khác; Mỏ Apatit theo **nhật trình xe** (chuyến, khối lượng); Thủy điện theo **ca trực và nhật trình vận hành**; văn phòng theo giờ vào/ra." },
+      { title: "Khai báo và duyệt", text: "Nhân viên hoặc tổ trưởng **khai báo** theo ngày; quản đốc, quản lý **duyệt khai báo** và điều chỉnh ngay trên bảng công." },
+      { title: "Tổng hợp công và lương", text: "Đơn giá theo mẫu LLC, **bảng thanh toán lương tự tính** từ bảng công đã duyệt; Mỏ Apatit có **tổng hợp công final** cho từng lái xe." },
+    ],
+    benefitsTitle: "Đúng nghiệp vụ từng đơn vị, chung một hệ thống",
+    benefitsSummary: "Không còn gom file chấm công riêng lẻ: dữ liệu đi từ khai báo, duyệt đến bảng lương trên cùng một nơi.",
+    benefits: [
+      { title: "Đúng cách chấm công thực tế", text: "Mỗi đơn vị giữ cách tính riêng: điểm BTP, nhật trình xe, ca trực." },
+      { title: "Đúng giao diện theo vai trò", text: "Nhân viên, tổ trưởng, quản đốc, quản lý xe máy, phụ trách nhà máy thấy đúng phần việc." },
+      { title: "Duyệt tập trung", text: "Các khai báo chờ duyệt hiển thị một chỗ, duyệt từng dòng hoặc mở bảng công." },
+      { title: "Lương tự tính", text: "Bảng thanh toán tính từ đơn giá và bảng công, ô quản lý nhập được đánh dấu riêng." },
+      { title: "Theo dõi sản lượng", text: "Chuyến, khối lượng, kWh theo ca được tổng hợp cùng bảng công." },
+      { title: "Minh bạch với người lao động", text: "Mỗi người xem được bảng công và báo cáo của chính mình." },
+    ],
+    slides: [
+      {
+        title: "Nhân viên Lò cao xem bảng công và khai báo bổ sung",
+        desc: "Chọn người dùng theo phòng ban, xem lịch công tháng với điểm BTP từng ngày và khai báo bổ sung.",
+        video: "/demo/lafco/step1.mp4",
+        notes: ["Chọn người dùng **Nhân viên Lò cao** và đăng nhập.", "Xem tổng **ngày làm, điểm BTP, dừng SX, công khác**.", "Mở **chi tiết ngày** trên lịch công.", "**Khai báo bổ sung**: trạng thái ngày, điểm BTP, ghi chú, rồi lưu."],
+      },
+      {
+        title: "Quản đốc duyệt khai báo",
+        desc: "Quản đốc Lò cao xem các dữ liệu chờ xác nhận và duyệt khai báo theo ngày của nhân sự.",
+        video: "/demo/lafco/step2.mp4",
+        notes: ["Đổi sang **Quản đốc PX Lò cao**.", "Xem **ngày chờ duyệt** và việc cần xử lý.", "Mở **Duyệt khai báo**, bấm **Duyệt** từng dòng.", "Xem **Nhân sự & bảng công** của tổ."],
+      },
+      {
+        title: "Thanh toán lương theo mẫu LLC",
+        desc: "Đơn giá BTP, dừng SX, công khác theo mẫu LLC; bảng thanh toán lương tự tính tổng lương, khấu trừ và thực lĩnh.",
+        video: "/demo/lafco/step3.mp4",
+        notes: ["Mở **Thanh toán lương**.", "Xem **đơn giá** theo mẫu LLC.", "Bảng lương **tự tính** tổng lương, BHXH, thực lĩnh, trạng thái rà soát.", "Mở **Chi tiết** từng người."],
+      },
+      {
+        title: "Mỏ Apatit: nhật trình xe và tổng hợp công",
+        desc: "Lái xe khai báo nhật trình (chuyến, khối lượng); quản lý xe máy duyệt và tổng hợp công final.",
+        video: "/demo/lafco/step4.mp4",
+        notes: ["Lái xe xem **tổng chuyến, khối lượng** và **nhật trình xe**.", "Quản lý xe máy xem **nhật trình chờ duyệt**.", "Mở **Tổng hợp công final**: tổng công, chuyến, tấn, trạng thái sẵn sàng."],
+      },
+      {
+        title: "Thủy điện Cốc San: lịch trực và nhật trình vận hành",
+        desc: "Phụ trách nhà máy theo dõi nhật trình ca, sản lượng kWh, phân kíp lịch trực và bảng công vận hành.",
+        video: "/demo/lafco/step5.mp4",
+        notes: ["Đổi sang **Phụ trách nhà máy**.", "Xem nhật trình ca, đã duyệt, chờ duyệt, **sản lượng tháng**.", "Mở **Phân kíp & lịch trực**, **Nhật trình vận hành**, **Bảng công vận hành**."],
+      },
+    ],
+    slideHint: "Khung đỏ trong video: thao tác cần chú ý.",
+    link: "https://lafcoworkforce.vercel.app/",
+  },
 ];
 
 export const getDemo = (slug: string) => DEMOS.find((d) => d.slug === slug) ?? null;
@@ -302,7 +527,9 @@ const uniq = (xs: string[]) => [...new Set(xs)].sort((a, b) => a.localeCompare(b
 const appsOfDemo = (d: Demo) => [d.source, ...d.targets];
 
 /** Hệ thống ngoài Base có trong các demo (không phụ thuộc phiên bản). */
-export const externalApps = (list: Demo[] = DEMOS) => uniq(list.flatMap(appsOfDemo).filter((a) => !a.base).map((a) => a.name));
+export const externalApps = (list: Demo[] = DEMOS) => uniq(list.flatMap(appsOfDemo).filter((a) => !a.base && !a.miniapp).map((a) => a.name));
+/** Miniapp có trong các demo. */
+export const miniApps = (list: Demo[] = DEMOS) => uniq(list.flatMap(appsOfDemo).filter((a) => a.miniapp).map((a) => a.name));
 
 /** Phiên bản đang lọc; "" = chưa chọn (mọi phiên bản). */
 export type VersionFilter = Version | "";
@@ -338,7 +565,7 @@ export function demoStats(list: Demo[] = DEMOS) {
     v3: list.filter((d) => inVersion(d, "3.0")).length,
     v1: list.filter((d) => inVersion(d, "1.0")).length,
     externals: ext,
-    withExternal: list.filter((d) => appsOfDemo(d).some((a) => !a.base)).length,
+    withExternal: list.filter((d) => appsOfDemo(d).some((a) => !a.base && !a.miniapp)).length,
   };
 }
 

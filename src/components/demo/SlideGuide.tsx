@@ -21,6 +21,7 @@ export function SlideGuide({ slides, hint }: { slides: DemoSlide[]; hint?: strin
   const replay = () => { const v = video.current; if (v) { v.currentTime = 0; void v.play(); } };
   const fullscreen = () => { void video.current?.requestFullscreen?.(); };
 
+  const multi = slides.length > 1; // một video duy nhất: ẩn số bước, chấm chọn và nút Trước/Tiếp
   return (
     <div
       role="region"
@@ -34,7 +35,7 @@ export function SlideGuide({ slides, hint }: { slides: DemoSlide[]; hint?: strin
       }}
       className="flex flex-col gap-4 rounded-lg border border-border bg-surface p-4 md:p-6"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      {multi && <div className="flex flex-wrap items-center justify-between gap-3">
         <span className="text-caption font-semibold uppercase text-primary">Bước {i + 1} / {slides.length}</span>
         <div className="flex items-center gap-2" role="tablist" aria-label="Chọn bước">
           {slides.map((x, k) => (
@@ -49,7 +50,7 @@ export function SlideGuide({ slides, hint }: { slides: DemoSlide[]; hint?: strin
             />
           ))}
         </div>
-      </div>
+      </div>}
 
       <div aria-live="polite" className="flex flex-col gap-2">
         <h3 className="text-h3">{s.title}</h3>
@@ -84,13 +85,13 @@ export function SlideGuide({ slides, hint }: { slides: DemoSlide[]; hint?: strin
         </aside>
       </div>
 
-      <div className="flex items-center justify-between gap-3 border-t border-border pt-4">
+      {multi && <div className="flex items-center justify-between gap-3 border-t border-border pt-4">
         <Button variant="secondary" icon={<ChevronLeft size={16} />} onClick={() => go(i - 1)} disabled={i === 0}>Trước</Button>
         <span className="hidden text-caption text-text-muted md:inline">← → để chuyển bước</span>
         <Button variant={i === slides.length - 1 ? "secondary" : "primary"} onClick={() => go(i + 1)} disabled={i === slides.length - 1}>
           Tiếp <ChevronRight size={16} aria-hidden="true" />
         </Button>
-      </div>
+      </div>}
     </div>
   );
 }
