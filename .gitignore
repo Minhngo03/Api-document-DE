@@ -9,3 +9,4 @@ tools/dist/
 tools/data/source-sync/*.tmp
 
 .vercel
+.demo-store/

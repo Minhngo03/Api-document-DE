@@ -3,6 +3,11 @@
 @import "../../.frontend/tokens/generated/tailwind-v4.css";
 /* team-frontend: wired */
 
+.knowledge-composer {
+  field-sizing: content;
+  scrollbar-width: none;
+}
+
 :root { --ds-font-sans: var(--font-inter, "Inter"), "Be Vietnam Pro", system-ui, sans-serif; }
 
 

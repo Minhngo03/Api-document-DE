@@ -5,10 +5,11 @@
  * - Đang lọc (phiên bản, từ khoá, nguồn, đích trên header): chỉ hiện các demo đủ điều kiện.
  */
 import type { ReactNode } from "react";
+import type { Demo } from "@/lib/demos";
 import { DemoList } from "./DemoList";
 import { useDemoFilter } from "./DemoFilterProvider";
 
-export function DemoHome({ overview, intro }: { overview: ReactNode; intro: ReactNode }) {
+export function DemoHome({ overview, intro, demos }: { overview: ReactNode; intro: ReactNode; demos: Demo[] }) {
   const { filtered, f } = useDemoFilter();
   const active = filtered || !!f.version;
 
@@ -16,7 +17,7 @@ export function DemoHome({ overview, intro }: { overview: ReactNode; intro: Reac
     return (
       <section className="flex flex-col gap-3" aria-labelledby="results">
         <h2 id="results" className="text-h2">Kết quả lọc</h2>
-        <DemoList />
+        <DemoList demos={demos} />
       </section>
     );
   }
@@ -32,7 +33,7 @@ export function DemoHome({ overview, intro }: { overview: ReactNode; intro: Reac
       </section>
       <section className="flex flex-col gap-3" aria-labelledby="by-domain">
         <h2 id="by-domain" className="text-h2">Demo theo nghiệp vụ</h2>
-        <DemoList />
+        <DemoList demos={demos} />
       </section>
     </>
   );

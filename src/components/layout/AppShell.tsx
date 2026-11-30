@@ -32,6 +32,7 @@ export function AppShell({ brand, nav, headerCenter, headerRight, children }: Pr
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const [filter, setFilter] = useState("");
   const pathname = usePathname();
+  const demoHeader = pathname === "/demo" || pathname.startsWith("/demo/");
 
   // Lọc menu: mục cha khớp tên thì giữ cả nhóm; không thì chỉ giữ mục con khớp. Đang lọc thì mọi nhóm còn lại đều mở.
   const q = norm(filter.trim());
@@ -199,7 +200,7 @@ export function AppShell({ brand, nav, headerCenter, headerRight, children }: Pr
 
       {/* Header: chỉ ô tìm tổng */}
       <div className={["transition-all duration-base", collapsed ? "md:pl-sidebar-collapsed" : "md:pl-sidebar"].join(" ")}>
-      <header className="sticky top-0 z-header flex h-header items-center gap-4 border-b border-border bg-surface">
+      <header className={`sticky top-0 z-header flex gap-4 border-b border-border bg-surface ${demoHeader ? "items-start py-3" : "h-header items-center"}`}>
         <button
           aria-label="Mở menu"
           className="flex h-control-md w-control-md items-center justify-center rounded-md hover:bg-surface-hover md:hidden"

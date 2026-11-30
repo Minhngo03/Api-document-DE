@@ -7,6 +7,7 @@ import { AppShell, type NavGroup } from "@/components/layout/AppShell";
 import { EnvProvider } from "@/components/env/EnvProvider";
 import { SearchProvider } from "@/components/search/SearchProvider";
 import { HeaderCenter } from "@/components/search/HeaderCenter";
+import { KnowledgeAssistant } from "@/components/layout/KnowledgeAssistant";
 import { DemoFilterProvider } from "@/components/demo/DemoFilterProvider";
 import { getApps } from "@/lib/data";
 import { appHref } from "@/lib/format";
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
            </DemoFilterProvider>
           </SearchProvider>
         </EnvProvider>
+        <KnowledgeAssistant />
         <Toaster position="bottom-right" />
       </body>
     </html>

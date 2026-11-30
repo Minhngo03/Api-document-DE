@@ -6,21 +6,28 @@ import { DemoLink } from "@/components/demo/DemoLink";
 import { IntegrationPair } from "@/components/demo/IntegrationPair";
 import { NumberedTiles } from "@/components/demo/NumberedTiles";
 import { SlideGuide } from "@/components/demo/SlideGuide";
-import { DEMOS, demoHref, getDemo } from "@/lib/demos";
+import { demoHref, getDemo } from "@/lib/demos";
+import { readEntry } from "@/lib/demo-store";
 
-export const dynamicParams = false;
-export const generateStaticParams = () => DEMOS.map((d) => ({ slug: d.slug }));
+export const dynamic = "force-dynamic";
+
+async function findDemo(slug: string) {
+  const legacy = getDemo(slug);
+  if (legacy) return legacy;
+  const entry = await readEntry(slug);
+  return entry?.published ? entry.demo : null;
+}
 
 type P = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
-  const d = getDemo((await params).slug);
+  const d = await findDemo((await params).slug);
   return { title: d ? `${d.title} · Demo` : "Không tìm thấy" };
 }
 
 /** Trang một demo: 1. Giải pháp (luồng + lợi ích) → 2. Slide hướng dẫn thao tác. */
 export default async function DemoDetailPage({ params }: P) {
-  const d = getDemo((await params).slug);
+  const d = await findDemo((await params).slug);
   if (!d) notFound();
 
   return (

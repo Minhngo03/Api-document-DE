@@ -2,19 +2,29 @@
 
 Cổng tra cứu tài liệu API nội bộ (Base 1.0 và Base 3.0): tìm nhanh endpoint, xem tham số, request body, cURL và response mẫu.
 
-Next.js (App Router) + Tailwind theo design system của team (`.frontend/`). **Xuất tĩnh, không backend, không database** — toàn bộ dữ liệu nằm trong repo (`data/`).
+Next.js (App Router) + Tailwind theo design system của team (`.frontend/`). Dữ liệu tài liệu API nằm trong repo (`data/`). Luồng gửi và duyệt demo chạy trên máy chủ Next.js.
 
 ## Chạy
 
 ```powershell
 npm install
 npm run dev        # http://localhost:3000
-npm run build      # xuất tĩnh ra thư mục out/
-npm start          # xem bản đã build (npx serve out)
+npm run build
+npm start          # chạy bản đã build bằng Next.js
 npm run check:design   # kiểm tra tuân thủ design system (phải "Không có vi phạm")
 ```
 
-Deploy: bất kỳ host tĩnh nào. Vercel dùng sẵn `vercel.json` (`outputDirectory: out`).
+## Trợ lý API trên máy local
+
+Chạy website trên loopback và đặt `DEMO_LOCAL_CLAUDE=1` trong `.env.local` để Trợ lý API dùng phiên Claude Code của người đang chạy website. Nếu máy không tự tìm thấy CLI, đặt `DEMO_CLAUDE_CLI` thành đường dẫn tới chương trình Claude Code. Đăng nhập bằng `claude auth login`. Khi Claude chưa sẵn sàng, trợ lý vẫn hiển thị các tài liệu tra được. Tùy chọn này dành cho bản local cá nhân.
+
+## Đăng demo với Claude Desktop
+
+1. Chạy Next.js trên loopback. Đặt `DEMO_LOCAL_CONNECTION=1`, `DEMO_LOCAL_PUBLISHER_NAME` và mật khẩu ngẫu nhiên `DEMO_LOCAL_PUBLISHER_PASSWORD` trong `.env.local`.
+2. Thêm mục trong `tools/claude-desktop.demo.example.json` vào cấu hình MCP của Claude Desktop, chỉnh đường dẫn cho đúng máy rồi khởi động lại Claude. Connector mặc định gọi localhost cổng 3033.
+3. Đăng nhập tại `/demo/gui/` để cấp quyền cho connector trên máy này. Trong Claude, gửi “Đăng demo này: …” và link HTTPS trực tiếp tới MP4. Claude gọi công cụ `publish_integration_demo`, nhận lại link đã xuất bản. Quyền hỏi trước khi gọi do Claude quản lý.
+
+Demo mới lưu tên người đăng và nội dung trong `.demo-store/` (có thể đặt kho dữ liệu demo bằng `DEMO_STORE_DIR`). Route quản trị cũ chỉ dành cho các bản chờ đã tồn tại. Đây là kết nối một tài khoản trên máy local. Bản dùng chung cần connector HTTPS với xác thực riêng cho từng người và kho lưu lâu dài. Video đính kèm cần được tải lên kho video trước để có link MP4.
 
 ## Cấu trúc
 

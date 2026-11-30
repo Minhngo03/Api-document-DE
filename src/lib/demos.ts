@@ -54,6 +54,87 @@ const DOCS = "**UNC, báo giá, hợp đồng, hoá đơn** trong **quy trình t
 
 export const DEMOS: Demo[] = [
   {
+    slug: "chon-mat-hang-table-workflow",
+    title: "Chọn mặt hàng và tự động tính toán trong đơn hàng",
+    accent: "qua tích hợp Base Table và Base Workflow",
+    summary: "Người dùng chọn mã hàng và nhập số lượng trên Base Workflow. Hệ thống lấy dữ liệu mặt hàng từ Base Table để điền và tính toán ngay trong bảng tùy chỉnh của đơn hàng.",
+    domain: "sales",
+    source: { name: "Workflow", base: "1.0" },
+    targets: [{ name: "Table", base: "1.0" }],
+    tags: ["Đơn hàng", "Danh mục mặt hàng", "Tự động tính toán"],
+    steps: [
+      { title: "Tạo đơn hàng", text: "Người dùng tạo đơn hàng trong quy trình trên Base Workflow." },
+      { title: "Chọn mặt hàng và nhập số lượng", text: "Trong bảng tùy chỉnh của đơn hàng, người dùng chọn mặt hàng hoặc mã hàng rồi điền số lượng cho từng dòng." },
+      { title: "Tự điền và tính toán", text: "Đoạn mã tra cứu dữ liệu mặt hàng trên Base Table, tự điền thông tin liên quan và ghi kết quả tính toán vào bảng tùy chỉnh." },
+    ],
+    benefitsTitle: "Vai trò và lợi ích của giải pháp",
+    benefitsSummary: "Base Table cung cấp dữ liệu mặt hàng, còn Base Workflow là nơi người dùng lập đơn và xem kết quả tính toán.",
+    benefits: [
+      { title: "Dùng chung danh mục mặt hàng", text: "Thông tin trên các dòng đơn hàng được tra cứu theo mã hàng từ Base Table, giúp thống nhất dữ liệu giữa các đơn." },
+      { title: "Giảm thao tác nhập liệu", text: "Người lập đơn chọn mặt hàng và nhập số lượng. Hệ thống điền các thông tin còn lại từ danh mục." },
+      { title: "Tính toán ngay trên đơn hàng", text: "Kết quả được ghi vào bảng tùy chỉnh, giúp người lập đơn kiểm tra ngay và giảm lỗi tính tay." },
+    ],
+    slides: [
+      { title: "Tích hợp Base Table và Base Workflow", desc: "Video đầy đủ về thao tác tạo đơn, chọn mặt hàng và kiểm tra dữ liệu được tự động điền và tính toán.", video: "/demo/chon-mat-hang-table-workflow/huong-dan.mp4", notes: [] },
+    ],
+  },
+  {
+    slug: "kiem-tra-ngan-sach-service-table",
+    title: "Kiểm tra ngân sách đề xuất chi phí",
+    accent: "qua tích hợp Base Service và Base Table",
+    summary: "Tự động đọc danh mục chi phí trên phiếu, gom theo mã và tên chi phí, đánh giá ngân sách và cập nhật lũy kế khi phiếu chuyển bước hoặc bị từ chối.",
+    domain: "finance",
+    source: { name: "Service", base: "1.0" },
+    targets: [{ name: "Table", base: "1.0" }],
+    tags: ["Ngân sách", "Đề xuất chi phí", "Duyệt phiếu"],
+    steps: [
+      { title: "Tạo phiếu đề xuất", text: "Người dùng tạo phiếu và điền các dòng chi phí vào trường tùy chỉnh **02. Danh mục chi phí đề xuất**." },
+      { title: "Hoàn thành bước Tạo đề xuất", text: "Người dùng hoàn thành bước **Tạo đề xuất** để hệ thống đọc các dòng trong bảng chi phí tùy chỉnh và bắt đầu kiểm tra." },
+      { title: "Gom chi phí và đánh giá ngân sách", text: "Bảng tổng hợp gom theo **mã chi phí + tên chi phí**, tính tổng tiền đề xuất trong tháng theo thời điểm tạo phiếu và trả về **Vượt ngân sách** hoặc **Trong ngân sách**." },
+      { title: "Điều hướng phiếu theo kết quả", text: "Phiếu **Vượt ngân sách** quay về bước **Tạo đề xuất** để điều chỉnh. Phiếu **Trong ngân sách** chuyển đến bước **Kiểm tra**." },
+      { title: "Chuyển duyệt và cập nhật lũy kế", text: "Tại bước **Kiểm tra**, hệ thống tự chuyển phiếu đến bước duyệt tiếp theo. Base Table cập nhật giá trị ở cột **TĂNG** và trừ ngân sách theo lũy kế cho tháng hiện tại và các tháng sau, theo **mã chi phí + tên chi phí + phòng ban**." },
+      { title: "Hoàn trả ngân sách khi từ chối", text: "Khi người duyệt từ chối, đề xuất bị hủy. Hệ thống hoàn trả phần ngân sách đã giảm theo từng mã chi phí, tên chi phí và phòng ban, đồng thời ghi vào cột **TĂNG** trên Base Table để cân bằng lại." },
+    ],
+    benefitsTitle: "Vai trò và lợi ích của giải pháp",
+    benefitsSummary: "Base Service quản lý luồng phiếu, còn Base Table tổng hợp chi phí và theo dõi ngân sách lũy kế theo phòng ban.",
+    benefits: [
+      { title: "Giảm tổng hợp thủ công", text: "Hệ thống đọc trực tiếp các dòng chi phí trên phiếu và gom theo mã, tên chi phí để so với ngân sách tháng." },
+      { title: "Phát hiện vượt ngân sách trước khi duyệt", text: "Phiếu vượt ngân sách tự quay về người lập để điều chỉnh. Phiếu trong ngân sách tiếp tục sang bước kiểm tra." },
+      { title: "Theo dõi số dư theo phòng ban", text: "Số dư lũy kế được điều chỉnh theo từng khoản mục cho tháng hiện tại và các tháng sau khi phiếu đi tiếp." },
+      { title: "Hoàn trả ngân sách khi hủy phiếu", text: "Khi phiếu bị từ chối, khoản đã trừ được hoàn lại đúng mã chi phí, tên chi phí và phòng ban." },
+    ],
+    slides: [
+      { title: "Tích hợp Base Service với Base Table", desc: "Video đầy đủ về quy trình kiểm tra và cập nhật ngân sách đề xuất chi phí.", video: "/demo/kiem-tra-ngan-sach-service-table/huong-dan.mp4", notes: [] },
+    ],
+  },
+  {
+    slug: "cham-diem-nhan-su-crm",
+    title: "Quản lý chấm điểm nhân sự",
+    accent: "và cập nhật hệ số lead trên CRM",
+    summary: "Quản lý chấm điểm theo tuần trên Google Sheets, sau đó cập nhật trọng số và nhóm nhận lead của nhân sự trên CRM.",
+    domain: "sales",
+    source: { name: "Google Sheets" },
+    targets: [{ name: "CRM", base: "1.0" }],
+    tags: ["Chấm điểm nhân sự", "Hệ số lead", "Phân nhóm nhận lead"],
+    steps: [
+      { title: "Cập nhật danh sách theo tuần", text: "Quản lý cập nhật danh sách nhân sự được chấm điểm trong tuần trên Google Sheets." },
+      { title: "Cập nhật công thức tính điểm", text: "Quản lý cập nhật công thức mới trên Google Sheets để tính điểm và trọng số." },
+      { title: "Cập nhật hệ số lead", text: "Khi đã có điểm và trọng số, quản lý bấm nút cập nhật hệ số lead trên Google Sheets." },
+      { title: "Phân nhóm trên CRM", text: "CRM cập nhật trọng số của nhân sự được chấm điểm và xếp họ vào các nhóm nhận lead theo quy tắc đã định nghĩa trên CRM." },
+    ],
+    benefitsTitle: "Vai trò và lợi ích của giải pháp",
+    benefitsSummary: "Quản lý chủ động chấm điểm trên Google Sheets và dùng kết quả để cập nhật cách phân lead trên CRM.",
+    benefits: [
+      { title: "Quản lý chủ động chốt danh sách", text: "Quản lý xác định nhân sự được chấm điểm theo từng tuần và chọn thời điểm cập nhật kết quả lên CRM." },
+      { title: "Google Sheets tính điểm và trọng số", text: "Quản lý có thể điều chỉnh công thức trên bảng tính khi tiêu chí đánh giá thay đổi." },
+      { title: "Giảm nhập lại hệ số lead", text: "Nút cập nhật chuyển trọng số đã tính sang CRM, giúp giảm thao tác nhập tay cho từng nhân sự." },
+      { title: "CRM phân nhóm theo quy tắc", text: "CRM dùng trọng số mới và quy tắc đã định nghĩa để xếp nhân sự vào nhóm nhận lead tương ứng." },
+    ],
+    slides: [
+      { title: "Tích hợp Google Sheets với CRM", desc: "Video hướng dẫn toàn bộ quy trình chấm điểm và cập nhật hệ số lead.", video: "/demo/cham-diem-nhan-su-crm/huong-dan.mp4", notes: [] },
+    ],
+  },
+  {
     slug: "unc",
     title: "Luồng tách phiếu UNC",
     accent: "và tải bộ hồ sơ chứng từ trên nhiều phiếu",
@@ -539,14 +620,15 @@ const inVersion = (d: Demo, v: VersionFilter) => { if (!v) return true; const b 
 /** App khớp lựa chọn trong dropdown: cùng tên, và nếu là app Base thì cùng phiên bản (khi đã chọn phiên bản). */
 const sameApp = (a: DemoApp, name: string, v: VersionFilter) => a.name === name && (!a.base || !v || a.base === v);
 
-export type DemoFilter = { version: VersionFilter; source: string; target: string };
-export const EMPTY_FILTER: DemoFilter = { version: "", source: "", target: "" };
+export type DemoFilter = { version: VersionFilter; source: string; target: string; domain: DemoDomain | "" };
+export const EMPTY_FILTER: DemoFilter = { version: "", source: "", target: "", domain: "" };
 
 /** Tìm demo: đúng phiên bản, phần mềm nguồn / app đích đã chọn và khớp mọi từ khoá (không dấu); ưu tiên khớp ở tiêu đề. */
 export function searchDemos(q: string, f: DemoFilter = EMPTY_FILTER, list: Demo[] = DEMOS): Demo[] {
   const toks = tokensOf(q);
   const picked = list.filter((d) =>
     inVersion(d, f.version) &&
+    (!f.domain || d.domain === f.domain) &&
     (!f.source || sameApp(d.source, f.source, f.version)) &&
     (!f.target || d.targets.some((t) => sameApp(t, f.target, f.version))));
   if (!toks.length) return picked;

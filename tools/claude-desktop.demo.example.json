@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "data-service-demo": {
+      "command": "node",
+      "args": [
+        "D:/Workapp/Api-document-DE/tools/claude-demo-mcp.mjs"
+      ]
+    }
+  }
+}

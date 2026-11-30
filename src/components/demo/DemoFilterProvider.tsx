@@ -6,7 +6,7 @@
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { EMPTY_FILTER, externalApps, miniApps, type DemoFilter, type VersionFilter } from "@/lib/demos";
+import { DEMO_DOMAINS, EMPTY_FILTER, externalApps, miniApps, type DemoFilter, type VersionFilter } from "@/lib/demos";
 import type { Version } from "@/lib/schema";
 
 export type BaseApp = { name: string; version: Version };
@@ -15,6 +15,7 @@ type Ctx = State & {
   setQ: (q: string) => void;
   setSource: (s: string) => void;
   setTarget: (t: string) => void;
+  setDomain: (domain: DemoFilter["domain"]) => void;
   /** Bấm lại phiên bản đang chọn thì bỏ chọn (về mọi phiên bản). */
   setVersion: (v: Version) => void;
   reset: () => void;
@@ -39,12 +40,15 @@ const toQuery = ({ q, f }: State) => {
   if (q) p.set("q", q);
   if (f.source) p.set("source", f.source);
   if (f.target) p.set("target", f.target);
+  if (f.domain) p.set("domain", f.domain);
   const s = p.toString();
   return s ? `?${s}` : "";
 };
 const fromUrl = (): State => {
   const p = new URLSearchParams(window.location.search);
-  return { q: p.get("q") ?? "", f: { version: p.get("v") === "1.0" || p.get("v") === "3.0" ? (p.get("v") as Version) : "", source: p.get("source") ?? "", target: p.get("target") ?? "" } };
+  const version = p.get("v");
+  const domain = DEMO_DOMAINS.find((item) => item.key === p.get("domain"))?.key ?? "";
+  return { q: p.get("q") ?? "", f: { version: version === "1.0" || version === "3.0" ? version : "", source: p.get("source") ?? "", target: p.get("target") ?? "", domain } };
 };
 
 export function DemoFilterProvider({ baseApps, children }: { baseApps: BaseApp[]; children: ReactNode }) {
@@ -84,15 +88,16 @@ export function DemoFilterProvider({ baseApps, children }: { baseApps: BaseApp[]
       setQ: (q) => update((s) => ({ ...s, q })),
       setSource: (source) => update((s) => ({ ...s, f: { ...s.f, source } })),
       setTarget: (target) => update((s) => ({ ...s, f: { ...s.f, target } })),
+      setDomain: (domain) => update((s) => ({ ...s, f: { ...s.f, domain } })),
       // Đổi phiên bản: giữ lựa chọn nếu vẫn có ở phiên bản mới (hoặc là hệ thống ngoài), không thì bỏ.
       setVersion: (picked) => update((s) => {
         const version: VersionFilter = s.f.version === picked ? "" : picked;
         const ok = (n: string) => !n || externals.includes(n) || miniapps.includes(n) || basesOf(version).includes(n);
-        return { ...s, f: { version, source: ok(s.f.source) ? s.f.source : "", target: ok(s.f.target) ? s.f.target : "" } };
+        return { ...s, f: { ...s.f, version, source: ok(s.f.source) ? s.f.source : "", target: ok(s.f.target) ? s.f.target : "" } };
       }),
       // Bỏ lọc: bỏ hết, kể cả phiên bản, để trang trở về Tổng quan.
       reset: () => update(() => ({ q: "", f: EMPTY_FILTER })),
-      filtered: !!(q || f.source || f.target),
+      filtered: !!(q || f.source || f.target || f.domain),
       bases: basesOf(f.version),
       externals,
       miniapps,

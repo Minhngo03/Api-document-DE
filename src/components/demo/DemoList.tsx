@@ -3,17 +3,17 @@
 import { useMemo } from "react";
 import { X } from "lucide-react";
 import { Badge, Button, EmptyState } from "@/components/ui";
-import { groupByDomain, searchDemos } from "@/lib/demos";
+import { DEMO_DOMAINS, groupByDomain, searchDemos, type Demo } from "@/lib/demos";
 import { versionLabel } from "@/lib/format";
 import { DemoCard } from "./DemoCard";
 import { useDemoFilter } from "./DemoFilterProvider";
 
-export function DemoList() {
+export function DemoList({ demos }: { demos: Demo[] }) {
   const { q, f, filtered, reset } = useDemoFilter();
-  const rows = useMemo(() => searchDemos(q, f), [q, f]);
+  const rows = useMemo(() => searchDemos(q, f, demos), [q, f, demos]);
   const groups = useMemo(() => groupByDomain(rows), [rows]);
 
-  const active = [f.source && `nguồn: ${f.source}`, f.target && `tích hợp với: ${f.target}`, q && `từ khoá: “${q}”`].filter(Boolean).join(" · ");
+  const active = [DEMO_DOMAINS.find((domain) => domain.key === f.domain)?.label, f.source && `nguồn: ${f.source}`, f.target && `tích hợp với: ${f.target}`, q && `từ khoá: “${q}”`].filter(Boolean).join(" · ");
 
   return (
     <div className="flex flex-col gap-6">

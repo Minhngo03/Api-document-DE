@@ -7,7 +7,7 @@ import { IntegrationPair } from "./IntegrationPair";
 /** Thẻ một demo trong danh sách /demo/. Cả thẻ bấm được. */
 export function DemoCard({ demo }: { demo: Demo }) {
   return (
-    <article className="relative flex flex-col gap-3 rounded-lg border border-border bg-surface p-6 hover:border-primary hover:shadow-sm">
+    <article className="relative flex flex-col gap-3 rounded-lg border border-border bg-surface p-6 hover:border-primary hover:shadow-sm lg:row-span-4 lg:grid lg:grid-rows-subgrid">
       <div className="flex items-start gap-3">
         <span aria-hidden="true" className="flex size-control-lg shrink-0 items-center justify-center rounded-md bg-primary-subtle text-primary">
           <PlayCircle size={20} />
@@ -21,8 +21,10 @@ export function DemoCard({ demo }: { demo: Demo }) {
           <p className="text-body text-text-secondary">{demo.summary}</p>
         </div>
       </div>
-      <IntegrationPair demo={demo} />
-      <div className="flex flex-wrap items-center gap-2">
+      <div>
+        <IntegrationPair demo={demo} />
+      </div>
+      <div className="flex flex-wrap content-start items-center gap-2">
         {demo.tags.map((t) => <Badge key={t} tone="neutral" dot={false}>{t}</Badge>)}
       </div>
       <div className="flex items-center justify-between gap-3 border-t border-border pt-3 text-caption text-text-muted">
