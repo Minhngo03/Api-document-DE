@@ -23,7 +23,6 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "tailwindcss": "^4.3.5",
-    "team-frontend-kit": "github:HienCao-Base/DE-design-system",
     "typescript": "^7.0.2"
   }
 }

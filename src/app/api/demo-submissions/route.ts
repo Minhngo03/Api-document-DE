@@ -26,6 +26,7 @@ export async function PATCH(request: Request) {
 }
 
 export async function POST(request: Request) {
+  if (process.env.VERCEL === "1") return fail("Bản online chưa kết nối kho lưu demo mới.", 503);
   const authorization = request.headers.get("authorization");
   const publisher = await localPublisher(authorization?.replace(/^Bearer /, ""));
   if ((authorization || request.headers.get("x-demo-publish") === "1") && !publisher) {

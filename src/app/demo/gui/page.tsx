@@ -5,7 +5,9 @@ export default function SubmitDemoPage() {
   return (
     <>
       <PageHeader title="Đăng demo" breadcrumbs={[{ label: "Demo tích hợp", href: "/demo/" }, { label: "Đăng demo" }]} />
-      <DemoSubmission useClaude={process.env.DEMO_LOCAL_CLAUDE === "1"} />
+      {process.env.VERCEL === "1"
+        ? <p className="text-body text-text-secondary">Bản online chưa kết nối kho lưu demo mới.</p>
+        : <DemoSubmission useClaude={process.env.DEMO_LOCAL_CLAUDE === "1"} />}
     </>
   );
 }
