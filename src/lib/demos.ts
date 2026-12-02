@@ -103,7 +103,11 @@ export const DEMOS: Demo[] = [
       { title: "Công bố tập trung", text: "Nhà cung cấp có một nơi để tra cứu thông tin gói thầu." },
       { title: "Thống nhất quy trình", text: "Đăng ký, tiếp nhận và kiểm tra hồ sơ theo quy trình trên cổng." },
     ],
-    slides: [],
+    slides: [
+      { title: "Tra cứu và lọc gói thầu", desc: "Mở danh sách gói thầu công khai và lọc theo lĩnh vực.", video: "/demo/cong-dau-thau/tra-cuu-goi-thau.mp4", notes: ["Mở mục **Gói thầu** từ trang chủ.", "Chọn một lĩnh vực để thu hẹp danh sách."] },
+      { title: "Mở biểu mẫu đăng ký nhà thầu", desc: "Xem nơi nhà cung cấp bắt đầu đăng ký và các thông tin cần chuẩn bị.", video: "/demo/cong-dau-thau/dang-ky-nha-thau.mp4", notes: ["Chọn **Đăng ký nhà thầu**.", "Kiểm tra biểu mẫu trước khi gửi thông tin thực tế."] },
+    ],
+    slideHint: "Khung đỏ đánh dấu vùng cần chú ý. Video minh họa và không gửi hồ sơ.",
     link: "https://anova-procurement.vercel.app/",
   },
   {
@@ -126,7 +130,11 @@ export const DEMOS: Demo[] = [
       { title: "Theo dõi đến từng mặt hàng", text: "Xem trạng thái phiếu và tiến độ từng dòng sản phẩm." },
       { title: "Đối chiếu dữ liệu sản lượng", text: "Theo dõi giao dịch cân, phần sản lượng được phân bổ và các lỗi QC." },
     ],
-    slides: [],
+    slides: [
+      { title: "Xem phiếu sản xuất và sản lượng", desc: "Mở danh sách phiếu rồi xem các mặt hàng của một phiếu.", video: "/demo/quan-ly-san-xuat/xem-phieu-san-xuat.mp4", notes: ["Xem trạng thái phiếu trong danh sách.", "Mở chi tiết để đối chiếu sản lượng theo từng mặt hàng."] },
+      { title: "Đối chiếu dữ liệu cân và công lao động", desc: "Xem các giao dịch cân trước khi chuyển sang màn kiểm tra công và sản lượng.", video: "/demo/quan-ly-san-xuat/doi-soat-cong.mp4", notes: ["Mở **Nguồn dữ liệu cân** để xem dữ liệu phân bổ.", "Mở **Công người lao động** để đối chiếu công và sản lượng."] },
+    ],
+    slideHint: "Khung đỏ đánh dấu màn hình và thao tác cần chú ý.",
     link: "https://long-uyen-mocha.vercel.app/",
   },
   {
