@@ -20,6 +20,9 @@ export const DEMO_DOMAINS = [
   { key: "sales", label: "Bán hàng & CRM", desc: "Khách hàng, cơ hội, đơn hàng, kênh bán." },
   { key: "qa", label: "Kiểm tra chất lượng", desc: "Ghi nhận lỗi, giải trình, đánh giá và chốt xử lý vi phạm." },
   { key: "ops", label: "Quản lý tồn kho", desc: "Vật tư, định mức, xuất nhập kho, điều phối giữa các chi nhánh." },
+  { key: "backup", label: "Sao lưu & lưu trữ", desc: "Sao lưu, tra cứu phiên bản và đồng bộ tài liệu." },
+  { key: "procurement", label: "Mua sắm & đấu thầu", desc: "Công bố gói thầu và tiếp nhận hồ sơ nhà cung cấp." },
+  { key: "production", label: "Quản lý sản xuất", desc: "Kế hoạch, phiếu sản xuất, sản lượng và công lao động." },
 ] as const;
 export type DemoDomain = (typeof DEMO_DOMAINS)[number]["key"];
 
@@ -53,6 +56,79 @@ export type Demo = {
 const DOCS = "**UNC, báo giá, hợp đồng, hoá đơn** trong **quy trình thanh toán**";
 
 export const DEMOS: Demo[] = [
+  {
+    slug: "sao-luu-du-lieu-base",
+    title: "Sao lưu và tra cứu hồ sơ Base",
+    accent: "kèm đồng bộ tài liệu lên đám mây",
+    summary: "Tra cứu job và request theo quy trình, xem lại các phiên bản đã sao lưu và đồng bộ tài liệu lên OneDrive.",
+    domain: "backup",
+    source: { name: "Base" },
+    targets: [{ name: "OneDrive" }],
+    tags: ["Sao lưu", "Tra cứu hồ sơ", "OneDrive"],
+    steps: [
+      { title: "Sao lưu theo phiên bản", text: "Lưu hồ sơ theo từng đợt để có thể tìm và đối chiếu dữ liệu theo ngày hoặc giai đoạn." },
+      { title: "Tra cứu hồ sơ theo quy trình", text: "Mở một phiếu để xem trường tùy chỉnh, bảng, tài liệu, bình luận và lịch sử xử lý." },
+      { title: "Đồng bộ tài liệu", text: "Đăng nhập Microsoft, chọn thư mục đích và phạm vi chia sẻ trước khi đồng bộ lên OneDrive." },
+    ],
+    benefitsTitle: "Vai trò và lợi ích của giải pháp",
+    benefitsSummary: "Kho sao lưu giúp tra cứu hồ sơ, còn OneDrive lưu tài liệu đã đồng bộ theo quyền chia sẻ đã chọn.",
+    benefits: [
+      { title: "Tra cứu tập trung", text: "Xem dữ liệu và tài liệu của một phiếu trên cùng một trang." },
+      { title: "Theo dõi phiên bản", text: "Mở bản sao lưu tại một thời điểm để đối chiếu khi cần." },
+      { title: "Kiểm soát chia sẻ", text: "Chọn phạm vi chia sẻ và quyền xem hoặc sửa khi đồng bộ." },
+    ],
+    slides: [
+      { title: "Tra cứu hồ sơ và phiên bản", desc: "Mở một quy trình, xem chi tiết phiếu và chuyển giữa các bản sao lưu.", video: "/demo/sao-luu-du-lieu-base/tra-cuu.mp4", notes: [] },
+      { title: "Kết nối và đồng bộ OneDrive", desc: "Chọn kho tài liệu, thư mục đích và quyền chia sẻ trước khi đồng bộ.", video: "/demo/sao-luu-du-lieu-base/dong-bo.mp4", notes: [] },
+    ],
+    link: "https://demo-backup-du-lieu-base.vercel.app/",
+  },
+  {
+    slug: "cong-dau-thau",
+    title: "Cổng thông tin đấu thầu",
+    accent: "",
+    summary: "Web app công bố các gói thầu và hỗ trợ nhà cung cấp gửi hồ sơ qua một quy trình thống nhất.",
+    domain: "procurement",
+    source: { name: "Cổng đấu thầu", miniapp: true },
+    targets: [],
+    tags: ["Đấu thầu", "Mua sắm", "Nhà cung cấp"],
+    steps: [
+      { title: "Tra cứu gói thầu", text: "Nhà cung cấp xem danh sách và thông tin các gói thầu đang tiếp nhận hồ sơ." },
+      { title: "Đăng ký và nộp hồ sơ", text: "Nhà cung cấp đăng ký tài khoản và gửi hồ sơ theo quy trình trên cổng." },
+      { title: "Rà soát và theo dõi", text: "Bộ phận phụ trách kiểm tra hồ sơ và theo dõi hoạt động đấu thầu trên giao diện quản trị." },
+    ],
+    benefitsTitle: "Vai trò và lợi ích của giải pháp",
+    benefitsSummary: "Thông tin gói thầu và hồ sơ nhà cung cấp được quản lý trên cùng một cổng.",
+    benefits: [
+      { title: "Công bố tập trung", text: "Nhà cung cấp có một nơi để tra cứu thông tin gói thầu." },
+      { title: "Thống nhất quy trình", text: "Đăng ký, tiếp nhận và kiểm tra hồ sơ theo quy trình trên cổng." },
+    ],
+    slides: [],
+    link: "https://anova-procurement.vercel.app/",
+  },
+  {
+    slug: "quan-ly-san-xuat",
+    title: "Quản lý phiếu sản xuất và công lao động",
+    accent: "",
+    summary: "Web app theo dõi kế hoạch, phiếu sản xuất thực tế, sản lượng và công của từng người lao động.",
+    domain: "production",
+    source: { name: "Quản lý sản xuất", miniapp: true },
+    targets: [],
+    tags: ["Sản xuất", "Sản lượng", "Công lao động"],
+    steps: [
+      { title: "Lập kế hoạch và giao phiếu", text: "Tách kế hoạch tổng thành các phiếu sản xuất theo nhóm thực hiện." },
+      { title: "Ghi nhận thực tế", text: "Theo dõi sản lượng theo mặt hàng, dữ liệu cân, lượt tham gia và lỗi QC." },
+      { title: "Xác nhận công và sản lượng", text: "Người lao động kiểm tra công và sản lượng được phân bổ theo ngày." },
+    ],
+    benefitsTitle: "Vai trò và lợi ích của giải pháp",
+    benefitsSummary: "Các nhóm theo dõi tiến độ sản xuất và đối chiếu số liệu thực tế theo từng phiếu.",
+    benefits: [
+      { title: "Theo dõi đến từng mặt hàng", text: "Xem trạng thái phiếu và tiến độ từng dòng sản phẩm." },
+      { title: "Đối chiếu dữ liệu sản lượng", text: "Theo dõi giao dịch cân, phần sản lượng được phân bổ và các lỗi QC." },
+    ],
+    slides: [],
+    link: "https://long-uyen-mocha.vercel.app/",
+  },
   {
     slug: "chon-mat-hang-table-workflow",
     title: "Chọn mặt hàng và tự động tính toán trong đơn hàng",

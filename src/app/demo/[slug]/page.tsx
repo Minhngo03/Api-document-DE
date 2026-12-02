@@ -58,7 +58,7 @@ export default async function DemoDetailPage({ params }: P) {
         <NumberedTiles items={d.benefits} />
       </section>
 
-      <section className="flex flex-col gap-4" aria-labelledby="guide">
+      {d.slides.length > 0 && <section className="flex flex-col gap-4" aria-labelledby="guide">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="flex flex-col gap-1">
             <span className="text-caption font-semibold uppercase text-primary">02 · Slide hướng dẫn</span>
@@ -66,7 +66,7 @@ export default async function DemoDetailPage({ params }: P) {
           </div>
         </div>
         <SlideGuide slides={d.slides} hint={d.slideHint} />
-      </section>
+      </section>}
 
       {d.link && (
         <section className="flex flex-col gap-3 border-t border-border pt-6" aria-labelledby="demo-link">

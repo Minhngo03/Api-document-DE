@@ -29,7 +29,7 @@ export function DemoCard({ demo }: { demo: Demo }) {
       </div>
       <div className="flex items-center justify-between gap-3 border-t border-border pt-3 text-caption text-text-muted">
         <span className="min-w-0 truncate">
-          {demo.steps.length} bước giải pháp · {demo.slides.length} slide hướng dẫn
+          {demo.steps.length} bước giải pháp{demo.slides.length > 0 && ` · ${demo.slides.length} slide hướng dẫn`}
           {demo.link && <> · <span className="font-mono">{demo.link.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span></>}
         </span>
         <span className="inline-flex items-center gap-1 font-medium text-primary">Xem demo <ArrowRight size={16} aria-hidden="true" /></span>
