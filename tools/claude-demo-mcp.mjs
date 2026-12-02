@@ -24,7 +24,7 @@ const tool = {
     properties: {
       title: text,
       summary: text,
-      domain: { type: "string", enum: ["finance", "hr", "sales", "qa", "ops"] },
+      domain: { type: "string", enum: ["finance", "hr", "sales", "qa", "ops", "backup"] },
       source: text,
       target: text,
       version: { type: "string", enum: ["1.0", "3.0"] },
