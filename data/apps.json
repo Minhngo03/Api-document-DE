@@ -231,6 +231,21 @@
    }
   },
   {
+   "version": "3.0",
+   "slug": "hris",
+   "name": "HRIS",
+   "description": "API tích hợp HRIS v1 · danh bạ, hợp đồng, nghỉ việc, nghỉ phép, chính sách, tạo/sửa hồ sơ.",
+   "source": "HRIS.docx (API tích hợp HRIS phiên bản 1, cập nhật 25/11/2026)",
+   "count": 16,
+   "guides": 3,
+   "groups": 9,
+   "kinds": {
+    "read": 14,
+    "create": 1,
+    "update": 1
+   }
+  },
+  {
    "version": "1.0",
    "slug": "hrm",
    "name": "HRM",

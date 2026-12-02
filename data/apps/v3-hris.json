@@ -1,0 +1,1249 @@
+{
+ "version": "3.0",
+ "slug": "hris",
+ "name": "HRIS",
+ "description": "API tích hợp HRIS v1 · danh bạ, hợp đồng, nghỉ việc, nghỉ phép, chính sách, tạo/sửa hồ sơ.",
+ "source": "HRIS.docx (API tích hợp HRIS phiên bản 1, cập nhật 25/11/2026)",
+ "guide": "Base URL: https://apis.rework.dev/hris/v1 (URL cổng Rework được cấp cho môi trường tích hợp; local: http://localhost:4814/extapi/v1).\nXác thực: header X-API-TOKEN (thêm X-API-PASSWORD nếu khóa có mật khẩu). POST JSON có thể gửi access_token/password trong body; header được ưu tiên.\nScope: hris:read cho các endpoint đọc, hris:write cho /employee/create và /employee/edit. Khóa gắn với một ứng dụng và một công ty; dữ liệu áp dụng quyền của người tạo khóa.\nEndpoint đọc nhận GET (query) hoặc POST (JSON); trùng trường thì body được ưu tiên. Hai endpoint ghi nhận JSON body.\nThành công: status 1. Lỗi: status 0 + error. Phân trang: page từ 0, per_page 1–100 (mặc định 20, /contract/list 50), tăng page khi has_more.\nHạn mức mặc định: 200 yêu cầu / 10 phút mỗi khóa, 1.000 yêu cầu / giờ mỗi công ty; 429 kèm Retry-After.",
+ "apis": [
+  {
+   "headers": [],
+   "query": [],
+   "params": [],
+   "bodyMode": "none",
+   "body": [],
+   "raw": "",
+   "responses": [],
+   "notes": [],
+   "steps": [],
+   "id": "hris-1",
+   "type": "guide",
+   "name": "Địa chỉ gọi API và xác thực",
+   "group": [
+    "0. Bắt đầu"
+   ],
+   "method": "",
+   "url": "",
+   "kind": "other",
+   "summary": "Base URL, cách gửi token, phạm vi dữ liệu của khóa API HRIS.",
+   "html": "<h3>Địa chỉ gọi API</h3><table><thead><tr><th>Môi trường</th><th>Base URL</th></tr></thead><tbody><tr><td><code>Qua cổng API</code></td><td>https://apis.rework.dev/hris/v1 — địa chỉ theo cấu hình cổng Rework. Dùng URL cổng được cấp cho môi trường tích hợp của bạn.</td></tr><tr><td><code>Backend local</code></td><td>http://localhost:4814/extapi/v1 — khi chạy HRIS trực tiếp để phát triển.</td></tr></tbody></table><p>Các đường dẫn trong tài liệu được nối vào base URL, ví dụ /employee/list. Lấy token gắn với ứng dụng HRIS và đúng công ty từ quản trị viên. Nếu khóa được cấp kèm mật khẩu, thêm header X-API-PASSWORD.</p><h3>Gửi thông tin xác thực</h3><p>Gửi giá trị token do quản trị viên cấp trong header X-API-TOKEN. Với POST JSON, hệ thống không đặt được header có thể gửi access_token và password trong body. Header được ưu tiên cho từng giá trị. Dùng HTTPS và giữ thông tin xác thực ở máy chủ tích hợp.</p><h3>Phạm vi dữ liệu</h3><p>Khóa gắn với một ứng dụng và một công ty; HRIS xác định công ty từ khóa đã xác thực. Các endpoint dữ liệu áp dụng quyền hiện tại của người tạo khóa cùng scope. Khóa có thể được cấp một hoặc cả hai scope hris:read, hris:write. Nếu tài khoản tạo khóa bị vô hiệu hóa hoặc rời công ty, endpoint dữ liệu trả 403 actor_invalid.</p><h3>Gọi dữ liệu đầu tiên</h3><p>Dùng key có hris:read để gọi /employee/list. Lấy employees[].id từ kết quả và truyền vào /employee/get?id=… để đọc chi tiết.</p>"
+  },
+  {
+   "headers": [],
+   "query": [],
+   "params": [],
+   "bodyMode": "none",
+   "body": [],
+   "raw": "",
+   "responses": [],
+   "notes": [],
+   "steps": [],
+   "id": "hris-2",
+   "type": "guide",
+   "name": "Định dạng phản hồi và mã lỗi",
+   "group": [
+    "0. Bắt đầu"
+   ],
+   "method": "",
+   "url": "",
+   "kind": "other",
+   "summary": "Envelope status, phân trang, kiểu dữ liệu và bảng mã lỗi chuẩn.",
+   "html": "<p>Phản hồi thành công có status: 1 ở cấp ngoài; status bên trong từng bản ghi là trạng thái nghiệp vụ của bản ghi đó. Lỗi chuẩn có status: 0, error và có thể thêm message, errors hoặc thông tin hạn mức. Với lỗi hạ tầng, client cần xử lý cả phản hồi chỉ có mã HTTP hoặc message.</p><h3>Phân trang và kiểu dữ liệu</h3><p>page bắt đầu từ 0. per_page mặc định 20 (riêng /contract/list mặc định 50), giới hạn 1–100. Tăng page khi has_more: true và giữ nguyên bộ lọc. total là số dòng trong tập kết quả đã lọc.</p><p>Trường thời gian dạng số dùng Unix giây. Giữ ID bản ghi dạng chuỗi và user_id dạng số. Ký hiệu ? trong bảng trường nghĩa là giá trị có thể null.</p><h3>Mã lỗi chuẩn</h3><table><thead><tr><th>HTTP · error</th><th>Cách đọc phản hồi</th></tr></thead><tbody><tr><td><code>400 · id_required, user_id_required, invalid_metatype</code></td><td>Thiếu ID bắt buộc hoặc sai nhóm chính sách.</td></tr><tr><td><code>400 · validation_failed</code></td><td>Dữ liệu ghi không hợp lệ. Đọc từng trường trong errors.</td></tr><tr><td><code>400 · forbidden</code></td><td>Yêu cầu bỏ workspace hiện tại mà không cung cấp workspace thay thế.</td></tr><tr><td><code>401 · unauthorized</code></td><td>Kiểm tra token, mật khẩu nếu có, ứng dụng, hạn dùng, IP được cấp và trạng thái công ty.</td></tr><tr><td><code>403 · scope_required, actor_invalid, forbidden</code></td><td>Kiểm tra scope, tài khoản tạo khóa và quyền tương ứng với bản ghi hoặc workspace.</td></tr><tr><td><code>404 · not_found, workspace_not_found</code></td><td>Kiểm tra đường dẫn và ID. Chi tiết nhân viên có thể trả not_found khi bản ghi ngoài phạm vi xem.</td></tr><tr><td><code>409 · employee_exists</code></td><td>Xung đột khi tạo hồ sơ. Đối chiếu nhân viên hiện có trước khi gửi lại.</td></tr><tr><td><code>429 · rate_limited</code></td><td>Đợi theo Retry-After (giây) rồi gửi lại.</td></tr><tr><td><code>5xx · save_failed hoặc mã lỗi hạ tầng</code></td><td>Lỗi máy chủ, lưu bản ghi hoặc xác định vùng dữ liệu. Đối soát kết quả trước khi gửi lại lệnh ghi.</td></tr></tbody></table>"
+  },
+  {
+   "headers": [],
+   "query": [],
+   "params": [],
+   "bodyMode": "none",
+   "body": [],
+   "raw": "",
+   "responses": [],
+   "notes": [],
+   "steps": [],
+   "id": "hris-3",
+   "type": "guide",
+   "name": "Hạn mức gọi API",
+   "group": [
+    "0. Bắt đầu"
+   ],
+   "method": "",
+   "url": "",
+   "kind": "other",
+   "summary": "200 yêu cầu / 10 phút mỗi khóa, 1.000 yêu cầu / giờ mỗi công ty.",
+   "html": "<p>Hạn mức áp dụng theo khóa và theo công ty. Mặc định là 200 yêu cầu mỗi 10 phút cho một khóa và 1.000 yêu cầu mỗi giờ cho một công ty. Bộ đếm nằm trên từng tiến trình; ưu tiên thông tin hạn mức trong phản hồi của môi trường đang dùng.</p><p>Khi nhận 429, phản hồi chuẩn có scope (key hoặc system) và retry_after. Headers kèm theo: Retry-After, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset (Unix giây) và X-RateLimit-Scope.</p>"
+  },
+  {
+   "headers": [
+    {
+     "key": "X-API-TOKEN",
+     "value": "{{api_token}}"
+    },
+    {
+     "key": "X-API-PASSWORD",
+     "value": "{{api_password}}",
+     "disabled": true
+    }
+   ],
+   "query": [],
+   "params": [],
+   "bodyMode": "none",
+   "body": [],
+   "raw": "",
+   "responses": [
+    {
+     "status": "200",
+     "name": "OK",
+     "example": "{\"status\":1,\"app\":\"hris\",\"version\":\"0.1.0\",\"time\":1795564800}"
+    }
+   ],
+   "notes": [
+    {
+     "tone": "info",
+     "title": "Gọi bằng GET hoặc POST",
+     "text": "Endpoint đọc nhận query string khi gọi GET hoặc JSON body khi gọi POST (Content-Type: application/json). Nếu một trường có ở cả query và body, giá trị trong body được ưu tiên."
+    }
+   ],
+   "steps": [],
+   "id": "hris-4",
+   "type": "api",
+   "name": "Kiểm tra kết nối",
+   "group": [
+    "1. Kết nối"
+   ],
+   "method": "GET",
+   "url": "https://apis.rework.dev/hris/v1/sysinfo",
+   "kind": "read",
+   "summary": "Cần token hợp lệ; không yêu cầu scope hoặc kiểm tra người tạo key. Kết quả gồm status, app (luôn là hris), version (phiên bản ứng dụng) và time (Unix giây).",
+   "html": ""
+  },
+  {
+   "headers": [
+    {
+     "key": "X-API-TOKEN",
+     "value": "{{api_token}}"
+    },
+    {
+     "key": "X-API-PASSWORD",
+     "value": "{{api_password}}",
+     "disabled": true
+    }
+   ],
+   "query": [
+    {
+     "key": "office_id",
+     "type": "text",
+     "description": "ID văn phòng."
+    },
+    {
+     "key": "job_profile_id",
+     "type": "text",
+     "description": "ID nhóm vị trí công việc."
+    },
+    {
+     "key": "position_id",
+     "type": "text",
+     "description": "ID vị trí."
+    },
+    {
+     "key": "employee_type_id",
+     "type": "text",
+     "description": "ID loại nhân viên."
+    },
+    {
+     "key": "q",
+     "type": "text",
+     "description": "Tìm theo họ tên, email hoặc mã nhân viên. So khớp chứa, không phân biệt hoa thường."
+    },
+    {
+     "key": "status",
+     "type": "integer",
+     "description": "Lọc chính xác theo trạng thái bản ghi nhân viên."
+    },
+    {
+     "key": "updated_from",
+     "type": "integer",
+     "description": "Unix giây. Cận dưới của updated_at (gồm giá trị tại cận)."
+    },
+    {
+     "key": "updated_to",
+     "type": "integer",
+     "description": "Unix giây. Cận trên của updated_at (gồm giá trị tại cận)."
+    },
+    {
+     "key": "page",
+     "type": "integer",
+     "value": "0",
+     "description": "Trang, bắt đầu từ 0. Mặc định 0."
+    },
+    {
+     "key": "per_page",
+     "type": "integer",
+     "value": "20",
+     "description": "Số dòng mỗi trang, 1–100. Mặc định 20."
+    }
+   ],
+   "params": [],
+   "bodyMode": "none",
+   "body": [],
+   "raw": "",
+   "responses": [
+    {
+     "status": "200",
+     "name": "OK",
+     "example": "{\n  \"status\": 1,\n  \"employees\": [\n    {\n      \"id\": \"EMPLOYEE_ID\",\n      \"employee_code\": \"NV-104\",\n      \"full_name\": \"Nguyễn An\",\n      \"user_id\": 1234,\n      \"office_id\": \"OFFICE_ID\",\n      \"employee_type_id\": null,\n      \"status\": 1,\n      \"updated_at\": 1795564800\n    }\n  ],\n  \"page\": 0,\n  \"per_page\": 20,\n  \"total\": 1,\n  \"has_more\": false\n}"
+    }
+   ],
+   "notes": [
+    {
+     "tone": "info",
+     "title": "Gọi bằng GET hoặc POST",
+     "text": "Endpoint đọc nhận query string khi gọi GET hoặc JSON body khi gọi POST (Content-Type: application/json). Nếu một trường có ở cả query và body, giá trị trong body được ưu tiên."
+    }
+   ],
+   "steps": [],
+   "id": "hris-5",
+   "type": "api",
+   "name": "Danh sách nhân viên (có bộ lọc)",
+   "group": [
+    "2. Danh bạ nhân viên"
+   ],
+   "method": "GET",
+   "url": "https://apis.rework.dev/hris/v1/employee/list",
+   "kind": "read",
+   "summary": "Cần hris:read. Kết quả có thể gồm nhân viên đã nghỉ việc nếu quyền của người tạo khóa bao phủ họ. Phạm vi danh bạ xét quyền HRIS, workspace và giới hạn văn phòng áp dụng. Kết quả phân trang dưới khóa employees.",
+   "html": "<h3>Trường trong employees[]</h3><table><thead><tr><th>Trường</th><th>Kiểu và ý nghĩa</th></tr></thead><tbody><tr><td><code>id, employee_code, full_name</code></td><td>Chuỗi. ID hồ sơ, mã nhân viên và họ tên.</td></tr><tr><td><code>user_id</code></td><td>Số nguyên?. ID tài khoản người dùng liên kết.</td></tr><tr><td><code>office_id, employee_type_id</code></td><td>Chuỗi?. ID văn phòng và loại nhân viên.</td></tr><tr><td><code>status, updated_at</code></td><td>Số nguyên?. Trạng thái hồ sơ và thời điểm cập nhật.</td></tr></tbody></table>"
+  },
+  {
+   "headers": [
+    {
+     "key": "X-API-TOKEN",
+     "value": "{{api_token}}"
+    },
+    {
+     "key": "X-API-PASSWORD",
+     "value": "{{api_password}}",
+     "disabled": true
+    }
+   ],
+   "query": [
+    {
+     "key": "page",
+     "type": "integer",
+     "value": "0",
+     "description": "Trang, bắt đầu từ 0. Mặc định 0."
+    },
+    {
+     "key": "per_page",
+     "type": "integer",
+     "value": "20",
+     "description": "Số dòng mỗi trang, 1–100. Mặc định 20."
+    }
+   ],
+   "params": [],
+   "bodyMode": "none",
+   "body": [],
+   "raw": "",
+   "responses": [],
+   "notes": [
+    {
+     "tone": "info",
+     "title": "Gọi bằng GET hoặc POST",
+     "text": "Endpoint đọc nhận query string khi gọi GET hoặc JSON body khi gọi POST (Content-Type: application/json). Nếu một trường có ở cả query và body, giá trị trong body được ưu tiên."
+    }
+   ],
+   "steps": [],
+   "id": "hris-6",
+   "type": "api",
+   "name": "Danh sách nhân viên rút gọn",
+   "group": [
+    "2. Danh bạ nhân viên"
+   ],
+   "method": "GET",
+   "url": "https://apis.rework.dev/hris/v1/employee/list-basic",
+   "kind": "read",
+   "summary": "Cần hris:read. Trả cùng cấu trúc phân trang dưới khóa employees; mỗi dòng gồm id, employee_code, full_name, user_id, office_id và status. Dùng /employee/list nếu cần bộ lọc nghiệp vụ hoặc đồng bộ theo thời điểm cập nhật.",
+   "html": ""
+  },
+  {
+   "headers": [
+    {
+     "key": "X-API-TOKEN",
+     "value": "{{api_token}}"
+    },
+    {
+     "key": "X-API-PASSWORD",
+     "value": "{{api_password}}",
+     "disabled": true
+    }
+   ],
+   "query": [
+    {
+     "key": "id",
+     "type": "text",
+     "required": true,
+     "value": "{{employee_id}}",
+     "description": "ID hồ sơ nhân viên (employees[].id)."
+    }
+   ],
+   "params": [],
+   "bodyMode": "none",
+   "body": [],
+   "raw": "",
+   "responses": [],
+   "notes": [
+    {
+     "tone": "info",
+     "title": "Gọi bằng GET hoặc POST",
+     "text": "Endpoint đọc nhận query string khi gọi GET hoặc JSON body khi gọi POST (Content-Type: application/json). Nếu một trường có ở cả query và body, giá trị trong body được ưu tiên."
+    },
+    {
+     "tone": "info",
+     "title": "Ngoài phạm vi phản hồi",
+     "text": "Định danh pháp lý, tài khoản ngân hàng, lương, hồ sơ công tác và tệp đính kèm không có trong phản hồi này. Phần bị giới hạn quyền hoặc chưa có dữ liệu: trường object trả null, trường mảng trả []."
+    }
+   ],
+   "steps": [],
+   "id": "hris-7",
+   "type": "api",
+   "name": "Chi tiết hồ sơ nhân viên",
+   "group": [
+    "3. Hồ sơ nhân viên"
+   ],
+   "method": "GET",
+   "url": "https://apis.rework.dev/hris/v1/employee/get",
+   "kind": "read",
+   "summary": "Cần hris:read. Bắt buộc truyền id là ID hồ sơ từ employees[].id. Thiếu ID trả 400 id_required; hồ sơ ngoài phạm vi xem trả 404 not_found. Khóa employee chứa toàn bộ trường của /employee/list và các trường bổ sung bên dưới, tùy quyền xem của người tạo khóa.",
+   "html": "<h3>Trường bổ sung trong employee</h3><table><thead><tr><th>Trường</th><th>Kiểu và ý nghĩa</th></tr></thead><tbody><tr><td><code>hire_date</code></td><td>Số nguyên?. Ngày bắt đầu làm việc, lấy từ start_date.</td></tr><tr><td><code>birthday</code></td><td>Chuỗi? dạng YYYY-MM-DD khi đủ thành phần. Có thể có tháng hoặc ngày 00 nếu chỉ lưu một phần ngày sinh.</td></tr><tr><td><code>gender</code></td><td>Chuỗi?. Mã giới tính.</td></tr><tr><td><code>legal</code></td><td>Object?. birth_place, nationality, ethnicity, marital_status. Cần quyền Legal View.</td></tr><tr><td><code>contact</code></td><td>Object?. address_line1, address_line2, ward, district, city, country, alt_email, alt_phone. Cần quyền Profile View.</td></tr><tr><td><code>educations[]</code></td><td>Mảng object. id, school, location, degree, major, from_year, to_year, is_highest (boolean). Cần Profile View.</td></tr><tr><td><code>works[]</code></td><td>Mảng object. id, title, company, from_date, to_date. Cần Profile View.</td></tr><tr><td><code>relations[]</code></td><td>Mảng object. id, name, relationship, phone, email, dob, job, address, is_dependant, is_emergency (boolean). Cần Profile View hoặc Legal View.</td></tr></tbody></table>"
+  },
+  {
+   "headers": [
+    {
+     "key": "X-API-TOKEN",
+     "value": "{{api_token}}"
+    },
+    {
+     "key": "X-API-PASSWORD",
+     "value": "{{api_password}}",
+     "disabled": true
+    }
+   ],
+   "query": [
+    {
+     "key": "employee_id",
+     "type": "text",
+     "description": "ID hồ sơ nhân viên, khi lọc một người."
+    },
+    {
+     "key": "employee_ids",
+     "type": "text",
+     "description": "Các ID phân cách bằng dấu phẩy. Khi có giá trị, được ưu tiên trước employee_id."
+    },
+    {
+     "key": "service_id",
+     "type": "text",
+     "description": "ID loại hợp đồng. Nếu gửi cả service_id và contract_service_id, ưu tiên service_id."
+    },
+    {
+     "key": "contract_service_id",
+     "type": "text",
+     "description": "ID loại hợp đồng."
+    },
+    {
+     "key": "status",
+     "type": "integer",
+     "description": "Lọc chính xác theo mã trạng thái hợp đồng."
+    },
+    {
+     "key": "is_current",
+     "type": "integer",
+     "description": "1: hợp đồng hiện hành · 0: không hiện hành."
+    },
+    {
+     "key": "page",
+     "type": "integer",
+     "value": "0",
+     "description": "Trang, bắt đầu từ 0."
+    },
+    {
+     "key": "per_page",
+     "type": "integer",
+     "value": "50",
+     "description": "1–100. Mặc định 50."
+    }
+   ],
+   "params": [],
+   "bodyMode": "none",
+   "body": [],
+   "raw": "",
+   "responses": [],
+   "notes": [
+    {
+     "tone": "info",
+     "title": "Gọi bằng GET hoặc POST",
+     "text": "Endpoint đọc nhận query string khi gọi GET hoặc JSON body khi gọi POST (Content-Type: application/json). Nếu một trường có ở cả query và body, giá trị trong body được ưu tiên."
+    }
+   ],
+   "steps": [],
+   "id": "hris-8",
+   "type": "api",
+   "name": "Danh sách hợp đồng",
+   "group": [
+    "4. Hợp đồng lao động"
+   ],
+   "method": "GET",
+   "url": "https://apis.rework.dev/hris/v1/contract/list",
+   "kind": "read",
+   "summary": "Cần hris:read. Áp dụng quyền xem hợp đồng theo bản ghi, chỉ gồm hợp đồng lao động. Kết quả phân trang dưới khóa contracts. contract_service_id tham chiếu types[].id của /contract/types. Mã trạng thái: 0 bản nháp, 1 đang xử lý, 2 đã ký (hợp đồng hết hạn vẫn có thể mang mã 2).",
+   "html": "<h3>Trường trong contracts[]</h3><table><thead><tr><th>Trường</th><th>Kiểu và ý nghĩa</th></tr></thead><tbody><tr><td><code>id, code</code></td><td>Chuỗi. ID và mã hợp đồng.</td></tr><tr><td><code>employee_id, contract_service_id</code></td><td>Chuỗi?. ID nhân viên và ID loại hợp đồng.</td></tr><tr><td><code>office_id, position_id, job_profile_id</code></td><td>Chuỗi?. Văn phòng, vị trí và nhóm vị trí công việc.</td></tr><tr><td><code>status</code></td><td>Số nguyên?. Mã trạng thái hợp đồng.</td></tr><tr><td><code>is_current, is_probation</code></td><td>Cờ số 0 hoặc 1. Hiện hành và thử việc.</td></tr><tr><td><code>start_date, end_date, signed_at, updated_at</code></td><td>Unix giây?. Ngày bắt đầu, kết thúc, ký và thời điểm cập nhật.</td></tr></tbody></table>"
+  },
+  {
+   "headers": [
+    {
+     "key": "X-API-TOKEN",
+     "value": "{{api_token}}"
+    },
+    {
+     "key": "X-API-PASSWORD",
+     "value": "{{api_password}}",
+     "disabled": true
+    }
+   ],
+   "query": [],
+   "params": [],
+   "bodyMode": "none",
+   "body": [],
+   "raw": "",
+   "responses": [],
+   "notes": [
+    {
+     "tone": "info",
+     "title": "Gọi bằng GET hoặc POST",
+     "text": "Endpoint đọc nhận query string khi gọi GET hoặc JSON body khi gọi POST (Content-Type: application/json). Nếu một trường có ở cả query và body, giá trị trong body được ưu tiên."
+    }
+   ],
+   "steps": [],
+   "id": "hris-9",
+   "type": "api",
+   "name": "Danh mục loại hợp đồng",
+   "group": [
+    "4. Hợp đồng lao động"
+   ],
+   "method": "GET",
+   "url": "https://apis.rework.dev/hris/v1/contract/types",
+   "kind": "read",
+   "summary": "Cần hris:read. Không có tham số. Trả {status, types}; mỗi dòng có id, name, code (chuỗi) và status (số nguyên?). Danh mục gồm các loại hợp đồng lao động của công ty.",
+   "html": ""
+  },
+  {
+   "headers": [
+    {
+     "key": "X-API-TOKEN",
+     "value": "{{api_token}}"
+    },
+    {
+     "key": "X-API-PASSWORD",
+     "value": "{{api_password}}",
+     "disabled": true
+    }
+   ],
+   "query": [
+    {
+     "key": "employee_id",
+     "type": "text",
+     "description": "Lọc theo nhân viên."
+    },
+    {
+     "key": "service_id",
+     "type": "text",
+     "description": "Lọc theo dịch vụ nghỉ việc."
+    },
+    {
+     "key": "activated",
+     "type": "integer",
+     "description": "1: đã kích hoạt · 0: chưa kích hoạt. Bỏ tham số để lấy cả hai."
+    },
+    {
+     "key": "page",
+     "type": "integer",
+     "value": "0",
+     "description": "Trang, bắt đầu từ 0. Mặc định 0."
+    },
+    {
+     "key": "per_page",
+     "type": "integer",
+     "value": "20",
+     "description": "Số dòng mỗi trang, 1–100. Mặc định 20."
+    }
+   ],
+   "params": [],
+   "bodyMode": "none",
+   "body": [],
+   "raw": "",
+   "responses": [],
+   "notes": [
+    {
+     "tone": "info",
+     "title": "Gọi bằng GET hoặc POST",
+     "text": "Endpoint đọc nhận query string khi gọi GET hoặc JSON body khi gọi POST (Content-Type: application/json). Nếu một trường có ở cả query và body, giá trị trong body được ưu tiên."
+    }
+   ],
+   "steps": [],
+   "id": "hris-10",
+   "type": "api",
+   "name": "Danh sách nghỉ việc",
+   "group": [
+    "5. Nghỉ việc và nghỉ phép"
+   ],
+   "method": "GET",
+   "url": "https://apis.rework.dev/hris/v1/termination/list",
+   "kind": "read",
+   "summary": "Cần hris:read và quyền xem các bản ghi nghỉ việc tương ứng. Kết quả phân trang dưới khóa terminations. Bản ghi có status: 1 được phân biệt đã kích hoạt hay còn lên lịch qua activated.",
+   "html": "<h3>Trường trong terminations[]</h3><table><thead><tr><th>Trường</th><th>Kiểu và ý nghĩa</th></tr></thead><tbody><tr><td><code>id</code></td><td>Chuỗi. ID bản ghi.</td></tr><tr><td><code>employee_id, service_id, reason_id, office_id, position_id, job_profile_id</code></td><td>Chuỗi?. ID nhân viên, dịch vụ, lý do và thông tin bố trí công việc.</td></tr><tr><td><code>status, metatype, activated</code></td><td>Số nguyên?, chuỗi? và cờ số. Trạng thái, phân loại và cờ kích hoạt.</td></tr><tr><td><code>termination_date, updated_at</code></td><td>Unix giây?. Ngày nghỉ việc và thời điểm cập nhật.</td></tr></tbody></table>"
+  },
+  {
+   "headers": [
+    {
+     "key": "X-API-TOKEN",
+     "value": "{{api_token}}"
+    },
+    {
+     "key": "X-API-PASSWORD",
+     "value": "{{api_password}}",
+     "disabled": true
+    }
+   ],
+   "query": [
+    {
+     "key": "employee_id",
+     "type": "text",
+     "description": "Lọc theo nhân viên."
+    },
+    {
+     "key": "service_id",
+     "type": "text",
+     "description": "ID dịch vụ nghỉ phép."
+    },
+    {
+     "key": "activated",
+     "type": "integer",
+     "description": "1: đã kích hoạt · 0: chưa kích hoạt."
+    },
+    {
+     "key": "include_cancelled",
+     "type": "integer",
+     "description": "Gửi 1 qua query string (hoặc true qua JSON) để gồm bản ghi đã hủy hoặc bị từ chối."
+    },
+    {
+     "key": "page",
+     "type": "integer",
+     "value": "0",
+     "description": "Trang, bắt đầu từ 0. Mặc định 0."
+    },
+    {
+     "key": "per_page",
+     "type": "integer",
+     "value": "20",
+     "description": "Số dòng mỗi trang, 1–100. Mặc định 20."
+    }
+   ],
+   "params": [],
+   "bodyMode": "none",
+   "body": [],
+   "raw": "",
+   "responses": [],
+   "notes": [
+    {
+     "tone": "info",
+     "title": "Gọi bằng GET hoặc POST",
+     "text": "Endpoint đọc nhận query string khi gọi GET hoặc JSON body khi gọi POST (Content-Type: application/json). Nếu một trường có ở cả query và body, giá trị trong body được ưu tiên."
+    }
+   ],
+   "steps": [],
+   "id": "hris-11",
+   "type": "api",
+   "name": "Danh sách nghỉ phép",
+   "group": [
+    "5. Nghỉ việc và nghỉ phép"
+   ],
+   "method": "GET",
+   "url": "https://apis.rework.dev/hris/v1/leave/list",
+   "kind": "read",
+   "summary": "Cần hris:read và quyền xem các bản ghi nghỉ phép tương ứng. Kết quả phân trang dưới khóa leaves. Mã trạng thái: 0 chờ duyệt, 1 đã duyệt, 5 đang nghỉ, 10 đã quay lại, -1 đã hủy hoặc bị từ chối.",
+   "html": "<h3>Trường trong leaves[]</h3><table><thead><tr><th>Trường</th><th>Kiểu và ý nghĩa</th></tr></thead><tbody><tr><td><code>id, employee_id, service_id</code></td><td>ID bản ghi (chuỗi), ID nhân viên và dịch vụ (chuỗi?).</td></tr><tr><td><code>status, metatype</code></td><td>Số nguyên? và chuỗi?. Trạng thái và phân loại.</td></tr><tr><td><code>start_date, expected_return_date, actual_return_date, updated_at</code></td><td>Unix giây?. Ngày bắt đầu nghỉ, ngày quay lại dự kiến, thực tế và thời điểm cập nhật.</td></tr><tr><td><code>activated, paid, counts_toward_seniority</code></td><td>Cờ số 0 hoặc 1. Đã kích hoạt, có hưởng lương, có tính thâm niên.</td></tr></tbody></table>"
+  },
+  {
+   "headers": [
+    {
+     "key": "X-API-TOKEN",
+     "value": "{{api_token}}"
+    },
+    {
+     "key": "X-API-PASSWORD",
+     "value": "{{api_password}}",
+     "disabled": true
+    }
+   ],
+   "query": [
+    {
+     "key": "metatype",
+     "type": "text",
+     "description": "tax, insurance hoặc benefit. Giá trị khác trả 400 invalid_metatype."
+    }
+   ],
+   "params": [],
+   "bodyMode": "none",
+   "body": [],
+   "raw": "",
+   "responses": [],
+   "notes": [
+    {
+     "tone": "info",
+     "title": "Gọi bằng GET hoặc POST",
+     "text": "Endpoint đọc nhận query string khi gọi GET hoặc JSON body khi gọi POST (Content-Type: application/json). Nếu một trường có ở cả query và body, giá trị trong body được ưu tiên."
+    }
+   ],
+   "steps": [],
+   "id": "hris-12",
+   "type": "api",
+   "name": "Danh mục chính sách",
+   "group": [
+    "6. Chính sách và văn phòng"
+   ],
+   "method": "GET",
+   "url": "https://apis.rework.dev/hris/v1/policy/list",
+   "kind": "read",
+   "summary": "Cần hris:read. Trả {status, policies} cho công ty, không phân trang. Mỗi dòng: id, name (chuỗi), metatype (chuỗi?, nhóm chính sách), status (số nguyên?).",
+   "html": ""
+  },
+  {
+   "headers": [
+    {
+     "key": "X-API-TOKEN",
+     "value": "{{api_token}}"
+    },
+    {
+     "key": "X-API-PASSWORD",
+     "value": "{{api_password}}",
+     "disabled": true
+    }
+   ],
+   "query": [
+    {
+     "key": "employee_id",
+     "type": "text",
+     "description": "Lọc theo nhân viên."
+    },
+    {
+     "key": "policy_id",
+     "type": "text",
+     "description": "Lọc theo chính sách (policies[].id)."
+    },
+    {
+     "key": "page",
+     "type": "integer",
+     "value": "0",
+     "description": "Trang, bắt đầu từ 0. Mặc định 0."
+    },
+    {
+     "key": "per_page",
+     "type": "integer",
+     "value": "20",
+     "description": "Số dòng mỗi trang, 1–100. Mặc định 20."
+    }
+   ],
+   "params": [],
+   "bodyMode": "none",
+   "body": [],
+   "raw": "",
+   "responses": [],
+   "notes": [
+    {
+     "tone": "info",
+     "title": "Gọi bằng GET hoặc POST",
+     "text": "Endpoint đọc nhận query string khi gọi GET hoặc JSON body khi gọi POST (Content-Type: application/json). Nếu một trường có ở cả query và body, giá trị trong body được ưu tiên."
+    }
+   ],
+   "steps": [],
+   "id": "hris-13",
+   "type": "api",
+   "name": "Danh sách áp dụng chính sách",
+   "group": [
+    "6. Chính sách và văn phòng"
+   ],
+   "method": "GET",
+   "url": "https://apis.rework.dev/hris/v1/enrollment/list",
+   "kind": "read",
+   "summary": "Cần hris:read. Với mỗi nhân viên, quyền xem dựa trên quyền Xem lương, Company View hoặc Legal View và giới hạn văn phòng. Kết quả phân trang dưới khóa enrollments.",
+   "html": "<h3>Trường trong enrollments[]</h3><table><thead><tr><th>Trường</th><th>Kiểu và ý nghĩa</th></tr></thead><tbody><tr><td><code>id</code></td><td>Chuỗi. ID bản ghi áp dụng chính sách.</td></tr><tr><td><code>employee_id, policy_id, metatype</code></td><td>Chuỗi?. ID nhân viên, ID chính sách và nhóm chính sách.</td></tr><tr><td><code>applied_time, updated_at</code></td><td>Unix giây?. Thời điểm áp dụng và cập nhật.</td></tr><tr><td><code>is_current, status</code></td><td>Cờ số 0 hoặc 1 cho chính sách hiện hành; số nguyên? cho trạng thái.</td></tr></tbody></table>"
+  },
+  {
+   "headers": [
+    {
+     "key": "X-API-TOKEN",
+     "value": "{{api_token}}"
+    },
+    {
+     "key": "X-API-PASSWORD",
+     "value": "{{api_password}}",
+     "disabled": true
+    }
+   ],
+   "query": [],
+   "params": [],
+   "bodyMode": "none",
+   "body": [],
+   "raw": "",
+   "responses": [],
+   "notes": [
+    {
+     "tone": "info",
+     "title": "Gọi bằng GET hoặc POST",
+     "text": "Endpoint đọc nhận query string khi gọi GET hoặc JSON body khi gọi POST (Content-Type: application/json). Nếu một trường có ở cả query và body, giá trị trong body được ưu tiên."
+    }
+   ],
+   "steps": [],
+   "id": "hris-14",
+   "type": "api",
+   "name": "Danh mục văn phòng",
+   "group": [
+    "6. Chính sách và văn phòng"
+   ],
+   "method": "GET",
+   "url": "https://apis.rework.dev/hris/v1/office/list",
+   "kind": "read",
+   "summary": "Cần hris:read. Không có tham số. Trả {status, offices} cho công ty, không phân trang. Mỗi dòng có id, name, code (chuỗi) và status (số nguyên?). Dùng offices[].id để lọc theo office_id.",
+   "html": ""
+  },
+  {
+   "headers": [
+    {
+     "key": "X-API-TOKEN",
+     "value": "{{api_token}}"
+    },
+    {
+     "key": "X-API-PASSWORD",
+     "value": "{{api_password}}",
+     "disabled": true
+    }
+   ],
+   "query": [
+    {
+     "key": "review_status",
+     "type": "text",
+     "description": "Trạng thái duyệt, ví dụ submitted hoặc approved."
+    },
+    {
+     "key": "page",
+     "type": "integer",
+     "value": "0",
+     "description": "Trang, bắt đầu từ 0. Mặc định 0."
+    },
+    {
+     "key": "per_page",
+     "type": "integer",
+     "value": "20",
+     "description": "Số dòng mỗi trang, 1–100. Mặc định 20."
+    }
+   ],
+   "params": [],
+   "bodyMode": "none",
+   "body": [],
+   "raw": "",
+   "responses": [],
+   "notes": [
+    {
+     "tone": "info",
+     "title": "Gọi bằng GET hoặc POST",
+     "text": "Endpoint đọc nhận query string khi gọi GET hoặc JSON body khi gọi POST (Content-Type: application/json). Nếu một trường có ở cả query và body, giá trị trong body được ưu tiên."
+    }
+   ],
+   "steps": [],
+   "id": "hris-15",
+   "type": "api",
+   "name": "Hồ sơ tài liệu HR đã lưu",
+   "group": [
+    "7. Tài liệu, công tác và đề xuất"
+   ],
+   "method": "GET",
+   "url": "https://apis.rework.dev/hris/v1/document/list",
+   "kind": "read",
+   "summary": "Cần hris:read. Gồm hồ sơ do HR lưu có trạng thái bản ghi từ 0 trở lên. System Owner xem toàn bộ trong công ty; người dùng khác xem hồ sơ đứng tên mình hoặc trong phạm vi Document View. Kết quả phân trang dưới khóa documents. Nếu chưa có trạng thái duyệt riêng, hệ thống trả approved khi tác vụ đã hoàn tất, ngược lại là submitted.",
+   "html": "<h3>Trường trong documents[]</h3><table><thead><tr><th>Trường</th><th>Kiểu và ý nghĩa</th></tr></thead><tbody><tr><td><code>id, request_id, document_name</code></td><td>ID hồ sơ (chuỗi), ID yêu cầu (chuỗi?) và tên tài liệu (chuỗi).</td></tr><tr><td><code>user_id, review_status</code></td><td>ID tài khoản đứng tên hồ sơ (số nguyên?) và trạng thái duyệt (chuỗi).</td></tr><tr><td><code>submitted_at, created_at, updated_at</code></td><td>Unix giây?. Thời điểm nộp, tạo và cập nhật.</td></tr></tbody></table>"
+  },
+  {
+   "headers": [
+    {
+     "key": "X-API-TOKEN",
+     "value": "{{api_token}}"
+    },
+    {
+     "key": "X-API-PASSWORD",
+     "value": "{{api_password}}",
+     "disabled": true
+    }
+   ],
+   "query": [
+    {
+     "key": "employee_id",
+     "type": "text",
+     "description": "Lọc theo nhân viên."
+    },
+    {
+     "key": "metatype",
+     "type": "text",
+     "description": "Ví dụ career.promotion, career.raise, career.exchange, career.demotion."
+    },
+    {
+     "key": "page",
+     "type": "integer",
+     "value": "0",
+     "description": "Trang, bắt đầu từ 0. Mặc định 0."
+    },
+    {
+     "key": "per_page",
+     "type": "integer",
+     "value": "20",
+     "description": "Số dòng mỗi trang, 1–100. Mặc định 20."
+    }
+   ],
+   "params": [],
+   "bodyMode": "none",
+   "body": [],
+   "raw": "",
+   "responses": [],
+   "notes": [
+    {
+     "tone": "info",
+     "title": "Gọi bằng GET hoặc POST",
+     "text": "Endpoint đọc nhận query string khi gọi GET hoặc JSON body khi gọi POST (Content-Type: application/json). Nếu một trường có ở cả query và body, giá trị trong body được ưu tiên."
+    },
+    {
+     "tone": "warning",
+     "title": "Đồng bộ khối lượng lớn",
+     "text": "Một yêu cầu quét tối đa 100.000 bản ghi ứng viên trước khi cắt trang. Lọc theo employee_id để thu hẹp tập dữ liệu."
+    }
+   ],
+   "steps": [],
+   "id": "hris-16",
+   "type": "api",
+   "name": "Biến động công tác đã kích hoạt",
+   "group": [
+    "7. Tài liệu, công tác và đề xuất"
+   ],
+   "method": "GET",
+   "url": "https://apis.rework.dev/hris/v1/career/records",
+   "kind": "read",
+   "summary": "Cần hris:read và quyền Career View; mỗi dòng còn được xét phạm vi quyền theo hồ sơ nhân viên. Kết quả phân trang dưới khóa records.",
+   "html": "<h3>Trường trong records[]</h3><table><thead><tr><th>Trường</th><th>Kiểu và ý nghĩa</th></tr></thead><tbody><tr><td><code>id, employee_id, service_id</code></td><td>ID bản ghi (chuỗi), ID nhân viên và dịch vụ (chuỗi?).</td></tr><tr><td><code>metatype, status, change_type</code></td><td>Chuỗi?, số nguyên? và chuỗi?. Mã phân loại, trạng thái và loại thay đổi.</td></tr><tr><td><code>counter_code, from_position, to_position, summary</code></td><td>Chuỗi. Mã bản ghi, tên vị trí cũ/mới và tóm tắt.</td></tr><tr><td><code>effective_date, approved_at, activated_at, updated_at</code></td><td>Unix giây?. Thời điểm hiệu lực, phê duyệt, kích hoạt và cập nhật.</td></tr></tbody></table>"
+  },
+  {
+   "headers": [
+    {
+     "key": "X-API-TOKEN",
+     "value": "{{api_token}}"
+    },
+    {
+     "key": "X-API-PASSWORD",
+     "value": "{{api_password}}",
+     "disabled": true
+    }
+   ],
+   "query": [
+    {
+     "key": "employee_id",
+     "type": "text",
+     "description": "Lọc theo nhân viên."
+    },
+    {
+     "key": "service_id",
+     "type": "text",
+     "description": "Lọc theo dịch vụ."
+    },
+    {
+     "key": "status",
+     "type": "integer",
+     "description": "Lọc theo trạng thái."
+    },
+    {
+     "key": "page",
+     "type": "integer",
+     "value": "0",
+     "description": "Trang, bắt đầu từ 0. Mặc định 0."
+    },
+    {
+     "key": "per_page",
+     "type": "integer",
+     "value": "20",
+     "description": "Số dòng mỗi trang, 1–100. Mặc định 20."
+    }
+   ],
+   "params": [],
+   "bodyMode": "none",
+   "body": [],
+   "raw": "",
+   "responses": [],
+   "notes": [
+    {
+     "tone": "info",
+     "title": "Gọi bằng GET hoặc POST",
+     "text": "Endpoint đọc nhận query string khi gọi GET hoặc JSON body khi gọi POST (Content-Type: application/json). Nếu một trường có ở cả query và body, giá trị trong body được ưu tiên."
+    }
+   ],
+   "steps": [],
+   "id": "hris-17",
+   "type": "api",
+   "name": "Đề xuất thay đổi thông tin",
+   "group": [
+    "7. Tài liệu, công tác và đề xuất"
+   ],
+   "method": "GET",
+   "url": "https://apis.rework.dev/hris/v1/change-request/list",
+   "kind": "read",
+   "summary": "Cần hris:read. Kết quả dưới khóa change_requests gồm id (chuỗi), employee_id, service_id (chuỗi?), status (số nguyên?) và updated_at (Unix giây?). Mã trạng thái: 0 đã gửi, 1 đã duyệt, -1 bị từ chối, -2 đã hủy. System Owner, người gửi và người tạo đề xuất có quyền xem; người khác cần quyền vận hành dịch vụ và Profile View bao phủ hồ sơ.",
+   "html": ""
+  },
+  {
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "application/json"
+    },
+    {
+     "key": "X-API-TOKEN",
+     "value": "{{api_token}}"
+    },
+    {
+     "key": "X-API-PASSWORD",
+     "value": "{{api_password}}",
+     "disabled": true
+    }
+   ],
+   "query": [],
+   "params": [],
+   "bodyMode": "json",
+   "body": [
+    {
+     "key": "user_id",
+     "type": "integer",
+     "required": true,
+     "value": "1234",
+     "description": "ID số của tài khoản người dùng đã có ở công ty."
+    },
+    {
+     "key": "code",
+     "type": "text",
+     "required": true,
+     "value": "NV-104",
+     "description": "Mã nhân viên do hệ thống tích hợp cung cấp, duy nhất trong công ty."
+    },
+    {
+     "key": "first_name",
+     "type": "text",
+     "required": true,
+     "value": "Nguyễn",
+     "description": "Tên theo cấu trúc họ tên của HRIS."
+    },
+    {
+     "key": "workspace_id",
+     "type": "text",
+     "value": "{{workspace_id}}",
+     "description": "ID workspace đích. Cần để HRIS xét quyền workspace của người tạo khóa thông thường."
+    },
+    {
+     "key": "last_name",
+     "type": "text",
+     "value": "An",
+     "description": "Tùy chọn."
+    },
+    {
+     "key": "title",
+     "type": "text",
+     "description": "Tùy chọn."
+    },
+    {
+     "key": "email",
+     "type": "text",
+     "description": "Tùy chọn."
+    },
+    {
+     "key": "phone",
+     "type": "text",
+     "description": "Tùy chọn."
+    },
+    {
+     "key": "gender",
+     "type": "text",
+     "description": "Tùy chọn. Mã giới tính."
+    },
+    {
+     "key": "currency",
+     "type": "text",
+     "description": "Tùy chọn. Bỏ trống thì lấy tiền tệ mặc định của công ty."
+    },
+    {
+     "key": "office_id",
+     "type": "text",
+     "description": "Tùy chọn. ID bản ghi liên kết."
+    },
+    {
+     "key": "position_id",
+     "type": "text",
+     "description": "Tùy chọn. ID bản ghi liên kết."
+    },
+    {
+     "key": "job_profile_id",
+     "type": "text",
+     "description": "Tùy chọn. ID bản ghi liên kết."
+    },
+    {
+     "key": "employee_type_id",
+     "type": "text",
+     "description": "Tùy chọn. ID bản ghi liên kết."
+    },
+    {
+     "key": "timesheet_id",
+     "type": "text",
+     "description": "Tùy chọn. ID bản ghi liên kết."
+    },
+    {
+     "key": "dob_day",
+     "type": "integer",
+     "description": "Ngày sinh (ngày)."
+    },
+    {
+     "key": "dob_month",
+     "type": "integer",
+     "description": "Ngày sinh (tháng)."
+    },
+    {
+     "key": "dob_year",
+     "type": "integer",
+     "description": "Ngày sinh (năm)."
+    },
+    {
+     "key": "start_date",
+     "type": "integer",
+     "description": "Unix giây. Ngày bắt đầu."
+    },
+    {
+     "key": "official_start_date",
+     "type": "integer",
+     "description": "Unix giây. Ngày chính thức."
+    },
+    {
+     "key": "metatype",
+     "type": "text",
+     "description": "normal hoặc virtual."
+    },
+    {
+     "key": "is_probation",
+     "type": "integer",
+     "description": "Cờ thử việc 0 / 1."
+    },
+    {
+     "key": "creator",
+     "type": "text",
+     "description": "Tùy chọn (hoặc as_user). ID, email hoặc tên người dùng của đúng người tạo khóa. Bỏ qua thì API tự dùng người tạo khóa."
+    }
+   ],
+   "raw": "{\n  \"user_id\": 1234,\n  \"code\": \"NV-104\",\n  \"first_name\": \"Nguyễn\",\n  \"last_name\": \"An\",\n  \"workspace_id\": \"WORKSPACE_ID\"\n}",
+   "responses": [
+    {
+     "status": "200",
+     "name": "OK",
+     "example": "{\n  \"status\": 1,\n  \"employee\": {\n    \"id\": \"EMPLOYEE_ID\",\n    \"employee_code\": \"NV-104\",\n    \"full_name\": \"Nguyễn An\",\n    \"user_id\": 1234,\n    \"office_id\": \"OFFICE_ID\",\n    \"employee_type_id\": null,\n    \"status\": 1,\n    \"updated_at\": 1795564800\n  }\n}"
+    }
+   ],
+   "notes": [
+    {
+     "tone": "warning",
+     "title": "Không có idempotency",
+     "text": "Gửi mã nhân viên đã có sẽ lỗi kiểm tra dữ liệu; xung đột khi lưu có thể trả 409 employee_exists. Nếu kết nối đứt sau khi gửi, đối chiếu hồ sơ bằng mã nhân viên trước khi thử lại."
+    },
+    {
+     "tone": "info",
+     "title": "Dữ liệu bổ sung khi tạo",
+     "text": "Có thể gửi profile, onleave, data, config (object), form và files (mảng), onleave_status (số 0–99), is_terminated (cờ số), tùy cấu hình HRIS. Nếu HRIS khởi tạo hồ sơ công tác chính, có thể gửi effective_from (Unix giây), pay_frequency và — với quyền Xem lương — salary, basic_salary (đơn vị tiền nhỏ nhất), components (mảng)."
+    }
+   ],
+   "steps": [],
+   "id": "hris-18",
+   "type": "api",
+   "name": "Tạo hồ sơ nhân viên",
+   "group": [
+    "8. Tạo và cập nhật hồ sơ"
+   ],
+   "method": "POST",
+   "url": "https://apis.rework.dev/hris/v1/employee/create",
+   "kind": "create",
+   "summary": "Cần hris:write. Người tạo khóa phải là System Owner hoặc có Account Admin trên workspace đích. Nếu gửi office_id, văn phòng phải nằm trong phạm vi được phép của người tạo khóa. Thành công trả {status: 1, employee: {...}} với cấu trúc như một dòng của /employee/list.",
+   "html": ""
+  },
+  {
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "application/json"
+    },
+    {
+     "key": "X-API-TOKEN",
+     "value": "{{api_token}}"
+    },
+    {
+     "key": "X-API-PASSWORD",
+     "value": "{{api_password}}",
+     "disabled": true
+    }
+   ],
+   "query": [],
+   "params": [],
+   "bodyMode": "json",
+   "body": [
+    {
+     "key": "id",
+     "type": "text",
+     "required": true,
+     "value": "{{employee_id}}",
+     "description": "ID hồ sơ nhân viên."
+    },
+    {
+     "key": "code",
+     "type": "text",
+     "description": "Trường hồ sơ cơ bản."
+    },
+    {
+     "key": "first_name",
+     "type": "text",
+     "description": "Trường hồ sơ cơ bản."
+    },
+    {
+     "key": "last_name",
+     "type": "text",
+     "description": "Trường hồ sơ cơ bản."
+    },
+    {
+     "key": "title",
+     "type": "text",
+     "description": "Trường hồ sơ cơ bản."
+    },
+    {
+     "key": "email",
+     "type": "text",
+     "description": "Trường hồ sơ cơ bản."
+    },
+    {
+     "key": "phone",
+     "type": "text",
+     "description": "Trường hồ sơ cơ bản."
+    },
+    {
+     "key": "currency",
+     "type": "text",
+     "description": "Trường hồ sơ cơ bản."
+    },
+    {
+     "key": "office_id",
+     "type": "text",
+     "description": "ID hoặc null để xóa liên kết. Văn phòng mới phải nằm trong phạm vi được phép."
+    },
+    {
+     "key": "position_id",
+     "type": "text",
+     "description": "ID hoặc null để xóa liên kết. Văn phòng mới phải nằm trong phạm vi được phép."
+    },
+    {
+     "key": "job_profile_id",
+     "type": "text",
+     "description": "ID hoặc null để xóa liên kết. Văn phòng mới phải nằm trong phạm vi được phép."
+    },
+    {
+     "key": "employee_type_id",
+     "type": "text",
+     "description": "ID hoặc null để xóa liên kết. Văn phòng mới phải nằm trong phạm vi được phép."
+    },
+    {
+     "key": "timesheet_id",
+     "type": "text",
+     "description": "ID hoặc null để xóa liên kết. Văn phòng mới phải nằm trong phạm vi được phép."
+    },
+    {
+     "key": "start_date",
+     "type": "integer",
+     "description": "Unix giây."
+    },
+    {
+     "key": "official_start_date",
+     "type": "integer",
+     "description": "Unix giây."
+    },
+    {
+     "key": "metatype",
+     "type": "text",
+     "description": "normal hoặc virtual."
+    },
+    {
+     "key": "is_probation",
+     "type": "integer",
+     "description": "Cờ 0 / 1."
+    },
+    {
+     "key": "gender",
+     "type": "text",
+     "description": "Cần Profile Admin hoặc System Owner."
+    },
+    {
+     "key": "dob_day / dob_month / dob_year",
+     "type": "integer",
+     "description": "Các thành phần ngày sinh. Cần Profile Admin hoặc System Owner."
+    },
+    {
+     "key": "profile",
+     "type": "object",
+     "description": "Object hồ sơ, thay thế khi được gửi. Cần Profile Admin hoặc System Owner."
+    },
+    {
+     "key": "data",
+     "type": "object",
+     "description": "Object hồ sơ, thay thế khi được gửi. Cần Profile Admin hoặc System Owner."
+    },
+    {
+     "key": "workspace_id",
+     "type": "text",
+     "description": "ID workspace đích, khi cần chuyển workspace."
+    },
+    {
+     "key": "creator",
+     "type": "text",
+     "description": "Tùy chọn (hoặc as_user). ID, email hoặc tên người dùng của đúng người tạo khóa."
+    }
+   ],
+   "raw": "{\n  \"id\": \"EMPLOYEE_ID\",\n  \"title\": \"Chuyên viên vận hành\"\n}",
+   "responses": [
+    {
+     "status": "200",
+     "name": "OK",
+     "example": "{\n  \"status\": 1,\n  \"employee\": {\n    \"id\": \"EMPLOYEE_ID\",\n    \"employee_code\": \"NV-104\",\n    \"full_name\": \"Nguyễn An\",\n    \"user_id\": 1234,\n    \"office_id\": \"OFFICE_ID\",\n    \"employee_type_id\": null,\n    \"status\": 1,\n    \"updated_at\": 1795564800\n  }\n}"
+    }
+   ],
+   "notes": [
+    {
+     "tone": "info",
+     "title": "Chuyển workspace",
+     "text": "Gửi workspace_id đích hợp lệ. Workspace không tồn tại trả 404 workspace_not_found; cố xóa workspace hiện tại có thể trả 400 forbidden; thiếu quyền sửa bản ghi hoặc quyền tại workspace đích trả 403 forbidden. Cần xác nhận trường thuộc phần chi tiết thì đọc lại bằng /employee/get."
+    }
+   ],
+   "steps": [],
+   "id": "hris-19",
+   "type": "api",
+   "name": "Cập nhật hồ sơ nhân viên",
+   "group": [
+    "8. Tạo và cập nhật hồ sơ"
+   ],
+   "method": "POST",
+   "url": "https://apis.rework.dev/hris/v1/employee/edit",
+   "kind": "update",
+   "summary": "Cần hris:write và quyền xem, sửa hồ sơ tương ứng. Ngoài System Owner, sửa hồ sơ cơ bản cần Profile Admin hoặc Account Admin với phạm vi phù hợp; chuyển workspace cần quyền tạo nhân viên tại workspace đích. Gửi id và các trường cần đổi; trường ngoài danh sách bị bỏ qua. Thành công trả {status: 1, employee: {...}}.",
+   "html": ""
+  }
+ ]
+}
