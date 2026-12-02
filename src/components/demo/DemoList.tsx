@@ -3,8 +3,7 @@
 import { useMemo } from "react";
 import { X } from "lucide-react";
 import { Badge, Button, EmptyState } from "@/components/ui";
-import { DEMO_DOMAINS, groupByDomain, searchDemos, type Demo } from "@/lib/demos";
-import { versionLabel } from "@/lib/format";
+import { DEMO_DOMAINS, demoVersionLabel, groupByDomain, searchDemos, type Demo } from "@/lib/demos";
 import { DemoCard } from "./DemoCard";
 import { useDemoFilter } from "./DemoFilterProvider";
 
@@ -19,7 +18,7 @@ export function DemoList({ demos }: { demos: Demo[] }) {
     <div className="flex flex-col gap-6">
       <div className="flex min-h-control-sm flex-wrap items-center justify-between gap-3">
         <p className="text-caption text-text-secondary" aria-live="polite">
-          {rows.length} demo {f.version ? versionLabel(f.version) : "(mọi phiên bản)"}{active ? ` · ${active}` : ""} · đổi bộ lọc trên thanh tìm kiếm phía trên
+          {rows.length} demo {f.version ? demoVersionLabel(f.version) : ""}{active ? ` · ${active}` : ""}
         </p>
         {filtered && <Button variant="ghost" size="sm" icon={<X size={16} />} onClick={reset}>Bỏ lọc</Button>}
       </div>
@@ -40,7 +39,7 @@ export function DemoList({ demos }: { demos: Demo[] }) {
         ))
       ) : (
         <EmptyState
-          title={filtered ? "Chưa có demo cho lựa chọn này" : (f.version ? `Chưa có demo cho ${versionLabel(f.version)}` : "Chưa có demo")}
+          title={filtered ? "Chưa có demo cho lựa chọn này" : (f.version ? `Chưa có demo cho ${demoVersionLabel(f.version)}` : "Chưa có demo")}
           description={filtered ? "Thử chọn phần mềm khác, đổi từ khoá hoặc đổi phiên bản." : "Các demo tích hợp cho phiên bản này sẽ được thêm vào đây."}
           action={filtered ? <Button variant="secondary" onClick={reset}>Bỏ lọc</Button> : undefined}
         />

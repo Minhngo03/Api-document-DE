@@ -641,12 +641,21 @@ export const externalApps = (list: Demo[] = DEMOS) => uniq(list.flatMap(appsOfDe
 export const miniApps = (list: Demo[] = DEMOS) => uniq(list.flatMap(appsOfDemo).filter((a) => a.miniapp).map((a) => a.name));
 
 /** Phiên bản đang lọc; "" = chưa chọn (mọi phiên bản). */
-export type VersionFilter = Version | "";
+export type VersionFilter = Version | "webapp" | "";
+export const demoVersionLabel = (version: Exclude<VersionFilter, "">) =>
+  version === "webapp" ? "Web app" : `Base ${version}`;
 
 /** Demo thuộc phiên bản: chưa chọn phiên bản, có app Base đúng phiên bản, hoặc chỉ gồm hệ thống ngoài. */
-const inVersion = (d: Demo, v: VersionFilter) => { if (!v) return true; const b = appsOfDemo(d).filter((a) => a.base); return !b.length || b.some((a) => a.base === v); };
+const inVersion = (d: Demo, v: VersionFilter) => {
+  if (!v) return true;
+  const apps = appsOfDemo(d);
+  const hasWebApp = apps.some((app) => app.miniapp);
+  if (v === "webapp") return hasWebApp;
+  const versioned = apps.filter((app) => app.base);
+  return versioned.length ? versioned.some((app) => app.base === v) : !hasWebApp;
+};
 /** App khớp lựa chọn trong dropdown: cùng tên, và nếu là app Base thì cùng phiên bản (khi đã chọn phiên bản). */
-const sameApp = (a: DemoApp, name: string, v: VersionFilter) => a.name === name && (!a.base || !v || a.base === v);
+const sameApp = (a: DemoApp, name: string, v: VersionFilter) => a.name === name && (!a.base || !v || v === "webapp" || a.base === v);
 
 export type DemoFilter = { version: VersionFilter; source: string; target: string; domain: DemoDomain | "" };
 export const EMPTY_FILTER: DemoFilter = { version: "", source: "", target: "", domain: "" };

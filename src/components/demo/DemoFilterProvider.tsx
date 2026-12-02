@@ -17,7 +17,7 @@ type Ctx = State & {
   setTarget: (t: string) => void;
   setDomain: (domain: DemoFilter["domain"]) => void;
   /** Bấm lại phiên bản đang chọn thì bỏ chọn (về mọi phiên bản). */
-  setVersion: (v: Version) => void;
+  setVersion: (v: Exclude<VersionFilter, "">) => void;
   reset: () => void;
   filtered: boolean;
   /** Tên app Base của phiên bản đang chọn và hệ thống ngoài — cho dropdown. */
@@ -48,7 +48,7 @@ const fromUrl = (): State => {
   const p = new URLSearchParams(window.location.search);
   const version = p.get("v");
   const domain = DEMO_DOMAINS.find((item) => item.key === p.get("domain"))?.key ?? "";
-  return { q: p.get("q") ?? "", f: { version: version === "1.0" || version === "3.0" ? version : "", source: p.get("source") ?? "", target: p.get("target") ?? "", domain } };
+  return { q: p.get("q") ?? "", f: { version: version === "1.0" || version === "3.0" || version === "webapp" ? version : "", source: p.get("source") ?? "", target: p.get("target") ?? "", domain } };
 };
 
 export function DemoFilterProvider({ baseApps, children }: { baseApps: BaseApp[]; children: ReactNode }) {
@@ -60,7 +60,7 @@ export function DemoFilterProvider({ baseApps, children }: { baseApps: BaseApp[]
   const miniapps = useMemo(() => miniApps(), []);
   const basesOf = useCallback(
     // Chưa chọn phiên bản: gộp app Base của cả hai bản (trùng tên thì một dòng).
-    (v: VersionFilter) => [...new Set(baseApps.filter((a) => !v || a.version === v).map((a) => a.name))].sort((a, b) => a.localeCompare(b, "vi")),
+    (v: VersionFilter) => [...new Set(baseApps.filter((a) => !v || v === "webapp" || a.version === v).map((a) => a.name))].sort((a, b) => a.localeCompare(b, "vi")),
     [baseApps],
   );
 
