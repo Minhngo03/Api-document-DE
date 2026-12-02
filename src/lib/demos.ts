@@ -20,7 +20,6 @@ export const DEMO_DOMAINS = [
   { key: "sales", label: "Bán hàng & CRM", desc: "Khách hàng, cơ hội, đơn hàng, kênh bán." },
   { key: "qa", label: "Kiểm tra chất lượng", desc: "Ghi nhận lỗi, giải trình, đánh giá và chốt xử lý vi phạm." },
   { key: "ops", label: "Quản lý tồn kho", desc: "Vật tư, định mức, xuất nhập kho, điều phối giữa các chi nhánh." },
-  { key: "backup", label: "Sao lưu & lưu trữ", desc: "Sao lưu hồ sơ, tra cứu phiên bản và đồng bộ tài liệu." },
 ] as const;
 export type DemoDomain = (typeof DEMO_DOMAINS)[number]["key"];
 
@@ -54,33 +53,6 @@ export type Demo = {
 const DOCS = "**UNC, báo giá, hợp đồng, hoá đơn** trong **quy trình thanh toán**";
 
 export const DEMOS: Demo[] = [
-  {
-    slug: "sao-luu-base-onedrive",
-    title: "Sao lưu và tra cứu hồ sơ Base",
-    accent: "kèm đồng bộ tài liệu lên OneDrive",
-    summary: "Tra cứu job và request đã sao lưu theo quy trình, xem lại các phiên bản theo thời gian và đồng bộ tài liệu lên OneDrive theo quyền chia sẻ đã chọn.",
-    domain: "backup",
-    source: { name: "Base" },
-    targets: [{ name: "OneDrive" }],
-    tags: ["Sao lưu", "Tra cứu hồ sơ", "Phiên bản", "OneDrive"],
-    steps: [
-      { title: "Sao lưu hồ sơ Base", text: "Lưu job và request thành từng phiên bản để có thể xem lại dữ liệu theo thời điểm sao lưu." },
-      { title: "Tra cứu theo quy trình", text: "Mở một quy trình rồi chọn hồ sơ cần xem. Mô tả, trường tùy chỉnh, bảng, tài liệu, bình luận và lịch sử xử lý hiển thị cùng nhau." },
-      { title: "Đồng bộ lên OneDrive", text: "Đăng nhập Microsoft, chọn thư mục đích và phạm vi chia sẻ, rồi bấm **Sync** để đồng bộ kho tài liệu của quy trình." },
-    ],
-    benefitsTitle: "Vai trò và lợi ích của giải pháp",
-    benefitsSummary: "Kho sao lưu phục vụ tra cứu hồ sơ, còn OneDrive là nơi lưu và chia sẻ tài liệu đã đồng bộ.",
-    benefits: [
-      { title: "Tra cứu hồ sơ tập trung", text: "Xem thông tin của một phiếu trên cùng một trang và tìm theo quy trình." },
-      { title: "Xem lại dữ liệu theo thời điểm", text: "Tìm bản sao lưu theo ngày hoặc giai đoạn để đối chiếu thông tin đã lưu." },
-      { title: "Kiểm soát chia sẻ tài liệu", text: "Chọn quyền xem hoặc sửa, giới hạn người nhận khi cần và đặt lịch đồng bộ theo nhu cầu." },
-    ],
-    slides: [
-      { title: "Tra cứu hồ sơ và phiên bản sao lưu", desc: "Mở quy trình, xem chi tiết một job và chuyển giữa các phiên bản đã lưu.", video: "/demo/sao-luu-base-onedrive/tra-cuu.mp4", notes: ["Duyệt từ trang chủ đến quy trình và mở một job.", "Chọn phiên bản để xem dữ liệu tại thời điểm sao lưu."] },
-      { title: "Gom tài liệu và đồng bộ lên OneDrive", desc: "Chọn kho tài liệu của quy trình, thiết lập thư mục đích và quyền chia sẻ.", video: "/demo/sao-luu-base-onedrive/dong-bo.mp4", notes: ["Đăng nhập Microsoft trước khi đồng bộ.", "Kiểm tra thư mục đích và phạm vi chia sẻ trước khi bấm Sync."] },
-    ],
-    link: "https://demoslides.vercel.app/",
-  },
   {
     slug: "chon-mat-hang-table-workflow",
     title: "Chọn mặt hàng và tự động tính toán trong đơn hàng",
