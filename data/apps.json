@@ -124,15 +124,30 @@
    "name": "CRM",
    "description": "",
    "source": "crm.postman_collection.json",
-   "count": 74,
+   "count": 68,
    "guides": 0,
-   "groups": 18,
+   "groups": 15,
    "kinds": {
-    "read": 41,
-    "create": 12,
-    "update": 15,
+    "read": 37,
+    "create": 11,
+    "update": 14,
     "delete": 3,
     "other": 3
+   }
+  },
+  {
+   "version": "3.0",
+   "slug": "datasets",
+   "name": "Datasets",
+   "description": "API qu?n l? dataset v? b?n ghi.",
+   "source": "crm.postman_collection.json",
+   "count": 6,
+   "guides": 0,
+   "groups": 3,
+   "kinds": {
+    "read": 4,
+    "create": 1,
+    "update": 1
    }
   },
   {

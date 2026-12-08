@@ -223,6 +223,24 @@ const base = () => ({ summary: "", headers: [], query: [], params: [], bodyMode:
   }
 }
 
+// Datasets belongs to Base 3.0 even when exported inside the CRM collection.
+const crm = apps.get("v1-crm");
+const datasetApis = crm?.apis.filter((api) => api.group[0] === "Base Datasets Public API") ?? [];
+if (datasetApis.length) {
+  const datasets = apps.get("v3-datasets") ?? addApp("3.0", "datasets", "Datasets", {
+    description: "API quản lý dataset và bản ghi.",
+    source: crm.source,
+  });
+  const moved = new Map();
+  for (const api of datasetApis) {
+    const id = uniqueId(datasets, api.id);
+    push(datasets, { ...api, id }, []);
+    moved.set(pathOf(crm.version, crm.slug, api.id), pathOf(datasets.version, datasets.slug, id));
+  }
+  crm.apis = crm.apis.filter((api) => !datasetApis.includes(api));
+  for (const key of Object.keys(legacy)) legacy[key] = moved.get(legacy[key]) ?? legacy[key];
+}
+
 // ---------- ghi ----------
 const OUT = path.join(ROOT, "data");
 fs.rmSync(OUT, { recursive: true, force: true });
