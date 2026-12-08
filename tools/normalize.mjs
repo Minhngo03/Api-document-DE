@@ -241,6 +241,23 @@ if (datasetApis.length) {
   for (const key of Object.keys(legacy)) legacy[key] = moved.get(legacy[key]) ?? legacy[key];
 }
 
+// The Project references from Product Architect belong to Base 1.0 Wework.
+const project = apps.get("v3-project");
+if (project) {
+  const wework = apps.get("v1-wework");
+  if (!wework) throw new Error("Thiếu module Base 1.0 Wework");
+  const moved = new Map();
+  for (const api of project.apis) {
+    const id = uniqueId(wework, api.id);
+    push(wework, { ...api, id }, []);
+    moved.set(pathOf(project.version, project.slug, api.id), pathOf(wework.version, wework.slug, id));
+  }
+  for (const key of Object.keys(legacy)) {
+    legacy[key] = moved.get(legacy[key]) ?? (legacy[key] === "/v3/project/" ? "/v1/wework/" : legacy[key]);
+  }
+  apps.delete("v3-project");
+}
+
 // ---------- ghi ----------
 const OUT = path.join(ROOT, "data");
 fs.rmSync(OUT, { recursive: true, force: true });

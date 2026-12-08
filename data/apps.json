@@ -393,21 +393,6 @@
   },
   {
    "version": "3.0",
-   "slug": "project",
-   "name": "Project",
-   "description": "Project & Task Management",
-   "source": "Product Architect 3 .pdf",
-   "count": 7,
-   "guides": 0,
-   "groups": 1,
-   "kinds": {
-    "update": 4,
-    "create": 2,
-    "delete": 1
-   }
-  },
-  {
-   "version": "3.0",
    "slug": "project-rework",
    "name": "Project (Rework)",
    "description": "",
@@ -619,14 +604,14 @@
    "name": "Wework",
    "description": "",
    "source": "Wework Public API.postman_collection.json",
-   "count": 33,
+   "count": 40,
    "guides": 0,
-   "groups": 10,
+   "groups": 11,
    "kinds": {
-    "create": 7,
-    "update": 5,
+    "create": 9,
+    "update": 9,
     "other": 3,
-    "delete": 3,
+    "delete": 4,
     "read": 15
    }
   },
